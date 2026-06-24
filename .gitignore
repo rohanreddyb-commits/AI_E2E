@@ -1,0 +1,78 @@
+# Python / Virtual Environment
+venv/
+.venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.lerna/
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+*.env.*
+
+# Playwright & Diagnostics
+auth/
+screenshots/
+temp_discovery_screenshot.png
+temp_screenshot.png
+.pytest_cache/
+.htmlcov/
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+
+# Machine Learning & YOLO
+Python_ML_Training/runs/
+Python_ML_Training/archive-UI.zip
+*.pt
+*.onnx
+*.engine
+# Exception: Keep the deployed model weights in backend/models
+!backend/models/best.pt
+
+# IDE / OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
