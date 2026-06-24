@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useRunStore } from '../lib/store';
 import { LogEvent } from '../lib/types';
 
-const WS_BASE_URL = process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:8000';
+const WS_BASE_URL = process.env.NEXT_PUBLIC_WS_URL || 'ws://127.0.0.1:8000';
 
 export function useWebSocket(runId: string | null) {
   const addLog = useRunStore((state) => state.addLog);
