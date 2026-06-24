@@ -4,6 +4,16 @@ from typing import Dict, List, Any
 from playwright.async_api import Page
 from backend.models.run import AuthConfig
 
+async def wait_for_idle_safe(page: Page, timeout: int = 5000):
+    """
+    Safely waits for networkidle state with a timeout, ignoring failures to prevent
+    blocking on persistent network requests (like WebSockets or analytics).
+    """
+    try:
+        await page.wait_for_load_state("networkidle", timeout=timeout)
+    except Exception:
+        pass
+
 async def setup_auth(page: Page, auth_config: AuthConfig, base_url: str):
     """
     Executes login scripts based on specified auth modes.
@@ -12,7 +22,7 @@ async def setup_auth(page: Page, auth_config: AuthConfig, base_url: str):
         login_url = auth_config.login_url or base_url
         await page.goto(login_url)
         # Wait for either form input fields or wait states
-        await page.wait_for_load_state("networkidle")
+        await wait_for_idle_safe(page)
         if auth_config.credentials:
             # Look for common username/password selectors
             for user_sel in ['[name="username"]', '[name="email"]', 'input[type="email"]', 'input[type="text"]']:
@@ -33,18 +43,18 @@ async def setup_auth(page: Page, auth_config: AuthConfig, base_url: str):
                     break
                 except Exception:
                     continue
-        await page.wait_for_load_state("networkidle")
+        await wait_for_idle_safe(page)
 
     elif auth_config.mode == "jwt" and auth_config.jwt:
         await page.goto(base_url)
         await page.evaluate(f'localStorage.setItem("token", "{auth_config.jwt}")')
         await page.reload()
-        await page.wait_for_load_state("networkidle")
+        await wait_for_idle_safe(page)
 
     elif auth_config.mode == "sso":
         # Note: BrowserContext storage_state handles SSO cookies loading beforehand.
         await page.goto(base_url)
-        await page.wait_for_load_state("networkidle")
+        await wait_for_idle_safe(page)
 
 async def discover_page(page: Page, url: str) -> Dict[str, Any]:
     """
@@ -65,10 +75,11 @@ async def discover_page(page: Page, url: str) -> Dict[str, Any]:
     page.on("request", handle_request)
 
     # Navigate to the target page
-    response = await page.goto(url, wait_until="networkidle")
+    response = await page.goto(url, wait_until="load")
     if not response or response.status >= 400:
         status_code = response.status if response else "Unknown"
         raise Exception(f"Failed to reach {url}. Status code: {status_code}")
+    await wait_for_idle_safe(page)
 
     # Scrape script
     scrape_js = """
