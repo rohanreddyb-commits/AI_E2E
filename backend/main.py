@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from backend.routers import run, ws, chat
+from routers import run, ws, chat
 
 app = FastAPI(
     title="Agentic E2E Testing Platform",

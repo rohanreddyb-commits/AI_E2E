@@ -4,14 +4,14 @@ from typing import Dict, Any, List
 from fastapi import APIRouter, HTTPException, BackgroundTasks
 from pydantic import BaseModel
 
-from backend.models.run import RunConfig, RunStatus
-from backend.models.test import TestScenario, TestResult
-from backend.models.report import BugReport, RunSummary
-from backend.services.discovery import setup_auth, discover_page
-from backend.services.inference import infer_scenarios
-from backend.services.executor import execute_run, stopped_runs, active_runs
-from backend.services.reporter import generate_rca_report, compile_run_summary
-from backend.routers.ws import broadcast_log
+from models.run import RunConfig, RunStatus
+from models.test import TestScenario, TestResult
+from models.report import BugReport, RunSummary
+from services.discovery import setup_auth, discover_page
+from services.inference import infer_scenarios
+from services.executor import execute_run, stopped_runs, active_runs
+from services.reporter import generate_rca_report, compile_run_summary
+from routers.ws import broadcast_log
 from playwright.async_api import async_playwright
 
 router = APIRouter()

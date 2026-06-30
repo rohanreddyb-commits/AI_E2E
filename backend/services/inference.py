@@ -1,7 +1,7 @@
 import json
 from typing import Dict, Any, List
-from backend.llm.qwen import qwen_json
-from backend.models.test import TestScenario, TestScenarioList
+from llm.qwen import qwen_json
+from models.test import TestScenario, TestScenarioList
 
 SYSTEM_PROMPT = """You are an expert QA engineer. You will be given a JSON object containing:
 - dom: the full DOM tree of a web application page
