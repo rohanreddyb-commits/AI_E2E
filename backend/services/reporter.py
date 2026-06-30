@@ -1,8 +1,8 @@
 import json
 from typing import List, Dict, Any, Optional
-from backend.llm.qwen import qwen_json
-from backend.models.report import BugReport, RunSummary, IssueSummaryItem
-from backend.models.test import TestResult
+from llm.qwen import qwen_json
+from models.report import BugReport, RunSummary, IssueSummaryItem
+from models.test import TestResult
 
 SYSTEM_PROMPT = """You are an expert frontend developer performing root cause analysis on a failed E2E test.
 You will be given the test name, the exact step that failed, the DOM snapshot at failure,

@@ -6,13 +6,13 @@ from datetime import datetime
 from typing import Dict, Any, List, Callable, Awaitable
 from playwright.async_api import async_playwright, Page, BrowserContext
 
-from backend.models.run import RunConfig, RunStatus
-from backend.models.test import TestScenario, TestResult
-from backend.services.discovery import setup_auth, discover_page
-from backend.services.audits.ui_ux import audit_ui_ux
-from backend.services.audits.content import audit_content
-from backend.services.audits.functional import audit_functional
-from backend.services.audits.flow import audit_flow
+from models.run import RunConfig, RunStatus
+from models.test import TestScenario, TestResult
+from services.discovery import setup_auth, discover_page
+from services.audits.ui_ux import audit_ui_ux
+from services.audits.content import audit_content
+from services.audits.functional import audit_functional
+from services.audits.flow import audit_flow
 
 # Thread-safe in-memory runner controller
 stopped_runs = set()

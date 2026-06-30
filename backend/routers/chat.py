@@ -3,8 +3,8 @@ from typing import Optional
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from backend.llm.qwen import qwen_generate
-from backend.routers.run import runs_db, active_runs
+from llm.qwen import qwen_generate
+from routers.run import runs_db, active_runs
 
 router = APIRouter()
 
