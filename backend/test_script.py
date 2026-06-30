@@ -5,9 +5,9 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 import asyncio
 import json
 from fastapi.testclient import TestClient
-from backend.main import app
-from backend.llm.qwen import qwen_generate, qwen_json
-from backend.services.discovery import discover_page
+from main import app
+from llm.qwen import qwen_generate, qwen_json
+from services.discovery import discover_page
 from playwright.async_api import async_playwright
 
 from dotenv import load_dotenv

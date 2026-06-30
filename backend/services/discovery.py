@@ -2,7 +2,7 @@ import asyncio
 import os
 from typing import Dict, List, Any
 from playwright.async_api import Page
-from backend.models.run import AuthConfig
+from models.run import AuthConfig
 
 async def wait_for_idle_safe(page: Page, timeout: int = 5000):
     """

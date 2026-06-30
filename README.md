@@ -75,7 +75,10 @@ unisys_/
    ```bash
    python -m venv venv
    # On Windows:
-   .\venv\Scripts\activate
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   .\venv\Scripts\Activate.ps1
+   # Or, from Command Prompt:
+   .\venv\Scripts\activate.bat
    # On macOS/Linux:
    source venv/bin/activate
    ```
@@ -85,11 +88,11 @@ unisys_/
    ```
 4. Install Playwright browser dependencies:
    ```bash
-   playwright install chromium
+   python -m playwright install chromium
    ```
 5. Run the backend server:
    ```bash
-   uvicorn backend.main:app --reload --port 8000
+   uvicorn main:app --reload --port 8000
    ```
 
 ### 2. Set Up the Frontend
