@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agentic Tester - UI/UX Audit Report</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-primary-fixed": "#0f0069",
+                "on-background": "#1b1b24",
+                "tertiary-fixed-dim": "#ffb695",
+                "running-border": "#bfdbfe",
+                "outline-variant": "#c7c4d8",
+                "on-primary-container": "#dad7ff",
+                "fail": "#dc2626",
+                "accent-text": "#4338ca",
+                "tertiary-fixed": "#ffdbcc",
+                "fail-bg": "#fef2f2",
+                "bg-subtle": "#f4f4f3",
+                "on-tertiary": "#ffffff",
+                "surface-tint": "#4d44e3",
+                "info": "#0891b2",
+                "on-primary-fixed-variant": "#3323cc",
+                "info-bg": "#ecfeff",
+                "on-tertiary-container": "#ffd2be",
+                "on-secondary-fixed": "#1c1c1a",
+                "primary-fixed": "#e2dfff",
+                "surface-container-highest": "#e4e1ee",
+                "text-secondary": "#6b6b69",
+                "secondary-container": "#e2dfdd",
+                "on-surface": "#1b1b24",
+                "tertiary-container": "#a44100",
+                "primary": "#3525cd",
+                "text-tertiary": "#9b9b98",
+                "running": "#2563eb",
+                "primary-fixed-dim": "#c3c0ff",
+                "on-error": "#ffffff",
+                "surface-container-lowest": "#ffffff",
+                "on-secondary-container": "#636261",
+                "on-secondary": "#ffffff",
+                "bg-hover": "#efefed",
+                "error-container": "#ffdad6",
+                "warn-bg": "#fffbeb",
+                "surface-container-low": "#f5f2ff",
+                "inverse-surface": "#302f39",
+                "surface": "#fcf8ff",
+                "background": "#fcf8ff",
+                "accent-border": "#c7d2fe",
+                "warn-border": "#fde68a",
+                "surface-container": "#f0ecf9",
+                "bg-surface": "#ffffff",
+                "on-surface-variant": "#464555",
+                "outline": "#777587",
+                "surface-dim": "#dcd8e5",
+                "surface-variant": "#e4e1ee",
+                "fail-border": "#fecaca",
+                "surface-bright": "#fcf8ff",
+                "pass-bg": "#f0fdf4",
+                "surface-container-high": "#eae6f4",
+                "info-border": "#a5f3fc",
+                "border-light": "#e8e8e5",
+                "warn": "#d97706",
+                "tertiary": "#7e3000",
+                "on-secondary-fixed-variant": "#474745",
+                "pass": "#16a34a",
+                "on-primary": "#ffffff",
+                "inverse-primary": "#c3c0ff",
+                "running-bg": "#eff6ff",
+                "inverse-on-surface": "#f3effc",
+                "secondary-fixed": "#e5e2e0",
+                "primary-container": "#4f46e5",
+                "border-strong": "#b0b0aa",
+                "secondary-fixed-dim": "#c9c6c4",
+                "pass-border": "#bbf7d0",
+                "accent-light": "#eef2ff",
+                "bg-page": "#f9f9f8",
+                "error": "#ba1a1a",
+                "secondary": "#5f5e5d",
+                "on-tertiary-fixed-variant": "#7b2f00",
+                "text-disabled": "#c8c8c4",
+                "border-default": "#d4d4d0",
+                "on-tertiary-fixed": "#351000",
+                "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "sp-8": "32px",
+                "sp-2": "8px",
+                "sp-1": "4px",
+                "sp-12": "48px",
+                "sp-6": "24px",
+                "sp-4": "16px",
+                "sp-3": "12px",
+                "sp-5": "20px"
+            },
+            "fontFamily": {
+                "heading-md": ["Inter"],
+                "caption": ["Inter"],
+                "body-sm": ["Inter"],
+                "mono-sm": ["JetBrains Mono"],
+                "mono-base": ["JetBrains Mono"],
+                "label": ["Inter"],
+                "heading-lg": ["Inter"],
+                "heading-sm": ["Inter"],
+                "display": ["Inter"],
+                "body-md": ["Inter"],
+                "stat-number": ["Inter"]
+            },
+            "fontSize": {
+                "heading-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "caption": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+                "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                "mono-base": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "label": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                "heading-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                "heading-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                "display": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "stat-number": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9f8; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+            vertical-align: middle;
+            font-size: 18px;
+        }
+        .mono-font { font-family: 'JetBrains Mono', monospace; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e8e8e5; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4d4d0; }
+    </style>
+</head>
+<body class="flex min-h-screen text-on-background">
+<!-- Sidebar Navigation -->
+<aside class="w-[220px] bg-bg-surface border-r border-border-light flex flex-col h-screen fixed left-0 top-0 z-40">
+<!-- Logo -->
+<div class="h-[52px] flex items-center px-sp-4 border-b border-border-light">
+<span class="font-heading-sm text-on-surface font-semibold tracking-tight">Agentic Tester</span>
+</div>
+<div class="flex-1 overflow-y-auto p-sp-4 space-y-sp-6">
+<!-- Run Info Card -->
+<div class="bg-bg-subtle p-sp-3 rounded-[6px]">
+<div class="font-label text-[12px] font-bold text-on-surface truncate">app.myproduct.com</div>
+<div class="font-caption text-text-tertiary mt-1 flex items-center gap-1">
+<span>Full sweep</span>
+<span class="w-1 h-1 bg-text-tertiary rounded-full"></span>
+<span>2m 41s</span>
+</div>
+</div>
+<!-- Nav: SCREENS -->
+<nav class="space-y-sp-1">
+<div class="font-caption text-text-tertiary uppercase tracking-wider px-sp-2 mb-sp-2">Screens</div>
+<a class="flex items-center gap-sp-2 px-sp-2 py-1.5 text-text-secondary font-body-sm hover:bg-bg-hover rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center justify-between gap-sp-2 px-sp-2 py-1.5 bg-accent-light text-accent-text font-medium font-body-sm rounded-lg" href="#">
+<div class="flex items-center gap-sp-2">
+<span class="material-symbols-outlined">visibility</span>
+<span>UI/UX Audit</span>
+</div>
+<span class="bg-fail text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">8</span>
+</a>
+<a class="flex items-center justify-between gap-sp-2 px-sp-2 py-1.5 text-text-secondary font-body-sm hover:bg-bg-hover rounded-lg transition-colors" href="#">
+<div class="flex items-center gap-sp-2">
+<span class="material-symbols-outlined">description</span>
+<span>Content Audit</span>
+</div>
+<span class="bg-bg-subtle border border-border-light text-text-secondary text-[10px] px-1.5 py-0.5 rounded-full">3</span>
+</a>
+</nav>
+<!-- Nav: REPORTS -->
+<nav class="space-y-sp-1">
+<div class="font-caption text-text-tertiary uppercase tracking-wider px-sp-2 mb-sp-2">Reports</div>
+<a class="flex items-center gap-sp-2 px-sp-2 py-1.5 text-text-secondary font-body-sm hover:bg-bg-hover rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span>Functional Tests</span>
+</a>
+<a class="flex items-center gap-sp-2 px-sp-2 py-1.5 text-text-secondary font-body-sm hover:bg-bg-hover rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span>Flow Tests</span>
+</a>
+<a class="flex items-center gap-sp-2 px-sp-2 py-1.5 text-text-secondary font-body-sm hover:bg-bg-hover rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer Status -->
+<div class="p-sp-4 border-t border-border-light">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 bg-pass rounded-full animate-pulse"></span>
+<span class="font-caption text-on-surface font-medium">Run complete</span>
+</div>
+<span class="font-caption text-text-tertiary">47 tests</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[220px] flex flex-col min-h-screen">
+<!-- Top Bar -->
+<header class="h-[52px] flex items-center justify-between px-sp-8 bg-bg-surface/80 backdrop-blur-md sticky top-0 z-30 border-b border-border-light">
+<div class="flex items-center gap-2 font-caption text-text-tertiary">
+<span>Runs</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>app.myproduct.com</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface">UI/UX Audit</span>
+</div>
+<div class="flex items-center gap-sp-2">
+<button class="px-sp-3 h-[32px] font-label text-[12px] border border-border-default bg-bg-surface text-on-surface hover:bg-bg-hover rounded-[6px] transition-all">
+                    Export PDF
+                </button>
+<button class="px-sp-3 h-[32px] font-label text-[12px] text-text-secondary hover:bg-bg-hover rounded-[6px] transition-all">
+                    Share
+                </button>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="flex-1 p-sp-8 max-w-[1100px] mx-auto w-full">
+<h1 class="font-heading-lg text-on-surface mb-sp-6">UI/UX Audit Report</h1>
+<!-- Summary Stats -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-sp-4 mb-sp-8">
+<div class="bg-bg-surface border border-border-light p-sp-5 rounded-[8px]">
+<div class="font-caption text-text-tertiary mb-1">Elements Scanned</div>
+<div class="font-stat-number text-on-surface">342</div>
+</div>
+<div class="bg-bg-surface border border-border-light p-sp-5 rounded-[8px]">
+<div class="font-caption text-text-tertiary mb-1">Issues Found</div>
+<div class="font-stat-number text-fail">8</div>
+</div>
+<div class="bg-bg-surface border border-border-light p-sp-5 rounded-[8px]">
+<div class="font-caption text-text-tertiary mb-1">Warnings</div>
+<div class="font-stat-number text-warn">5</div>
+</div>
+<div class="bg-bg-surface border border-border-light p-sp-5 rounded-[8px]">
+<div class="font-caption text-text-tertiary mb-1">Passed Checks</div>
+<div class="font-stat-number text-pass">34</div>
+</div>
+</div>
+<!-- Issues Table -->
+<div class="bg-bg-surface border border-border-light rounded-[8px] mb-sp-8 overflow-hidden">
+<div class="px-sp-5 py-sp-4 border-b border-border-light flex items-center justify-between">
+<h3 class="font-heading-sm">Identified Visual Issues</h3>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-text-tertiary">filter_list</span>
+<span class="font-label text-text-tertiary">Filter</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-bg-subtle/50">
+<th class="px-sp-5 py-3 font-label text-text-tertiary font-medium">Issue</th>
+<th class="px-sp-5 py-3 font-label text-text-tertiary font-medium">Category</th>
+<th class="px-sp-5 py-3 font-label text-text-tertiary font-medium">Element</th>
+<th class="px-sp-5 py-3 font-label text-text-tertiary font-medium">Severity</th>
+<th class="px-sp-5 py-3 font-label text-text-tertiary font-medium">Page</th>
+<th class="px-sp-5 py-3 font-label text-text-tertiary font-medium">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light">
+<tr class="hover:bg-bg-page transition-colors cursor-pointer group">
+<td class="px-sp-5 py-3.5 font-body-sm text-on-surface">Incorrect font family</td>
+<td class="px-sp-5 py-3.5 font-caption text-text-secondary">Typography</td>
+<td class="px-sp-5 py-3.5"><code class="mono-font bg-bg-subtle px-1.5 py-0.5 rounded text-[11px]">.btn-primary</code></td>
+<td class="px-sp-5 py-3.5"><span class="bg-fail-bg border border-fail-border text-fail text-[10px] px-2 py-0.5 rounded-[4px] font-bold uppercase">High</span></td>
+<td class="px-sp-5 py-3.5 font-caption text-text-tertiary">/dashboard</td>
+<td class="px-sp-5 py-3.5"><span class="material-symbols-outlined text-text-disabled">radio_button_unchecked</span></td>
+</tr>
+<tr class="hover:bg-bg-page transition-colors cursor-pointer group">
+<td class="px-sp-5 py-3.5 font-body-sm text-on-surface">Insufficient colour contrast</td>
+<td class="px-sp-5 py-3.5 font-caption text-text-secondary">Accessibility</td>
+<td class="px-sp-5 py-3.5"><code class="mono-font bg-bg-subtle px-1.5 py-0.5 rounded text-[11px]">p.footer-text</code></td>
+<td class="px-sp-5 py-3.5"><span class="bg-fail-bg border border-fail-border text-fail text-[10px] px-2 py-0.5 rounded-[4px] font-bold uppercase">High</span></td>
+<td class="px-sp-5 py-3.5 font-caption text-text-tertiary">/login</td>
+<td class="px-sp-5 py-3.5"><span class="material-symbols-outlined text-text-disabled">radio_button_unchecked</span></td>
+</tr>
+<tr class="hover:bg-bg-page transition-colors cursor-pointer group">
+<td class="px-sp-5 py-3.5 font-body-sm text-on-surface">Inconsistent border radius</td>
+<td class="px-sp-5 py-3.5 font-caption text-text-secondary">Layout</td>
+<td class="px-sp-5 py-3.5"><code class="mono-font bg-bg-subtle px-1.5 py-0.5 rounded text-[11px]">.card-auth</code></td>
+<td class="px-sp-5 py-3.5"><span class="bg-warn-bg border border-warn-border text-warn text-[10px] px-2 py-0.5 rounded-[4px] font-bold uppercase">Medium</span></td>
+<td class="px-sp-5 py-3.5 font-caption text-text-tertiary">/settings</td>
+<td class="px-sp-5 py-3.5"><span class="material-symbols-outlined text-text-disabled">radio_button_unchecked</span></td>
+</tr>
+<tr class="hover:bg-bg-page transition-colors cursor-pointer group">
+<td class="px-sp-5 py-3.5 font-body-sm text-on-surface">Missing focus ring</td>
+<td class="px-sp-5 py-3.5 font-caption text-text-secondary">UX Flow</td>
+<td class="px-sp-5 py-3.5"><code class="mono-font bg-bg-subtle px-1.5 py-0.5 rounded text-[11px]">input[type=text]</code></td>
+<td class="px-sp-5 py-3.5"><span class="bg-fail-bg border border-fail-border text-fail text-[10px] px-2 py-0.5 rounded-[4px] font-bold uppercase">High</span></td>
+<td class="px-sp-5 py-3.5 font-caption text-text-tertiary">Global</td>
+<td class="px-sp-5 py-3.5"><span class="material-symbols-outlined text-text-disabled">radio_button_unchecked</span></td>
+</tr>
+<tr class="hover:bg-bg-page transition-colors cursor-pointer group">
+<td class="px-sp-5 py-3.5 font-body-sm text-on-surface">Margin inconsistency</td>
+<td class="px-sp-5 py-3.5 font-caption text-text-secondary">Spacing</td>
+<td class="px-sp-5 py-3.5"><code class="mono-font bg-bg-subtle px-1.5 py-0.5 rounded text-[11px]">.section-header</code></td>
+<td class="px-sp-5 py-3.5"><span class="bg-bg-subtle border border-border-light text-text-secondary text-[10px] px-2 py-0.5 rounded-[4px] font-bold uppercase">Low</span></td>
+<td class="px-sp-5 py-3.5 font-caption text-text-tertiary">/about</td>
+<td class="px-sp-5 py-3.5"><span class="material-symbols-outlined text-pass" style="font-variation-settings: 'FILL' 1;">check_circle</span></td>
+</tr>
+<tr class="hover:bg-bg-page transition-colors cursor-pointer group">
+<td class="px-sp-5 py-3.5 font-body-sm text-on-surface">Font size below minimum</td>
+<td class="px-sp-5 py-3.5 font-caption text-text-secondary">Typography</td>
+<td class="px-sp-5 py-3.5"><code class="mono-font bg-bg-subtle px-1.5 py-0.5 rounded text-[11px]">span.legal</code></td>
+<td class="px-sp-5 py-3.5"><span class="bg-warn-bg border border-warn-border text-warn text-[10px] px-2 py-0.5 rounded-[4px] font-bold uppercase">Medium</span></td>
+<td class="px-sp-5 py-3.5 font-caption text-text-tertiary">/footer</td>
+<td class="px-sp-5 py-3.5"><span class="material-symbols-outlined text-text-disabled">radio_button_unchecked</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Bottom Section Analysis Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sp-6">
+<!-- Typography Findings -->
+<div class="bg-bg-surface border border-border-light p-sp-6 rounded-[8px]">
+<div class="flex items-center justify-between mb-sp-4">
+<h3 class="font-heading-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">format_size</span>
+                            Typography Findings
+                        </h3>
+<span class="font-caption text-fail">4 deviations</span>
+</div>
+<div class="space-y-sp-3">
+<div class="flex items-center justify-between p-sp-3 bg-bg-subtle rounded-[6px]">
+<div class="space-y-0.5">
+<div class="font-label text-[12px] text-text-tertiary">Font Family</div>
+<div class="font-body-sm"><span class="line-through text-text-disabled">Inter</span> <span class="text-fail">Sans Serif</span></div>
+</div>
+<span class="material-symbols-outlined text-fail">error</span>
+</div>
+<div class="flex items-center justify-between p-sp-3 bg-bg-subtle rounded-[6px]">
+<div class="space-y-0.5">
+<div class="font-label text-[12px] text-text-tertiary">Base Size</div>
+<div class="font-body-sm"><span class="line-through text-text-disabled">16px</span> <span class="text-fail">14.5px</span></div>
+</div>
+<span class="material-symbols-outlined text-fail">error</span>
+</div>
+<div class="flex items-center justify-between p-sp-3 bg-bg-subtle rounded-[6px]">
+<div class="space-y-0.5">
+<div class="font-label text-[12px] text-text-tertiary">Line Height</div>
+<div class="font-body-sm">1.5 <span class="text-text-tertiary">(Standard)</span></div>
+</div>
+<span class="material-symbols-outlined text-pass" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-sp-3 bg-bg-subtle rounded-[6px]">
+<div class="space-y-0.5">
+<div class="font-label text-[12px] text-text-tertiary">Font Weight</div>
+<div class="font-body-sm">400, 500, 600</div>
+</div>
+<span class="material-symbols-outlined text-pass" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Spacing Analysis -->
+<div class="bg-bg-surface border border-border-light p-sp-6 rounded-[8px]">
+<div class="flex items-center justify-between mb-sp-4">
+<h3 class="font-heading-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">straighten</span>
+                            Spacing Analysis
+                        </h3>
+<span class="font-caption text-warn">2 deviations</span>
+</div>
+<div class="space-y-sp-3">
+<div class="flex items-center justify-between p-sp-3 bg-bg-subtle rounded-[6px]">
+<div class="space-y-0.5">
+<div class="font-label text-[12px] text-text-tertiary">Padding (Button)</div>
+<div class="font-body-sm text-on-surface">Multiples of 4px</div>
+</div>
+<span class="material-symbols-outlined text-pass" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-sp-3 bg-bg-subtle rounded-[6px]">
+<div class="space-y-0.5">
+<div class="font-label text-[12px] text-text-tertiary">Margin (Containers)</div>
+<div class="font-body-sm text-warn">Found 21px <span class="text-text-tertiary">(Expected 20px)</span></div>
+</div>
+<span class="material-symbols-outlined text-warn" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex items-center justify-between p-sp-3 bg-bg-subtle rounded-[6px]">
+<div class="space-y-0.5">
+<div class="font-label text-[12px] text-text-tertiary">Gap (Flex-items)</div>
+<div class="font-body-sm text-on-surface">12px, 16px, 24px</div>
+</div>
+<span class="material-symbols-outlined text-pass" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-sp-3 bg-bg-subtle rounded-[6px]">
+<div class="space-y-0.5">
+<div class="font-label text-[12px] text-text-tertiary">Border radius</div>
+<div class="font-body-sm text-warn">Inconsistent 4px vs 6px</div>
+</div>
+<span class="material-symbols-outlined text-warn" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Interaction Overlay (Floating Action) -->
+<div class="fixed bottom-sp-8 right-sp-8">
+<button class="flex items-center gap-2 bg-primary text-white px-sp-6 py-sp-3 rounded-full font-heading-sm shadow-xl hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined">auto_fix_high</span>
+                Generate Fix Suggestions
+            </button>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for table rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                const title = row.querySelector('td:first-child').innerText;
+                console.log(`Inspecting issue: ${title}`);
+                // In a real app, this would open a side panel or modal
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agentic Tester - Review &amp; Edit Test Cases</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-background": "#1b1b24",
+                        "error": "#ba1a1a",
+                        "running": "#2563eb",
+                        "outline-variant": "#c7c4d8",
+                        "outline": "#777587",
+                        "secondary-fixed": "#e5e2e0",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-error": "#ffffff",
+                        "bg-subtle": "#f4f4f3",
+                        "on-primary-container": "#dad7ff",
+                        "info-border": "#a5f3fc",
+                        "pass": "#16a34a",
+                        "fail": "#dc2626",
+                        "on-surface": "#1b1b24",
+                        "secondary-fixed-dim": "#c9c6c4",
+                        "border-strong": "#b0b0aa",
+                        "pass-bg": "#f0fdf4",
+                        "accent-text": "#4338ca",
+                        "surface-container-low": "#f5f2ff",
+                        "on-secondary-container": "#636261",
+                        "info-bg": "#ecfeff",
+                        "bg-page": "#f9f9f8",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-container": "#f0ecf9",
+                        "on-secondary-fixed-variant": "#474745",
+                        "on-surface-variant": "#464555",
+                        "info": "#0891b2",
+                        "warn-bg": "#fffbeb",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "running-border": "#bfdbfe",
+                        "tertiary": "#7e3000",
+                        "surface-variant": "#e4e1ee",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "inverse-surface": "#302f39",
+                        "accent-border": "#c7d2fe",
+                        "surface-container-lowest": "#ffffff",
+                        "warn-border": "#fde68a",
+                        "primary-fixed": "#e2dfff",
+                        "inverse-on-surface": "#f3effc",
+                        "surface-bright": "#fcf8ff",
+                        "tertiary-container": "#a44100",
+                        "primary": "#3525cd",
+                        "warn": "#d97706",
+                        "on-primary-fixed": "#0f0069",
+                        "surface-container-highest": "#e4e1ee",
+                        "on-tertiary-fixed": "#351000",
+                        "pass-border": "#bbf7d0",
+                        "running-bg": "#eff6ff",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "text-disabled": "#c8c8c4",
+                        "accent-light": "#eef2ff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "surface-dim": "#dcd8e5",
+                        "secondary": "#5f5e5d",
+                        "surface-tint": "#4d44e3",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "bg-surface": "#ffffff",
+                        "border-light": "#e8e8e5",
+                        "text-secondary": "#6b6b69",
+                        "border-default": "#d4d4d0",
+                        "surface-container-high": "#eae6f4",
+                        "primary-container": "#4f46e5",
+                        "surface": "#fcf8ff",
+                        "background": "#fcf8ff",
+                        "text-tertiary": "#9b9b98",
+                        "fail-bg": "#fef2f2",
+                        "secondary-container": "#e2dfdd",
+                        "tertiary-fixed": "#ffdbcc",
+                        "bg-hover": "#efefed",
+                        "fail-border": "#fecaca",
+                        "on-secondary-fixed": "#1c1c1a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "4px",
+                        "xl": "6px",
+                        "full": "8px"
+                    },
+                    "spacing": {
+                        "sp-3": "12px",
+                        "sp-12": "48px",
+                        "sp-1": "4px",
+                        "sp-6": "24px",
+                        "sp-5": "20px",
+                        "sp-4": "16px",
+                        "sp-8": "32px",
+                        "sp-2": "8px"
+                    },
+                    "fontFamily": {
+                        "mono-sm": ["JetBrains Mono"],
+                        "heading-lg": ["Inter"],
+                        "display": ["Inter"],
+                        "heading-sm": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "heading-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "mono-base": ["JetBrains Mono"],
+                        "label": ["Inter"],
+                        "stat-number": ["Inter"]
+                    },
+                    "fontSize": {
+                        "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "heading-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "heading-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "heading-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "caption": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+                        "mono-base": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "stat-number": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+        .material-symbols-outlined { font-size: 18px; vertical-align: middle; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #d4d4d0; border-radius: 2px; }
+        .active-nav { background-color: #ffffff; color: #3525cd; font-weight: 600; border-radius: 0.5rem; }
+    </style>
+</head>
+<body class="bg-bg-page text-on-background min-h-screen flex">
+<!-- LEFT SIDEBAR -->
+<aside class="w-[220px] fixed inset-y-0 left-0 bg-white border-r border-border-light flex flex-col p-sp-4 gap-sp-2 z-40">
+<div class="mb-sp-6 px-sp-2">
+<h1 class="font-heading-md text-heading-md font-bold text-on-surface">Agentic Tester</h1>
+<p class="font-caption text-caption text-text-tertiary">QA IDE</p>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-sp-3 px-sp-3 py-sp-2 text-text-secondary hover:bg-bg-hover rounded-xl transition-colors font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-sp-3 px-sp-3 py-sp-2 bg-white text-primary font-semibold rounded-xl border border-border-light/10 shadow-sm font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined" data-icon="account_tree">account_tree</span>
+<span>Functional Tests</span>
+</a>
+<a class="flex items-center gap-sp-3 px-sp-3 py-sp-2 text-text-secondary hover:bg-bg-hover rounded-xl transition-colors font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined" data-icon="play_circle">play_circle</span>
+<span>Runs</span>
+</a>
+<a class="flex items-center gap-sp-3 px-sp-3 py-sp-2 text-text-secondary hover:bg-bg-hover rounded-xl transition-colors font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-sp-3 px-sp-3 py-sp-2 text-text-secondary hover:bg-bg-hover rounded-xl transition-colors font-body-sm text-body-sm" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Help</span>
+</a>
+</nav>
+<button class="mt-auto mb-sp-4 bg-primary text-on-primary py-sp-2 px-sp-4 rounded-xl font-label text-label flex items-center justify-center gap-sp-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+            New Test
+        </button>
+<div class="pt-sp-4 border-t border-border-light">
+<a class="flex items-center gap-sp-3 px-sp-3 py-sp-2 text-text-tertiary hover:text-error transition-colors font-caption text-caption" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Log Out</span>
+</a>
+</div>
+</aside>
+<!-- MAIN CONTENT -->
+<main class="ml-[220px] flex-1 min-h-screen bg-bg-page p-sp-6 flex flex-col gap-sp-4 pb-32">
+<!-- PAGE HEADER ROW -->
+<header class="flex justify-between items-center">
+<div class="flex flex-col">
+<h2 class="font-heading-lg text-heading-lg text-[#111110]">Test Plan</h2>
+</div>
+<div class="flex items-center gap-sp-4">
+<span class="font-body-sm text-body-sm text-text-tertiary">57 tests generated</span>
+<button class="px-sp-4 py-[38px] h-[38px] flex items-center bg-white border border-border-default rounded-xl font-label text-label text-on-surface hover:bg-bg-hover transition-colors">
+                    Regenerate All
+                </button>
+<button class="px-sp-4 py-[38px] h-[38px] flex items-center bg-primary-container text-on-primary rounded-xl font-label text-label hover:opacity-90 transition-opacity">
+                    Confirm &amp; Run →
+                </button>
+</div>
+</header>
+<!-- COPILOT BAR -->
+<section class="w-full">
+<div class="bg-accent-light border border-accent-border rounded-full p-sp-3 px-sp-4">
+<div class="flex items-center gap-sp-3">
+<span class="material-symbols-outlined text-primary-container" data-icon="auto_awesome">auto_awesome</span>
+<input class="flex-1 bg-transparent border-none focus:ring-0 font-body-sm text-body-sm text-on-surface-variant placeholder:text-text-tertiary" placeholder="Describe changes to the test plan..." type="text"/>
+<div class="flex items-center gap-sp-2">
+<button class="font-label text-label text-text-tertiary hover:text-on-surface px-sp-2">Clear</button>
+<button class="bg-primary-container text-on-primary px-sp-4 py-sp-1.5 rounded-full font-label text-label">Generate</button>
+</div>
+</div>
+<!-- Scrolling Chips -->
+<div class="mt-sp-2 flex items-center gap-sp-2 overflow-x-auto no-scrollbar py-1">
+<button class="whitespace-nowrap px-sp-3 py-sp-1 rounded-full border border-accent-border bg-white text-primary-container font-label text-caption hover:bg-accent-light transition-colors">Focus on checkout</button>
+<button class="whitespace-nowrap px-sp-3 py-sp-1 rounded-full border border-accent-border bg-white text-primary-container font-label text-caption hover:bg-accent-light transition-colors">Add edge cases</button>
+<button class="whitespace-nowrap px-sp-3 py-sp-1 rounded-full border border-accent-border bg-white text-primary-container font-label text-caption hover:bg-accent-light transition-colors">Skip auth tests</button>
+<button class="whitespace-nowrap px-sp-3 py-sp-1 rounded-full border border-accent-border bg-white text-primary-container font-label text-caption hover:bg-accent-light transition-colors">Mobile viewports</button>
+<button class="whitespace-nowrap px-sp-3 py-sp-1 rounded-full border border-accent-border bg-white text-primary-container font-label text-caption hover:bg-accent-light transition-colors">Accessibility check</button>
+</div>
+</div>
+</section>
+<!-- THREE-COLUMN TEST PLAN VIEW -->
+<section class="flex-1 flex flex-col gap-sp-4 mt-sp-2">
+<!-- Tabs -->
+<div class="flex items-center gap-sp-2 border-b border-border-light">
+<button class="px-sp-6 py-sp-2 border-b-2 border-primary-container text-primary-container font-heading-sm text-heading-sm">Plan A</button>
+<button class="px-sp-6 py-sp-2 border-b-2 border-transparent text-text-tertiary hover:text-text-secondary font-heading-sm text-heading-sm">Plan B</button>
+<button class="px-sp-6 py-sp-2 border-b-2 border-transparent text-text-tertiary hover:text-text-secondary font-heading-sm text-heading-sm">Plan C</button>
+</div>
+<!-- Columns -->
+<div class="grid grid-cols-3 gap-sp-3">
+<!-- COLUMN 1: Plan A -->
+<div class="bg-white border border-border-light rounded-full flex flex-col h-[480px] overflow-hidden">
+<div class="p-sp-4 border-b border-border-light flex justify-between items-center bg-white sticky top-0 z-10">
+<div class="flex items-center gap-sp-2">
+<h3 class="font-heading-sm text-heading-sm text-on-surface">Plan A — Full Coverage</h3>
+<span class="bg-surface-container-low text-primary-container font-caption text-caption px-sp-2 py-0.5 rounded-lg border border-outline-variant/30">57 tests</span>
+</div>
+<button class="text-text-tertiary hover:text-on-surface"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-sp-4 flex flex-col gap-sp-4">
+<!-- Group 1 -->
+<div>
+<div class="flex items-center gap-sp-2 mb-sp-2">
+<input checked="" class="rounded border-border-default text-primary focus:ring-primary-container w-4 h-4" type="checkbox"/>
+<span class="font-label text-label text-on-surface">UI/UX Audit <span class="text-text-tertiary font-normal ml-1">(12 tests)</span></span>
+</div>
+<div class="space-y-1 ml-6">
+<div class="p-sp-2 rounded-xl hover:bg-bg-page group flex items-center justify-between border border-transparent hover:border-border-light">
+<div class="flex flex-col gap-0.5">
+<p class="font-body-sm text-body-sm text-on-surface">Font family consistency</p>
+<p class="font-mono-sm text-mono-sm text-text-tertiary">3 steps · <span class="text-pass">Visual</span></p>
+</div>
+<span class="font-caption text-caption text-pass border border-pass-border bg-pass-bg px-2 py-0.5 rounded-lg">Low</span>
+</div>
+<div class="p-sp-2 rounded-xl hover:bg-bg-page group flex items-center justify-between border border-transparent hover:border-border-light">
+<div class="flex flex-col gap-0.5">
+<p class="font-body-sm text-body-sm text-on-surface">Colour contrast</p>
+<p class="font-mono-sm text-mono-sm text-text-tertiary">5 steps · <span class="text-primary">A11y</span></p>
+</div>
+<span class="font-caption text-caption text-warn border border-warn-border bg-warn-bg px-2 py-0.5 rounded-lg">Med</span>
+</div>
+<div class="p-sp-2 rounded-xl hover:bg-bg-page group flex items-center justify-between border border-transparent hover:border-border-light">
+<div class="flex flex-col gap-0.5">
+<p class="font-body-sm text-body-sm text-on-surface">Button padding</p>
+<p class="font-mono-sm text-mono-sm text-text-tertiary">2 steps · <span class="text-pass">Visual</span></p>
+</div>
+<span class="font-caption text-caption text-pass border border-pass-border bg-pass-bg px-2 py-0.5 rounded-lg">Low</span>
+</div>
+</div>
+</div>
+<!-- Group 2 -->
+<div>
+<div class="flex items-center gap-sp-2 mb-sp-2">
+<input checked="" class="rounded border-border-default text-primary focus:ring-primary-container w-4 h-4" type="checkbox"/>
+<span class="font-label text-label text-on-surface">Content Audit <span class="text-text-tertiary font-normal ml-1">(8 tests)</span></span>
+</div>
+<div class="space-y-1 ml-6">
+<div class="p-sp-2 rounded-xl hover:bg-bg-page group flex items-center justify-between border border-transparent hover:border-border-light">
+<div class="flex flex-col gap-0.5">
+<p class="font-body-sm text-body-sm text-on-surface">Dead link discovery</p>
+<p class="font-mono-sm text-mono-sm text-text-tertiary">12 steps · <span class="text-fail">SEO</span></p>
+</div>
+<span class="font-caption text-caption text-fail border border-fail-border bg-fail-bg px-2 py-0.5 rounded-lg">High</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- COLUMN 2: Plan B -->
+<div class="bg-white border border-border-light rounded-full flex flex-col h-[480px] overflow-hidden opacity-80 hover:opacity-100 transition-opacity">
+<div class="p-sp-4 border-b border-border-light flex justify-between items-center bg-white sticky top-0 z-10">
+<div class="flex items-center gap-sp-2">
+<h3 class="font-heading-sm text-heading-sm text-on-surface">Plan B — Checkout Focus</h3>
+<span class="bg-surface-container-low text-primary-container font-caption text-caption px-sp-2 py-0.5 rounded-lg border border-outline-variant/30">24 tests</span>
+</div>
+<button class="text-text-tertiary hover:text-on-surface"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-sp-4 flex flex-col gap-sp-4">
+<div>
+<div class="flex items-center gap-sp-2 mb-sp-2">
+<input checked="" class="rounded border-border-default text-primary focus:ring-primary-container w-4 h-4" type="checkbox"/>
+<span class="font-label text-label text-on-surface">Payment Methods <span class="text-text-tertiary font-normal ml-1">(15 tests)</span></span>
+</div>
+<div class="space-y-1 ml-6">
+<div class="p-sp-2 rounded-xl hover:bg-bg-page group flex items-center justify-between border border-transparent hover:border-border-light">
+<div class="flex flex-col gap-0.5">
+<p class="font-body-sm text-body-sm text-on-surface">Stripe 3DS flow</p>
+<p class="font-mono-sm text-mono-sm text-text-tertiary">8 steps · <span class="text-primary">E2E</span></p>
+</div>
+<span class="font-caption text-caption text-fail border border-fail-border bg-fail-bg px-2 py-0.5 rounded-lg">High</span>
+</div>
+<div class="p-sp-2 rounded-xl hover:bg-bg-page group flex items-center justify-between border border-transparent hover:border-border-light">
+<div class="flex flex-col gap-0.5">
+<p class="font-body-sm text-body-sm text-on-surface">Apple Pay integration</p>
+<p class="font-mono-sm text-mono-sm text-text-tertiary">4 steps · <span class="text-primary">E2E</span></p>
+</div>
+<span class="font-caption text-caption text-fail border border-fail-border bg-fail-bg px-2 py-0.5 rounded-lg">High</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- COLUMN 3: Plan C -->
+<div class="bg-white border border-border-light rounded-full flex flex-col h-[480px] overflow-hidden opacity-80 hover:opacity-100 transition-opacity">
+<div class="p-sp-4 border-b border-border-light flex justify-between items-center bg-white sticky top-0 z-10">
+<div class="flex items-center gap-sp-2">
+<h3 class="font-heading-sm text-heading-sm text-on-surface">Plan C — Critical Path</h3>
+<span class="bg-surface-container-low text-primary-container font-caption text-caption px-sp-2 py-0.5 rounded-lg border border-outline-variant/30">9 tests</span>
+</div>
+<button class="text-text-tertiary hover:text-on-surface"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-sp-4 flex flex-col gap-sp-4">
+<div class="bg-fail-bg border border-fail-border rounded-xl p-sp-3 mb-sp-2">
+<p class="font-caption text-caption text-fail uppercase tracking-wider font-bold">Priority High Only</p>
+</div>
+<div class="space-y-1">
+<div class="p-sp-2 rounded-xl hover:bg-bg-page group flex items-center justify-between border border-transparent hover:border-border-light">
+<div class="flex flex-col gap-0.5">
+<p class="font-body-sm text-body-sm text-on-surface">User Authentication</p>
+<p class="font-mono-sm text-mono-sm text-text-tertiary">4 steps · <span class="text-primary">Security</span></p>
+</div>
+<span class="font-caption text-caption text-fail border border-fail-border bg-fail-bg px-2 py-0.5 rounded-lg">High</span>
+</div>
+<div class="p-sp-2 rounded-xl hover:bg-bg-page group flex items-center justify-between border border-transparent hover:border-border-light">
+<div class="flex flex-col gap-0.5">
+<p class="font-body-sm text-body-sm text-on-surface">Database Write Sync</p>
+<p class="font-mono-sm text-mono-sm text-text-tertiary">7 steps · <span class="text-primary">Backend</span></p>
+</div>
+<span class="font-caption text-caption text-fail border border-fail-border bg-fail-bg px-2 py-0.5 rounded-lg">High</span>
+</div>
+<div class="p-sp-2 rounded-xl hover:bg-bg-page group flex items-center justify-between border border-transparent hover:border-border-light">
+<div class="flex flex-col gap-0.5">
+<p class="font-body-sm text-body-sm text-on-surface">Payment Confirmation</p>
+<p class="font-mono-sm text-mono-sm text-text-tertiary">9 steps · <span class="text-primary">E2E</span></p>
+</div>
+<span class="font-caption text-caption text-fail border border-fail-border bg-fail-bg px-2 py-0.5 rounded-lg">High</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CONFIRMATION FOOTER BAR -->
+<footer class="fixed bottom-0 left-[220px] right-0 h-20 bg-white border-t border-border-light flex items-center px-sp-8 justify-between z-50">
+<div class="flex flex-col">
+<div class="flex items-center gap-sp-2">
+<span class="w-2 h-2 rounded-full bg-pass"></span>
+<span class="font-heading-sm text-heading-sm text-on-surface">Plan A selected</span>
+</div>
+<p class="font-body-sm text-body-sm text-text-tertiary">57 tests · Est. 4 min · 12 parallel agents</p>
+</div>
+<div class="flex items-center gap-sp-4">
+<button class="px-sp-4 py-sp-2 font-label text-label text-text-tertiary hover:text-on-surface transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined" data-icon="auto_fix">auto_fix</span>
+                    Edit in Copilot
+                </button>
+<button class="px-sp-4 py-sp-2 font-label text-label text-text-tertiary hover:text-error transition-colors">Start Over</button>
+<button class="bg-primary-container text-on-primary px-sp-8 py-sp-3 rounded-full font-heading-sm text-heading-sm hover:opacity-90 active:scale-95 transition-all">
+                    Confirm Plan A &amp; Run →
+                </button>
+</div>
+</footer>
+</main>
+<script>
+        // Micro-interaction for tabs
+        const tabs = document.querySelectorAll('button[class*="border-b-2"]');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('border-primary-container', 'text-primary-container');
+                    t.classList.add('border-transparent', 'text-text-tertiary');
+                });
+                tab.classList.add('border-primary-container', 'text-primary-container');
+                tab.classList.remove('border-transparent', 'text-text-tertiary');
+            });
+        });
+
+        // Search highlight effect
+        const input = document.querySelector('input[type="text"]');
+        const copilotBar = input?.closest('div.bg-accent-light');
+        input?.addEventListener('focus', () => {
+            copilotBar.classList.add('ring-2', 'ring-primary-container/20');
+        });
+        input?.addEventListener('blur', () => {
+            copilotBar.classList.remove('ring-2', 'ring-primary-container/20');
+        });
+    </script>
+</body></html>
