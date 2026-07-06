@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agentic Tester - Live Execution</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "accent-border": "#c7d2fe",
+                      "surface-container-highest": "#e4e1ee",
+                      "error-container": "#ffdad6",
+                      "fail-border": "#fecaca",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-tint": "#4d44e3",
+                      "inverse-on-surface": "#f3effc",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "fail": "#dc2626",
+                      "inverse-primary": "#c3c0ff",
+                      "pass-border": "#bbf7d0",
+                      "surface-variant": "#e4e1ee",
+                      "border-strong": "#b0b0aa",
+                      "surface-container-low": "#f5f2ff",
+                      "running-border": "#bfdbfe",
+                      "pass-bg": "#f0fdf4",
+                      "text-tertiary": "#9b9b98",
+                      "on-secondary-fixed": "#1c1c1a",
+                      "on-surface": "#1b1b24",
+                      "running": "#2563eb",
+                      "on-tertiary-container": "#ffd2be",
+                      "on-secondary-container": "#636261",
+                      "surface": "#fcf8ff",
+                      "surface-dim": "#dcd8e5",
+                      "on-error": "#ffffff",
+                      "accent-text": "#4338ca",
+                      "on-tertiary": "#ffffff",
+                      "secondary-fixed-dim": "#c9c6c4",
+                      "bg-page": "#f9f9f8",
+                      "on-surface-variant": "#464555",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed": "#ffdbcc",
+                      "bg-hover": "#efefed",
+                      "secondary-fixed": "#e5e2e0",
+                      "running-bg": "#eff6ff",
+                      "info-bg": "#ecfeff",
+                      "surface-container-high": "#eae6f4",
+                      "on-background": "#1b1b24",
+                      "background": "#fcf8ff",
+                      "pass": "#16a34a",
+                      "info-border": "#a5f3fc",
+                      "border-light": "#e8e8e5",
+                      "bg-surface": "#ffffff",
+                      "info": "#0891b2",
+                      "surface-container": "#f0ecf9",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "accent-light": "#eef2ff",
+                      "inverse-surface": "#302f39",
+                      "primary-fixed": "#e2dfff",
+                      "warn": "#d97706",
+                      "tertiary-container": "#a44100",
+                      "border-default": "#d4d4d0",
+                      "secondary": "#5f5e5d",
+                      "primary": "#3525cd",
+                      "on-tertiary-fixed": "#351000",
+                      "outline": "#777587",
+                      "tertiary": "#7e3000",
+                      "text-disabled": "#c8c8c4",
+                      "secondary-container": "#e2dfdd",
+                      "fail-bg": "#fef2f2",
+                      "error": "#ba1a1a",
+                      "text-secondary": "#6b6b69",
+                      "on-primary-fixed": "#0f0069",
+                      "warn-bg": "#fffbeb",
+                      "tertiary-fixed-dim": "#ffb695",
+                      "outline-variant": "#c7c4d8",
+                      "on-secondary-fixed-variant": "#474745",
+                      "on-primary-container": "#dad7ff",
+                      "warn-border": "#fde68a",
+                      "bg-subtle": "#f4f4f3",
+                      "surface-bright": "#fcf8ff",
+                      "on-tertiary-fixed-variant": "#7b2f00",
+                      "primary-container": "#4f46e5",
+                      "on-error-container": "#93000a"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sp-6": "24px",
+                      "sp-3": "12px",
+                      "sp-8": "32px",
+                      "sp-5": "20px",
+                      "sp-2": "8px",
+                      "sp-12": "48px",
+                      "sp-1": "4px",
+                      "sp-4": "16px"
+              },
+              "fontFamily": {
+                      "mono-base": ["JetBrains Mono"],
+                      "label": ["Inter"],
+                      "heading-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "heading-sm": ["Inter"],
+                      "display": ["Inter"],
+                      "caption": ["Inter"],
+                      "heading-lg": ["Inter"],
+                      "stat-number": ["Inter"],
+                      "mono-sm": ["JetBrains Mono"],
+                      "body-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "mono-base": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "heading-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "heading-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                      "display": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                      "caption": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+                      "heading-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "stat-number": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+        .fill-icon { font-variation-settings: 'FILL' 1 !important; }
+        
+        @keyframes typing-cursor {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor-blink { animation: typing-cursor 1s infinite; }
+
+        @keyframes focus-ring {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 0; }
+        }
+        .animate-focus { animation: focus-ring 1.5s infinite; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d4d4d0; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-bg-page font-body-sm text-on-surface antialiased overflow-hidden h-screen flex">
+<!-- Sidebar -->
+<aside class="w-[220px] bg-white border-r border-border-light flex flex-col z-50">
+<div class="p-sp-6 flex items-center gap-sp-2">
+<span class="material-symbols-outlined text-primary font-bold">account_tree</span>
+<span class="font-heading-md text-heading-md font-bold text-on-surface">Agentic Tester</span>
+</div>
+<nav class="flex-1 px-sp-3 py-sp-4 space-y-sp-1">
+<a class="flex items-center gap-sp-3 p-sp-2 text-text-secondary hover:bg-bg-hover rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-sp-3 p-sp-2 bg-primary-container text-white font-semibold rounded-lg" href="#">
+<span class="material-symbols-outlined">play_circle</span>
+<span class="font-body-sm">Flow Tests</span>
+</a>
+<a class="flex items-center gap-sp-3 p-sp-2 text-text-secondary hover:bg-bg-hover rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-body-sm">Test Suites</span>
+</a>
+<a class="flex items-center gap-sp-3 p-sp-2 text-text-secondary hover:bg-bg-hover rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-body-sm">Runs</span>
+</a>
+<a class="flex items-center gap-sp-3 p-sp-2 text-text-secondary hover:bg-bg-hover rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-sm">Settings</span>
+</a>
+</nav>
+<div class="p-sp-4 border-t border-border-light">
+<div class="flex items-center gap-sp-2 p-sp-2 rounded-lg hover:bg-bg-hover cursor-pointer transition-colors">
+<img class="w-8 h-8 rounded-full bg-surface-container" data-alt="A professional headshot of a software developer workspace avatar, minimalist aesthetic, soft studio lighting, high-end SaaS profile style, neutral grey background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC9U9CObgBz5p1aISZEHejtUGgekIEcJTxUqv665GxvbP6md0d1tIV2aunCbBv_v8gCbdjLpNomfDlnEV506IgrO6EHNQVcJ_PgPgMYl8brKiCgg5CrxdF8KFcd-qtkiuejdwdgMXUuus9fYnMqsW6IcDX5ZvuhV3t8AjrO2eyPDBiRaQu6syK4IvjfXkIUa-_EZOHFy0fBUeWoyXJSueA3Gf3Bfc-b1YaDS-g7J1h_tsRI5ys1xZIovtYEUh8kb-16zgJU_KyjCsY"/>
+<div class="flex-1 overflow-hidden">
+<p class="font-heading-sm text-xs truncate">QA Workspace</p>
+<p class="text-caption text-text-tertiary truncate">Free Tier</p>
+</div>
+<span class="material-symbols-outlined text-text-tertiary">logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- Top Execution Bar -->
+<header class="h-[52px] bg-white border-b border-border-light flex items-center justify-between px-sp-6 gap-sp-6 flex-none">
+<div class="flex flex-col min-w-0">
+<h1 class="font-heading-sm text-heading-sm truncate">Executing Plan A</h1>
+<p class="text-caption text-text-tertiary truncate">Test 18 of 57 · Functional Tests › Form validation</p>
+</div>
+<div class="flex-1 max-w-md">
+<div class="flex items-center gap-sp-2 mb-1">
+<span class="text-caption font-medium text-text-secondary">Progress: 32%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[32%] transition-all duration-500 ease-in-out"></div>
+</div>
+</div>
+<div class="flex items-center gap-sp-6">
+<div class="flex items-center gap-sp-4 border-r border-border-light pr-sp-6">
+<div class="flex items-center gap-sp-1">
+<span class="material-symbols-outlined text-pass text-sm">check_circle</span>
+<span class="font-semibold text-pass">16</span>
+</div>
+<div class="flex items-center gap-sp-1">
+<span class="material-symbols-outlined text-warn text-sm">warning</span>
+<span class="font-semibold text-warn">1</span>
+</div>
+<div class="flex items-center gap-sp-1">
+<span class="material-symbols-outlined text-fail text-sm">cancel</span>
+<span class="font-semibold text-fail">1</span>
+</div>
+</div>
+<div class="flex items-center gap-sp-2">
+<button class="h-[34px] px-sp-4 border border-border-default bg-white rounded-lg font-heading-sm text-xs hover:bg-bg-hover transition-colors flex items-center gap-sp-2">
+<span class="material-symbols-outlined text-sm">pause</span>
+                        Pause
+                    </button>
+<button class="h-[34px] px-sp-4 bg-fail-bg text-fail rounded-lg font-heading-sm text-xs hover:bg-red-100 transition-colors flex items-center gap-sp-2">
+<span class="material-symbols-outlined text-sm">stop</span>
+                        Stop Run
+                    </button>
+</div>
+</div>
+</header>
+<!-- Dynamic Split Panels -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Live Browser Window (55%) -->
+<section class="w-[55%] border-r border-border-light bg-bg-subtle p-sp-6 flex flex-col">
+<div class="flex-1 bg-[#111110] rounded-xl overflow-hidden shadow-2xl flex flex-col border border-on-surface/10 relative">
+<!-- Browser Chrome -->
+<div class="h-10 bg-white border-b border-border-light flex items-center px-sp-4 gap-sp-4">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-green-400"></div>
+</div>
+<div class="flex-1 bg-bg-page h-7 rounded px-sp-3 flex items-center justify-between text-xs text-text-secondary border border-border-light">
+<span class="truncate">app.myproduct.com/checkout</span>
+<span class="material-symbols-outlined text-xs">refresh</span>
+</div>
+</div>
+<!-- Browser Content Viewport -->
+<div class="flex-1 overflow-auto relative p-sp-12 bg-white">
+<!-- Mock Checkout Form -->
+<div class="max-w-md mx-auto space-y-sp-6">
+<div class="flex items-center gap-sp-2 border-b border-border-light pb-sp-4">
+<span class="material-symbols-outlined text-primary">shopping_cart</span>
+<h3 class="font-heading-md">Checkout</h3>
+</div>
+<div class="space-y-sp-4">
+<div>
+<label class="font-label text-label text-text-secondary mb-1 block">Full Name</label>
+<div class="h-[38px] w-full border border-border-default rounded px-3 flex items-center bg-bg-subtle">
+<span class="text-body-sm text-on-surface">Alex Rivera</span>
+</div>
+</div>
+<div class="relative">
+<label class="font-label text-label text-text-secondary mb-1 block">Credit Card Number</label>
+<div class="relative h-[38px] w-full border-2 border-primary rounded px-3 flex items-center">
+<span class="text-body-sm text-on-surface tracking-widest">4242 4242 4242 </span>
+<span class="w-[2px] h-5 bg-primary ml-0.5 cursor-blink"></span>
+<!-- Animated Focus Ring -->
+<div class="absolute inset-0 rounded border-4 border-primary/40 animate-focus -m-1"></div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-sp-4">
+<div>
+<label class="font-label text-label text-text-secondary mb-1 block">Expiry Date</label>
+<div class="h-[38px] w-full border border-border-default rounded px-3 flex items-center"></div>
+</div>
+<div>
+<label class="font-label text-label text-text-secondary mb-1 block">CVV</label>
+<div class="h-[38px] w-full border border-border-default rounded px-3 flex items-center"></div>
+</div>
+</div>
+<div class="h-10 w-full bg-primary-container text-white font-heading-sm rounded flex items-center justify-center opacity-50">
+                                    Pay $129.00
+                                </div>
+</div>
+</div>
+<!-- Playwright Overlay Pill -->
+<div class="absolute top-sp-4 left-1/2 -translate-x-1/2 bg-on-surface text-white px-sp-4 py-sp-2 rounded-full flex items-center gap-sp-3 shadow-lg z-10">
+<svg class="animate-spin h-4 w-4 text-primary-fixed" viewbox="0 0 24 24">
+<circle class="opacity-25" cx="12" cy="12" fill="none" r="10" stroke="currentColor" stroke-width="4"></circle>
+<path class="opacity-75" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" fill="currentColor"></path>
+</svg>
+<span class="font-mono-sm text-xs">Typing card number...</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Logs + Console (45%) -->
+<section class="w-[45%] flex flex-col bg-white">
+<!-- Tab Bar -->
+<div class="h-10 border-b border-border-light flex px-sp-4 gap-sp-6 flex-none">
+<button class="h-full border-b-2 border-primary text-primary font-heading-sm text-xs px-1">Execution Log</button>
+<button class="h-full text-text-secondary font-heading-sm text-xs px-1 hover:text-on-surface transition-colors">Console</button>
+<button class="h-full text-text-secondary font-heading-sm text-xs px-1 hover:text-on-surface transition-colors">Network</button>
+<button class="h-full text-text-secondary font-heading-sm text-xs px-1 hover:text-on-surface transition-colors">Screenshots</button>
+</div>
+<!-- Log Content -->
+<div class="flex-1 overflow-auto bg-bg-page p-sp-4 font-mono-sm text-xs space-y-1">
+<div class="flex gap-sp-4 text-text-tertiary">
+<span class="w-8 shrink-0">1</span>
+<span class="flex-1">[09:42:01] <span class="text-info">INFO</span> Initializing browser instance: Chromium</span>
+</div>
+<div class="flex gap-sp-4 text-text-tertiary">
+<span class="w-8 shrink-0">2</span>
+<span class="flex-1">[09:42:04] <span class="text-info">INFO</span> Navigation to https://app.myproduct.com success</span>
+</div>
+<div class="flex gap-sp-4 text-text-tertiary">
+<span class="w-8 shrink-0">3</span>
+<span class="flex-1">[09:42:05] <span class="text-pass">PASS</span> Element ".hero-button" is visible</span>
+</div>
+<div class="flex gap-sp-4 text-text-tertiary">
+<span class="w-8 shrink-0">4</span>
+<span class="flex-1">[09:42:07] <span class="text-info">INFO</span> Clicked target "Checkout"</span>
+</div>
+<div class="flex gap-sp-4 text-text-tertiary">
+<span class="w-8 shrink-0">5</span>
+<span class="flex-1">[09:42:10] <span class="text-warn">WARN</span> API response time for /v1/cart slow (420ms)</span>
+</div>
+<div class="flex gap-sp-4 text-text-tertiary">
+<span class="w-8 shrink-0">6</span>
+<span class="flex-1">[09:42:12] <span class="text-info">INFO</span> Found form container "#checkout-form"</span>
+</div>
+<div class="flex gap-sp-4 text-text-tertiary">
+<span class="w-8 shrink-0">7</span>
+<span class="flex-1">[09:42:13] <span class="text-pass">PASS</span> Input "Full Name" focused</span>
+</div>
+<div class="flex gap-sp-4 text-text-tertiary">
+<span class="w-8 shrink-0">8</span>
+<span class="flex-1">[09:42:15] <span class="text-info">INFO</span> String "Alex Rivera" entered into [name="fullname"]</span>
+</div>
+<!-- Active Log Line -->
+<div class="flex gap-sp-4 bg-running-bg border-l-2 border-primary -mx-sp-4 px-sp-4 py-1">
+<span class="w-8 shrink-0 font-bold text-primary">9</span>
+<span class="flex-1 font-medium text-on-surface">[09:42:18] <span class="text-running">RUNNING</span> Agent: filling [name="cc-number"] with value "424242..."</span>
+</div>
+<div class="flex gap-sp-4 text-text-tertiary opacity-50 italic">
+<span class="w-8 shrink-0">10</span>
+<span class="flex-1">Waiting for next instruction...</span>
+</div>
+</div>
+<!-- Footer Console Actions -->
+<div class="h-[52px] border-t border-border-light flex items-center justify-between px-sp-4 bg-white flex-none">
+<div class="flex items-center gap-sp-4">
+<label class="flex items-center gap-sp-2 cursor-pointer">
+<div class="relative w-8 h-4 bg-primary-container rounded-full flex items-center px-0.5">
+<div class="w-3 h-3 bg-white rounded-full ml-auto"></div>
+</div>
+<span class="text-xs font-medium text-text-secondary">Auto-scrolling</span>
+</label>
+</div>
+<div class="flex items-center gap-sp-2">
+<button class="p-1 hover:bg-bg-hover rounded text-text-tertiary">
+<span class="material-symbols-outlined text-sm">search</span>
+</button>
+<button class="p-1 hover:bg-bg-hover rounded text-text-tertiary">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+<button class="p-1 hover:bg-bg-hover rounded text-text-tertiary">
+<span class="material-symbols-outlined text-sm">download</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Interrupt Banner -->
+<div class="fixed bottom-sp-6 right-sp-6 z-[100] max-w-xs animate-bounce shadow-xl">
+<div class="bg-warn-bg border border-warn-border p-sp-4 rounded-xl flex items-start gap-sp-3">
+<span class="material-symbols-outlined text-warn mt-0.5">lightbulb</span>
+<div>
+<p class="font-heading-sm text-xs text-on-tertiary-fixed mb-1">Live Tip</p>
+<p class="text-caption text-on-tertiary-fixed-variant leading-relaxed">You can interrupt this run at any time to take manual control or inspect the current state.</p>
+<button class="mt-sp-2 text-xs font-bold text-warn hover:underline">Learn more</button>
+</div>
+<button class="text-text-tertiary hover:text-on-surface">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+</div>
+<!-- UI Interaction Script -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simple logic for the typing simulator effect
+            const statusText = document.querySelector('.animate-focus + span');
+            let dots = 0;
+            setInterval(() => {
+                dots = (dots + 1) % 4;
+                const base = "Typing card number";
+                // In a real environment, we'd update log lines here
+            }, 500);
+
+            // Handle log highlighting
+            const logLines = document.querySelectorAll('.font-mono-sm > div');
+            logLines.forEach(line => {
+                line.addEventListener('click', () => {
+                    logLines.forEach(l => l.classList.remove('bg-running-bg', 'border-l-2', 'border-primary'));
+                    line.classList.add('bg-running-bg', 'border-l-2', 'border-primary');
+                });
+            });
+        });
+    </script>
+</body></html>
