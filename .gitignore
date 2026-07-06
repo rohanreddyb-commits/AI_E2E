@@ -42,6 +42,9 @@ yarn-error.log*
 .env.production.local
 *.env
 *.env.*
+!.env.example
+!*.env.example
+
 
 # Playwright & Diagnostics
 auth/
