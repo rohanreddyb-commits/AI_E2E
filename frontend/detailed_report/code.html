@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agentic Tester — Detailed Test Report</title>
+<!-- Google Fonts: Inter & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "on-tertiary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "accent-light": "#eef2ff",
+                    "surface-container-highest": "#e4e1ee",
+                    "on-primary-fixed": "#0f0069",
+                    "secondary-fixed-dim": "#c9c6c4",
+                    "secondary-fixed": "#e5e2e0",
+                    "on-secondary-container": "#636261",
+                    "surface": "#fcf8ff",
+                    "info-bg": "#ecfeff",
+                    "on-secondary": "#ffffff",
+                    "running-border": "#bfdbfe",
+                    "border-light": "#e8e8e5",
+                    "surface-container-low": "#f5f2ff",
+                    "warn-bg": "#fffbeb",
+                    "inverse-on-surface": "#f3effc",
+                    "border-default": "#d4d4d0",
+                    "surface-variant": "#e4e1ee",
+                    "on-primary-container": "#dad7ff",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "background": "#fcf8ff",
+                    "on-background": "#1b1b24",
+                    "accent-border": "#c7d2fe",
+                    "on-surface": "#1b1b24",
+                    "on-secondary-fixed": "#1c1c1a",
+                    "info": "#0891b2",
+                    "running": "#2563eb",
+                    "border-strong": "#b0b0aa",
+                    "bg-hover": "#efefed",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "accent-text": "#4338ca",
+                    "inverse-primary": "#c3c0ff",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "warn": "#d97706",
+                    "outline-variant": "#c7c4d8",
+                    "primary-container": "#4f46e5",
+                    "tertiary-container": "#a44100",
+                    "bg-subtle": "#f4f4f3",
+                    "warn-border": "#fde68a",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "surface-tint": "#4d44e3",
+                    "on-secondary-fixed-variant": "#474745",
+                    "fail-bg": "#fef2f2",
+                    "on-primary": "#ffffff",
+                    "pass": "#16a34a",
+                    "tertiary": "#7e3000",
+                    "running-bg": "#eff6ff",
+                    "error-container": "#ffdad6",
+                    "fail-border": "#fecaca",
+                    "pass-border": "#bbf7d0",
+                    "fail": "#dc2626",
+                    "info-border": "#a5f3fc",
+                    "text-tertiary": "#9b9b98",
+                    "on-surface-variant": "#464555",
+                    "inverse-surface": "#302f39",
+                    "bg-surface": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#e2dfdd",
+                    "primary": "#3525cd",
+                    "outline": "#777587",
+                    "on-tertiary-container": "#ffd2be",
+                    "text-secondary": "#6b6b69",
+                    "surface-dim": "#dcd8e5",
+                    "on-tertiary-fixed": "#351000",
+                    "secondary": "#5f5e5d",
+                    "pass-bg": "#f0fdf4",
+                    "text-disabled": "#c8c8c4",
+                    "surface-container": "#f0ecf9",
+                    "surface-container-high": "#eae6f4",
+                    "primary-fixed": "#e2dfff",
+                    "bg-page": "#f9f9f8",
+                    "tertiary-fixed": "#ffdbcc",
+                    "surface-bright": "#fcf8ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sp-8": "32px",
+                    "sp-4": "16px",
+                    "sp-2": "8px",
+                    "sp-6": "24px",
+                    "sp-3": "12px",
+                    "sp-5": "20px",
+                    "sp-12": "48px",
+                    "sp-1": "4px"
+            },
+            "fontFamily": {
+                    "mono-base": ["JetBrains Mono"],
+                    "heading-md": ["Inter"],
+                    "stat-number": ["Inter"],
+                    "label": ["Inter"],
+                    "heading-sm": ["Inter"],
+                    "caption": ["Inter"],
+                    "mono-sm": ["JetBrains Mono"],
+                    "display": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "heading-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "mono-base": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "heading-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "stat-number": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "label": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "heading-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "caption": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+                    "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "display": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "heading-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+            font-size: 18px;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d4d4d0; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-bg-page text-on-surface overflow-x-hidden">
+<!-- Sidebar Layout Container -->
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation (Fixed 220px) -->
+<aside class="fixed left-0 top-0 h-screen w-[220px] bg-bg-subtle border-r border-light flex flex-col p-sp-4 gap-sp-2 z-50">
+<div class="flex items-center gap-sp-2 mb-sp-6 px-sp-2">
+<div class="w-8 h-8 bg-primary-container rounded flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">terminal</span>
+</div>
+<h1 class="font-heading-md text-heading-md font-bold text-on-surface">Agentic Tester</h1>
+</div>
+<!-- Main Nav Items -->
+<nav class="flex-1 space-y-sp-1">
+<a class="flex items-center gap-sp-2 p-sp-2 bg-white text-primary font-semibold rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-sm text-body-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-sp-2 p-sp-2 text-text-secondary hover:bg-bg-hover rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-body-sm text-body-sm">Test Suites</span>
+</a>
+<a class="flex items-center gap-sp-2 p-sp-2 text-text-secondary hover:bg-bg-hover rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">play_circle</span>
+<span class="font-body-sm text-body-sm">Runs</span>
+</a>
+<!-- Expandable Test Results Section -->
+<div class="pt-sp-4 mt-sp-4 border-t border-light">
+<button class="flex items-center justify-between w-full px-sp-2 py-sp-1 text-text-tertiary font-label text-label uppercase tracking-wider mb-sp-2">
+                        Test Results
+                        <span class="material-symbols-outlined text-[14px]">keyboard_arrow_down</span>
+</button>
+<div class="space-y-sp-3 px-sp-2">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface">UI/UX Audit</span>
+<span class="text-caption font-caption text-fail">4 fail</span>
+</div>
+<div class="h-1 w-full bg-light rounded-full overflow-hidden">
+<div class="h-full bg-pass" style="width: 66%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface">Content Audit</span>
+<span class="text-caption font-caption text-warn">2 warn</span>
+</div>
+<div class="h-1 w-full bg-light rounded-full overflow-hidden">
+<div class="h-full bg-pass" style="width: 75%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface">Functional</span>
+<span class="text-caption font-caption text-pass">12 pass</span>
+</div>
+<div class="h-1 w-full bg-light rounded-full overflow-hidden">
+<div class="h-full bg-pass" style="width: 92%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface">Flow Tests</span>
+<span class="text-caption font-caption text-pass">9 pass</span>
+</div>
+<div class="h-1 w-full bg-light rounded-full overflow-hidden">
+<div class="h-full bg-pass" style="width: 100%"></div>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<div class="mt-auto space-y-sp-1">
+<a class="flex items-center gap-sp-2 p-sp-2 text-text-secondary hover:bg-bg-hover rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+<a class="flex items-center gap-sp-2 p-sp-2 text-text-secondary hover:bg-bg-hover rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-sm text-body-sm">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[220px] flex-1 max-w-[1100px] mx-auto px-sp-8 py-sp-8 pb-sp-12">
+<!-- Page Header -->
+<header class="flex justify-between items-start mb-sp-8">
+<div>
+<h1 class="font-heading-lg text-heading-lg font-bold text-on-surface mb-sp-1">Test Report — app.myproduct.com</h1>
+<p class="font-body-sm text-body-sm text-text-secondary">
+                        Run completed · June 24, 2026 · 2 min 41 sec · <span class="font-medium text-on-surface">Plan A</span> · 57 tests
+                    </p>
+</div>
+<div class="flex gap-sp-3">
+<button class="h-[38px] px-sp-4 bg-white border border-border-default text-on-surface font-label text-label rounded-lg hover:bg-bg-hover transition-colors flex items-center gap-sp-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export PDF
+                    </button>
+<button class="h-[38px] px-sp-4 text-text-secondary font-label text-label rounded-lg hover:bg-bg-subtle transition-colors flex items-center gap-sp-2">
+<span class="material-symbols-outlined text-[18px]">link</span>
+                        Copy Link
+                    </button>
+</div>
+</header>
+<!-- Summary Banner -->
+<section class="bg-white border border-border-light rounded-xl p-sp-6 mb-sp-8 flex items-center">
+<div class="grid grid-cols-4 flex-1">
+<div class="flex flex-col gap-sp-1 border-r border-border-light last:border-r-0 px-sp-4 first:pl-0">
+<span class="font-label text-label text-text-tertiary uppercase">Passed</span>
+<div class="flex items-baseline gap-sp-2">
+<span class="font-stat-number text-stat-number text-pass">35</span>
+<span class="text-caption font-caption text-text-tertiary">/ 57</span>
+</div>
+</div>
+<div class="flex flex-col gap-sp-1 border-r border-border-light last:border-r-0 px-sp-4">
+<span class="font-label text-label text-text-tertiary uppercase">Warnings</span>
+<span class="font-stat-number text-stat-number text-warn">3</span>
+</div>
+<div class="flex flex-col gap-sp-1 border-r border-border-light last:border-r-0 px-sp-4">
+<span class="font-label text-label text-text-tertiary uppercase">Failed</span>
+<span class="font-stat-number text-stat-number text-fail">5</span>
+</div>
+<div class="flex flex-col gap-sp-1 border-r border-border-light last:border-r-0 px-sp-4">
+<span class="font-label text-label text-text-tertiary uppercase">Total</span>
+<span class="font-stat-number text-stat-number text-[#111110]">57</span>
+</div>
+</div>
+<div class="flex items-center gap-sp-6 border-l border-border-light pl-sp-8">
+<div class="relative flex items-center justify-center">
+<!-- SVG Donut Chart -->
+<svg class="w-20 h-20 transform -rotate-90">
+<circle class="text-light" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-pass" cx="40" cy="40" fill="transparent" r="32" stroke="currentColor" stroke-dasharray="201" stroke-dashoffset="76" stroke-width="8"></circle>
+</svg>
+<span class="absolute text-caption font-bold">62%</span>
+</div>
+<div>
+<p class="font-heading-sm text-heading-sm text-on-surface">62% Pass Rate</p>
+<p class="font-caption text-caption text-text-tertiary">Performance Score: High</p>
+</div>
+</div>
+</section>
+<!-- Filter Row -->
+<section class="flex justify-between items-center mb-sp-4">
+<div class="flex items-center gap-sp-3">
+<span class="font-label text-label text-text-secondary">Filter by:</span>
+<div class="flex gap-sp-2">
+<button class="px-sp-3 py-sp-1 bg-primary text-white text-label rounded-full flex items-center gap-sp-1">All <span class="material-symbols-outlined text-[14px]">check</span></button>
+<button class="px-sp-3 py-sp-1 bg-white border border-border-default text-on-surface text-label rounded-full hover:bg-bg-hover">Passed</button>
+<button class="px-sp-3 py-sp-1 bg-white border border-border-default text-on-surface text-label rounded-full hover:bg-bg-hover">Warnings</button>
+<button class="px-sp-3 py-sp-1 bg-white border border-border-default text-on-surface text-label rounded-full hover:bg-bg-hover">Failed</button>
+</div>
+</div>
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-sp-3 top-1/2 -translate-y-1/2 text-text-tertiary">search</span>
+<input class="w-full h-[38px] pl-sp-12 pr-sp-4 border border-border-default rounded-lg text-body-sm focus:ring-2 focus:ring-primary/12 focus:border-primary outline-none transition-all" placeholder="Search test cases..." type="text"/>
+</div>
+</section>
+<!-- Test Cases List -->
+<section class="bg-white border border-border-light rounded-xl overflow-hidden mb-sp-8">
+<!-- ROW 1 (FAILED - EXPANDED) -->
+<div class="border-l-[4px] border-fail bg-fail-bg border-b border-border-light p-sp-4">
+<div class="flex items-center justify-between cursor-pointer">
+<div class="flex items-center gap-sp-4">
+<span class="material-symbols-outlined text-fail">expand_more</span>
+<h3 class="font-heading-sm text-heading-sm text-on-surface">Spelling Check — /checkout</h3>
+<div class="flex gap-sp-2">
+<span class="px-sp-2 py-0.5 bg-fail-border text-fail text-[10px] font-bold rounded-sm uppercase tracking-tighter">FAIL</span>
+<span class="px-sp-2 py-0.5 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-sm uppercase tracking-tighter">Content Audit</span>
+</div>
+</div>
+<span class="text-caption font-caption text-text-tertiary">Line 42</span>
+</div>
+<!-- Expanded Content -->
+<div class="mt-sp-6 pl-sp-8">
+<div class="flex gap-sp-6 border-b border-border-light mb-sp-4">
+<button class="pb-sp-2 font-label text-label text-primary border-b-2 border-primary">Steps</button>
+<button class="pb-sp-2 font-label text-label text-text-tertiary hover:text-on-surface">Expected vs Actual</button>
+<button class="pb-sp-2 font-label text-label text-text-tertiary hover:text-on-surface">Fix</button>
+<button class="pb-sp-2 font-label text-label text-text-tertiary hover:text-on-surface">Screenshot</button>
+</div>
+<!-- Steps Content -->
+<div class="space-y-sp-3 mb-sp-6">
+<div class="flex gap-sp-3 items-start">
+<span class="w-5 h-5 flex items-center justify-center bg-pass-border text-pass text-[11px] font-bold rounded-full mt-0.5">1</span>
+<p class="font-body-sm text-body-sm text-on-surface">Navigate to /checkout page</p>
+</div>
+<div class="flex gap-sp-3 items-start">
+<span class="w-5 h-5 flex items-center justify-center bg-pass-border text-pass text-[11px] font-bold rounded-full mt-0.5">2</span>
+<p class="font-body-sm text-body-sm text-on-surface">Identify primary CTA button</p>
+</div>
+<div class="flex gap-sp-3 items-start">
+<span class="w-5 h-5 flex items-center justify-center bg-pass-border text-pass text-[11px] font-bold rounded-full mt-0.5">3</span>
+<p class="font-body-sm text-body-sm text-on-surface">Extract text element from DOM</p>
+</div>
+<div class="flex flex-col gap-sp-2">
+<div class="flex gap-sp-3 items-start">
+<span class="w-5 h-5 flex items-center justify-center bg-fail-border text-fail text-[11px] font-bold rounded-full mt-0.5">4</span>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold">Read button text content</p>
+</div>
+<div class="ml-sp-8 p-sp-3 bg-white border border-fail-border rounded-lg flex items-center gap-sp-6">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-text-tertiary">Expected</span>
+<span class="font-mono-sm text-pass">"Submit"</span>
+</div>
+<span class="material-symbols-outlined text-text-disabled">arrow_forward</span>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-bold text-text-tertiary">Found</span>
+<span class="font-mono-sm text-fail">"Summbit"</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Fix Section -->
+<div class="bg-bg-page border border-border-light rounded-lg p-sp-4">
+<div class="flex items-center gap-sp-2 mb-sp-3">
+<span class="material-symbols-outlined text-fail text-[18px]">build</span>
+<span class="font-label text-label text-fail uppercase font-bold">Fix Recommendation</span>
+</div>
+<div class="bg-[#2d2d2d] rounded-lg p-sp-4 mb-sp-3">
+<code class="font-mono-base text-mono-base text-[#a9b7c6]">
+<span class="text-[#e8bf6a]">&lt;button</span> <span class="text-[#bababa]">type</span>=<span class="text-[#a5c261]">"submit"</span><span class="text-[#e8bf6a]">&gt;</span>Submit<span class="text-[#e8bf6a]">&lt;/button&gt;</span>
+</code>
+</div>
+<p class="font-body-sm text-body-sm text-text-secondary">
+                                Change the button text from <span class="font-medium text-on-surface">"Summbit"</span> to <span class="font-medium text-on-surface">"Submit"</span> in your checkout form component. This will resolve the accessibility and content audit failure.
+                            </p>
+</div>
+</div>
+</div>
+<!-- ROW 2 (WARNING - COLLAPSED) -->
+<div class="border-l-[4px] border-warn bg-warn-bg border-b border-border-light p-sp-4 flex items-center justify-between cursor-pointer group">
+<div class="flex items-center gap-sp-4">
+<span class="material-symbols-outlined text-warn group-hover:translate-x-1 transition-transform">chevron_right</span>
+<h3 class="font-heading-sm text-heading-sm text-on-surface">Spacing — margin-bottom inconsistency</h3>
+<div class="flex gap-sp-2">
+<span class="px-sp-2 py-0.5 bg-warn-border text-warn text-[10px] font-bold rounded-sm uppercase tracking-tighter">WARN</span>
+<span class="px-sp-2 py-0.5 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-sm uppercase tracking-tighter">UI/UX Audit</span>
+</div>
+</div>
+<span class="text-caption font-caption text-text-tertiary">Line 156</span>
+</div>
+<!-- ROW 3 (PASSED - COLLAPSED) -->
+<div class="border-l-[4px] border-pass border-b border-border-light p-sp-4 flex items-center justify-between cursor-pointer hover:bg-bg-page transition-colors">
+<div class="flex items-center gap-sp-4">
+<span class="material-symbols-outlined text-pass">check_circle</span>
+<h3 class="font-heading-sm text-heading-sm text-on-surface">Login form submission</h3>
+<div class="flex gap-sp-2">
+<span class="px-sp-2 py-0.5 bg-pass-border text-pass text-[10px] font-bold rounded-sm uppercase tracking-tighter">PASS</span>
+<span class="px-sp-2 py-0.5 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-sm uppercase tracking-tighter">Functional</span>
+</div>
+</div>
+<span class="text-caption font-caption text-text-tertiary">Line 89</span>
+</div>
+<!-- ROW 4 (PASSED - COLLAPSED) -->
+<div class="border-l-[4px] border-pass border-b border-border-light p-sp-4 flex items-center justify-between cursor-pointer hover:bg-bg-page transition-colors">
+<div class="flex items-center gap-sp-4">
+<span class="material-symbols-outlined text-pass">check_circle</span>
+<h3 class="font-heading-sm text-heading-sm text-on-surface">Auth gate enforcement</h3>
+<div class="flex gap-sp-2">
+<span class="px-sp-2 py-0.5 bg-pass-border text-pass text-[10px] font-bold rounded-sm uppercase tracking-tighter">PASS</span>
+<span class="px-sp-2 py-0.5 bg-secondary-container text-on-secondary-container text-[10px] font-bold rounded-sm uppercase tracking-tighter">Flow Tests</span>
+</div>
+</div>
+<span class="text-caption font-caption text-text-tertiary">Line 212</span>
+</div>
+<!-- LOAD MORE -->
+<div class="p-sp-6 flex justify-center">
+<button class="px-sp-6 py-sp-2 text-text-secondary font-label text-label rounded-lg hover:bg-bg-subtle transition-colors">
+                        Show 53 more tests
+                    </button>
+</div>
+</section>
+<!-- Bottom Export Card -->
+<section class="bg-white border border-border-light rounded-xl p-sp-6 flex items-center justify-between">
+<div class="flex items-center gap-sp-5">
+<div class="w-12 h-12 bg-accent-light rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">cloud_download</span>
+</div>
+<div>
+<h3 class="font-heading-md text-heading-md text-on-surface mb-0.5">Download report</h3>
+<p class="font-body-sm text-body-sm text-text-secondary">All results, screenshots, and fix recommendations.</p>
+</div>
+</div>
+<div class="flex gap-sp-2">
+<button class="h-[34px] px-sp-3 bg-white border border-border-default text-on-surface font-label text-caption rounded-lg hover:bg-bg-hover transition-colors flex items-center gap-sp-2">
+<span class="material-symbols-outlined text-[16px]">code</span>
+                        test_suite.spec.ts
+                    </button>
+<button class="h-[34px] px-sp-3 bg-white border border-border-default text-on-surface font-label text-caption rounded-lg hover:bg-bg-hover transition-colors flex items-center gap-sp-2">
+<span class="material-symbols-outlined text-[16px]">bug_report</span>
+                        bug_report.json
+                    </button>
+<button class="h-[34px] px-sp-3 bg-white border border-border-default text-on-surface font-label text-caption rounded-lg hover:bg-bg-hover transition-colors flex items-center gap-sp-2">
+<span class="material-symbols-outlined text-[16px]">html</span>
+                        run_summary.html
+                    </button>
+</div>
+</section>
+<!-- Footer Integration -->
+<footer class="w-full py-sp-8 border-t border-light mt-sp-12 flex flex-col md:flex-row justify-between items-center text-caption font-caption text-text-tertiary">
+<p>© 2024 Agentic Tester AI. All rights reserved.</p>
+<div class="flex gap-sp-4 mt-sp-4 md:mt-0">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Support</a>
+<a class="hover:text-primary transition-colors" href="#">Twitter</a>
+</div>
+</footer>
+</main>
+</div>
+<!-- Micro-interactions Script -->
+<script>
+        // Simple search input hover effect
+        const searchInput = document.querySelector('input');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.01]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.01]');
+        });
+
+        // Simulating tab switching
+        const tabs = document.querySelectorAll('.font-label.text-label.text-text-tertiary');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                const parent = e.target.parentElement;
+                parent.querySelectorAll('button').forEach(b => {
+                    b.classList.remove('text-primary', 'border-b-2', 'border-primary');
+                    b.classList.add('text-text-tertiary');
+                });
+                e.target.classList.add('text-primary', 'border-b-2', 'border-primary');
+                e.target.classList.remove('text-text-tertiary');
+            });
+        });
+    </script>
+</body></html>
