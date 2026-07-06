@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agentic Tester — AI-Powered QA IDE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9f8;
+            color: #1b1b24;
+            -webkit-font-smoothing: antialiased;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+        }
+        /* Custom scrollbar for minimalist look */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d4d4d0; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b0b0aa; }
+        
+        .grid-pattern {
+            background-image: radial-gradient(#d4d4d0 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "pass": "#16a34a",
+                    "fail": "#dc2626",
+                    "info-border": "#a5f3fc",
+                    "on-surface": "#1b1b24",
+                    "secondary-fixed-dim": "#c9c6c4",
+                    "border-strong": "#b0b0aa",
+                    "pass-bg": "#f0fdf4",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "bg-subtle": "#f4f4f3",
+                    "on-error": "#ffffff",
+                    "on-primary-container": "#dad7ff",
+                    "secondary-fixed": "#e5e2e0",
+                    "error": "#ba1a1a",
+                    "on-background": "#1b1b24",
+                    "on-primary": "#ffffff",
+                    "running": "#2563eb",
+                    "outline-variant": "#c7c4d8",
+                    "outline": "#777587",
+                    "warn-border": "#fde68a",
+                    "inverse-on-surface": "#f3effc",
+                    "primary-fixed": "#e2dfff",
+                    "tertiary-container": "#a44100",
+                    "surface-bright": "#fcf8ff",
+                    "primary": "#3525cd",
+                    "warn-bg": "#fffbeb",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "running-border": "#bfdbfe",
+                    "surface-container-lowest": "#ffffff",
+                    "accent-border": "#c7d2fe",
+                    "inverse-surface": "#302f39",
+                    "tertiary": "#7e3000",
+                    "on-tertiary-container": "#ffd2be",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "surface-variant": "#e4e1ee",
+                    "surface-container": "#f0ecf9",
+                    "inverse-primary": "#c3c0ff",
+                    "on-secondary-fixed-variant": "#474745",
+                    "info": "#0891b2",
+                    "on-surface-variant": "#464555",
+                    "accent-text": "#4338ca",
+                    "info-bg": "#ecfeff",
+                    "on-secondary-container": "#636261",
+                    "surface-container-low": "#f5f2ff",
+                    "bg-page": "#f9f9f8",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "secondary": "#5f5e5d",
+                    "surface-dim": "#dcd8e5",
+                    "surface-tint": "#4d44e3",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "bg-surface": "#ffffff",
+                    "running-bg": "#eff6ff",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "text-disabled": "#c8c8c4",
+                    "accent-light": "#eef2ff",
+                    "pass-border": "#bbf7d0",
+                    "warn": "#d97706",
+                    "on-primary-fixed": "#0f0069",
+                    "surface-container-highest": "#e4e1ee",
+                    "on-tertiary-fixed": "#351000",
+                    "tertiary-fixed": "#ffdbcc",
+                    "bg-hover": "#efefed",
+                    "on-secondary-fixed": "#1c1c1a",
+                    "fail-border": "#fecaca",
+                    "surface": "#fcf8ff",
+                    "background": "#fcf8ff",
+                    "secondary-container": "#e2dfdd",
+                    "text-tertiary": "#9b9b98",
+                    "fail-bg": "#fef2f2",
+                    "surface-container-high": "#eae6f4",
+                    "primary-container": "#4f46e5",
+                    "border-light": "#e8e8e5",
+                    "text-secondary": "#6b6b69",
+                    "border-default": "#d4d4d0"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sp-1": "4px",
+                    "sp-12": "48px",
+                    "sp-3": "12px",
+                    "sp-2": "8px",
+                    "sp-8": "32px",
+                    "sp-4": "16px",
+                    "sp-5": "20px",
+                    "sp-6": "24px"
+            },
+            "fontFamily": {
+                    "mono-base": ["JetBrains Mono"],
+                    "caption": ["Inter"],
+                    "label": ["Inter"],
+                    "heading-sm": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "heading-lg": ["Inter"],
+                    "display": ["Inter"],
+                    "mono-sm": ["JetBrains Mono"],
+                    "body-md": ["Inter"],
+                    "heading-md": ["Inter"],
+                    "stat-number": ["Inter"]
+            },
+            "fontSize": {
+                    "mono-base": ["13px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "caption": ["11px", {"lineHeight": "14px", "fontWeight": "400"}],
+                    "label": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "heading-sm": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "heading-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "mono-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "heading-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "stat-number": ["24px", {"lineHeight": "32px", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-bg-page overflow-x-hidden">
+<!-- Section 1: Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 h-[52px] bg-white border-b border-border-light flex items-center justify-between px-sp-6">
+<div class="flex items-center gap-sp-2">
+<div class="w-6 h-6 bg-primary-container rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px]">robot_2</span>
+</div>
+<span class="font-heading-sm text-[15px] font-semibold text-on-surface">Agentic Tester</span>
+</div>
+<nav class="hidden md:flex items-center gap-sp-6">
+<a class="font-label text-text-secondary hover:text-on-surface transition-colors" href="#">Documentation</a>
+<a class="font-label text-text-secondary hover:text-on-surface transition-colors flex items-center gap-1" href="#">
+                GitHub
+                <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+<button class="bg-primary-container text-white h-[34px] px-sp-4 rounded-lg font-label text-[13px] hover:opacity-90 transition-opacity flex items-center gap-1">
+                Launch App
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</nav>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<main class="pt-[52px]">
+<!-- Section 2: Hero -->
+<section class="flex flex-col items-center text-center px-sp-6 py-[72px] pb-[64px] relative overflow-hidden">
+<!-- Subtle Grid Background -->
+<div class="absolute inset-0 grid-pattern opacity-40 pointer-events-none"></div>
+<div class="max-w-[680px] relative z-10">
+<div class="inline-flex items-center bg-accent-light border border-accent-border px-sp-3 py-sp-1 rounded-full mb-sp-6">
+<span class="font-label text-accent-text text-[12px]">AI-Powered QA Automation</span>
+</div>
+<h1 class="font-display text-display text-on-surface mb-sp-4 tracking-tight">
+                    Test any web application. Automatically.
+                </h1>
+<p class="font-body-md text-text-secondary max-w-[520px] mx-auto leading-relaxed mb-sp-8">
+                    Agentic Tester logs into your app, maps every screen, generates hundreds of test cases using AI, executes them in real time, and delivers a detailed report — in minutes, not weeks.
+                </p>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-sp-4">
+<button class="w-full sm:w-auto bg-primary-container text-white px-sp-8 h-[44px] rounded-lg font-heading-sm flex items-center justify-center gap-2 hover:opacity-95 transition-all">
+                        Start Testing Now
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="w-full sm:w-auto bg-white border border-border-default text-on-surface px-sp-8 h-[44px] rounded-lg font-heading-sm hover:bg-bg-hover transition-all">
+                        Watch Demo
+                    </button>
+</div>
+</div>
+<!-- Hero Mockup/Visual -->
+<div class="mt-[64px] w-full max-w-[1000px] border border-border-light bg-white rounded-xl p-sp-1 overflow-hidden">
+<div class="bg-bg-subtle border border-border-light rounded-lg h-[400px] flex items-center justify-center overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist high-fidelity UI dashboard of a QA software IDE called Agentic Tester. The interface features a dark left sidebar, a main content area with a running test graph showing green pass rates, and a real-time terminal window at the bottom displaying automated scripts. The lighting is bright and professionally calibrated for a corporate tech aesthetic, utilizing a palette of whites, soft greys, and indigo accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUI_vU2uPKKuVF0zhz8zKx_QSHHVZ6Xfuy9IoTHyBRlZm9JT6PqYvjhf7S0ex1fTQi95ZZ7ZijyrG2tLzMwPm8_a4TJ9GzZzan2L5xDkznq1UAbY50py9orMReoiHLxAOFMQDRNS5x1g9ZZOk6VrK76ykpZAHl0b2ERkjNL1Bqi524ZA2HdInBTtxifUjbqPCv-OxJfMtjesNAComkWv0uF55dLAbc366nx0HBqo5j_3xlnWL78PsIctvDuF6wu8y6Yb_eXOulrpBa"/>
+</div>
+</div>
+</section>
+<!-- Section 3: How it Works -->
+<section class="bg-white border-y border-border-light py-[56px]">
+<div class="max-w-[1100px] mx-auto px-sp-6">
+<div class="mb-sp-12">
+<h2 class="font-heading-lg text-on-surface mb-1">How it works</h2>
+<p class="font-body-sm text-text-secondary">Five steps from URL to detailed test report.</p>
+</div>
+<div class="max-w-[900px] mx-auto">
+<div class="relative flex items-center justify-between">
+<!-- Connecting Line -->
+<div class="absolute top-[16px] left-0 w-full h-[1px] bg-border-light z-0"></div>
+<!-- Step 1 -->
+<div class="relative z-10 flex flex-col items-center group">
+<div class="w-8 h-8 rounded-full bg-accent-light border border-accent-border flex items-center justify-center text-accent-text font-bold text-[14px] transition-transform group-hover:scale-110">1</div>
+<span class="mt-sp-3 font-heading-sm text-[13px] text-on-surface">Analyse</span>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex flex-col items-center group">
+<div class="w-8 h-8 rounded-full bg-accent-light border border-accent-border flex items-center justify-center text-accent-text font-bold text-[14px] transition-transform group-hover:scale-110">2</div>
+<span class="mt-sp-3 font-heading-sm text-[13px] text-on-surface">Discover</span>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex flex-col items-center group">
+<div class="w-8 h-8 rounded-full bg-accent-light border border-accent-border flex items-center justify-center text-accent-text font-bold text-[14px] transition-transform group-hover:scale-110">3</div>
+<span class="mt-sp-3 font-heading-sm text-[13px] text-on-surface">Generate</span>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10 flex flex-col items-center group">
+<div class="w-8 h-8 rounded-full bg-accent-light border border-accent-border flex items-center justify-center text-accent-text font-bold text-[14px] transition-transform group-hover:scale-110">4</div>
+<span class="mt-sp-3 font-heading-sm text-[13px] text-on-surface">Execute</span>
+</div>
+<!-- Step 5 -->
+<div class="relative z-10 flex flex-col items-center group">
+<div class="w-8 h-8 rounded-full bg-accent-light border border-accent-border flex items-center justify-center text-accent-text font-bold text-[14px] transition-transform group-hover:scale-110">5</div>
+<span class="mt-sp-3 font-heading-sm text-[13px] text-on-surface">Report</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Key Capabilities -->
+<section class="bg-bg-page py-[56px]">
+<div class="max-w-[1100px] mx-auto px-sp-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sp-6">
+<!-- Card 1 -->
+<div class="bg-white border border-border-light rounded-xl p-sp-6 border-l-[3px] border-l-primary-container">
+<div class="w-10 h-10 rounded-lg bg-bg-subtle flex items-center justify-center mb-sp-4">
+<span class="material-symbols-outlined text-primary-container">visibility</span>
+</div>
+<h3 class="font-heading-md text-on-surface mb-sp-2">UI/UX Audit</h3>
+<p class="font-body-sm text-text-secondary">Detect accessibility issues, visual regressions, and broken components across different viewport sizes automatically.</p>
+</div>
+<!-- Card 2 -->
+<div class="bg-white border border-border-light rounded-xl p-sp-6 border-l-[3px] border-l-info">
+<div class="w-10 h-10 rounded-lg bg-info-bg flex items-center justify-center mb-sp-4">
+<span class="material-symbols-outlined text-info">description</span>
+</div>
+<h3 class="font-heading-md text-on-surface mb-sp-2">Content Audit</h3>
+<p class="font-body-sm text-text-secondary">Scan for 404s, broken links, SEO metadata gaps, and spelling errors across your entire application Sitemap.</p>
+</div>
+<!-- Card 3 -->
+<div class="bg-white border border-border-light rounded-xl p-sp-6 border-l-[3px] border-l-pass">
+<div class="w-10 h-10 rounded-lg bg-pass-bg flex items-center justify-center mb-sp-4">
+<span class="material-symbols-outlined text-pass">checklist</span>
+</div>
+<h3 class="font-heading-md text-on-surface mb-sp-2">Functional Tests</h3>
+<p class="font-body-sm text-text-secondary">AI agents verify business logic, form validation, and data integrity by interacting with your application like a human.</p>
+</div>
+<!-- Card 4 -->
+<div class="bg-white border border-border-light rounded-xl p-sp-6 border-l-[3px] border-l-warn">
+<div class="w-10 h-10 rounded-lg bg-warn-bg flex items-center justify-center mb-sp-4">
+<span class="material-symbols-outlined text-warn">route</span>
+</div>
+<h3 class="font-heading-md text-on-surface mb-sp-2">Flow Tests</h3>
+<p class="font-body-sm text-text-secondary">End-to-end critical path monitoring (Checkout, Onboarding, Sign-up) ensures your main funnels are always operational.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Launch Configuration Form -->
+<section class="bg-white border-t border-border-light py-[56px] pb-[72px]">
+<div class="max-w-[1100px] mx-auto px-sp-6 flex flex-col items-center">
+<div class="text-center mb-[40px]">
+<h2 class="font-display text-[24px] text-on-surface mb-sp-2">Ready to launch?</h2>
+<p class="font-body-md text-text-secondary">Configure your first test run in seconds.</p>
+</div>
+<div class="w-full max-w-[640px] bg-white border border-border-light rounded-xl p-[28px] md:p-[32px]">
+<form class="space-y-sp-6">
+<!-- URL Field -->
+<div>
+<label class="block font-label text-on-surface mb-sp-2">Application URL</label>
+<div class="relative">
+<span class="absolute left-sp-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-text-tertiary text-[18px]">language</span>
+<input class="w-full h-[38px] pl-sp-12 border border-border-default rounded-lg font-body-sm focus:ring-2 focus:ring-primary-container/10 focus:border-primary-container outline-none transition-all" placeholder="https://app.yourproduct.com" type="text"/>
+</div>
+</div>
+<!-- Authentication -->
+<div>
+<label class="block font-label text-on-surface mb-sp-2">Authentication</label>
+<div class="flex gap-sp-2">
+<button class="flex-1 h-[34px] bg-primary-container text-white rounded-lg font-label text-[12px] flex items-center justify-center" type="button">Manual Login</button>
+<button class="flex-1 h-[34px] bg-white border border-border-default text-text-secondary rounded-lg font-label text-[12px] flex items-center justify-center hover:bg-bg-hover" type="button">JWT Token</button>
+<button class="flex-1 h-[34px] bg-white border border-border-default text-text-secondary rounded-lg font-label text-[12px] flex items-center justify-center hover:bg-bg-hover" type="button">SSO / OAuth</button>
+</div>
+</div>
+<!-- Focus Instructions -->
+<div>
+<label class="block font-label text-on-surface mb-sp-2">Focus Instructions</label>
+<textarea class="w-full min-h-[80px] p-sp-3 border border-border-default rounded-lg font-body-sm focus:ring-2 focus:ring-primary-container/10 focus:border-primary-container outline-none resize-none" placeholder="e.g. Focus primarily on the checkout flow and user profile settings..."></textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-sp-6">
+<!-- Execution Speed -->
+<div>
+<label class="block font-label text-on-surface mb-sp-2">Execution Speed</label>
+<input class="w-full h-1.5 bg-border-light rounded-lg appearance-none cursor-pointer accent-primary-container" type="range"/>
+<div class="flex justify-between mt-sp-1">
+<span class="font-caption text-text-tertiary">Safe</span>
+<span class="font-caption text-text-tertiary">Balanced</span>
+<span class="font-caption text-text-tertiary">Turbo</span>
+</div>
+</div>
+<!-- Test Scope -->
+<div>
+<label class="block font-label text-on-surface mb-sp-2">Test Scope</label>
+<div class="flex flex-wrap gap-sp-2">
+<span class="px-sp-2 py-sp-1 bg-bg-subtle border border-border-light rounded text-on-surface font-caption flex items-center gap-1 cursor-pointer hover:border-primary-container">
+                                        Smoke
+                                        <span class="material-symbols-outlined text-[12px]">check</span>
+</span>
+<span class="px-sp-2 py-sp-1 bg-white border border-border-light rounded text-text-secondary font-caption cursor-pointer hover:border-primary-container">Regression</span>
+<span class="px-sp-2 py-sp-1 bg-white border border-border-light rounded text-text-secondary font-caption cursor-pointer hover:border-primary-container">Performance</span>
+</div>
+</div>
+</div>
+<button class="w-full h-[44px] bg-primary-container text-white rounded-lg font-heading-sm flex items-center justify-center gap-2 hover:opacity-90 transition-all mt-sp-4" type="submit">
+                            Analyse &amp; Generate Tests
+                            <span class="material-symbols-outlined text-[18px]">bolt</span>
+</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-sp-12 px-sp-6 border-t border-border-light bg-white">
+<div class="max-w-[1100px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-sp-8">
+<div class="flex flex-col gap-sp-2">
+<div class="flex items-center gap-sp-2">
+<div class="w-5 h-5 bg-on-surface rounded-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[12px]">robot_2</span>
+</div>
+<span class="font-heading-sm text-on-surface">Agentic Tester</span>
+</div>
+<p class="font-caption text-text-tertiary">© 2024 Agentic Tester AI. All rights reserved.</p>
+</div>
+<div class="flex flex-wrap gap-x-sp-8 gap-y-sp-4">
+<a class="font-caption text-text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-caption text-text-secondary hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-caption text-text-secondary hover:text-primary transition-colors" href="#">Contact Support</a>
+<a class="font-caption text-text-secondary hover:text-primary transition-colors" href="#">Twitter</a>
+<a class="font-caption text-text-secondary hover:text-primary transition-colors" href="#">LinkedIn</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for the form buttons
+        document.querySelectorAll('button[type="button"]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const parent = this.parentElement;
+                parent.querySelectorAll('button').forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-white');
+                    b.classList.add('bg-white', 'text-text-secondary', 'border', 'border-border-default');
+                });
+                this.classList.remove('bg-white', 'text-text-secondary', 'border', 'border-border-default');
+                this.classList.add('bg-primary-container', 'text-white');
+            });
+        });
+    </script>
+</body></html>
