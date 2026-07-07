@@ -1,0 +1,478 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Rohan_projects\\unisys_\\backend_node\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "generated-tests/run-71XP7YybYw0kEae0Fjvt3/",
+      "--reporter=json",
+      "--output=reports/run-71XP7YybYw0kEae0Fjvt3"
+    ],
+    "configFile": "C:\\Rohan_projects\\unisys_\\backend_node\\playwright.config.ts",
+    "rootDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 5
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-71XP7YybYw0kEae0Fjvt3",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 5
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 6,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_01.spec.ts",
+      "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_01.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Touch Target Size for Search Button",
+          "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_01.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "71XP7YybYw0kEae0Fjvt3_scenario_01",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2501,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#search-icon\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#search-icon\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_01.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_01.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Touch Target Size for Search Button'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'71XP7YybYw0kEae0Fjvt3_scenario_01'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'#search-icon'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_01.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#search-icon\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Touch Target Size for Search Button', () => {\n  4 |   test('71XP7YybYw0kEae0Fjvt3_scenario_01', async ({ page }) => {\n> 5 |     await page.goto('#search-icon');\n    |                ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_01.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T15:12:29.335Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-71XP7YybYw0kEae0Fjvt3\\run-71XP7YybYw0kEae0Fjvt3--62e43-ybYw0kEae0Fjvt3-scenario-01-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_01.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "717018324109e092a9ca-a06f5f65e62d25be592a",
+              "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_01.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_02.spec.ts",
+      "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_02.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Color Contrast for Subscribe Button",
+          "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_02.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "71XP7YybYw0kEae0Fjvt3_scenario_02",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 6762,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.subscribe-button')\nExpected: \u001b[32m\"color contrast ratio is at least 4.5:1\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.subscribe-button')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.subscribe-button')\nExpected: \u001b[32m\"color contrast ratio is at least 4.5:1\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.subscribe-button')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_02.spec.ts:5:53",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_02.spec.ts",
+                          "column": 53,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Color Contrast for Subscribe Button'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'71XP7YybYw0kEae0Fjvt3_scenario_02'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.subscribe-button'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'color contrast ratio is at least 4.5:1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_02.spec.ts",
+                            "column": 53,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.subscribe-button')\nExpected: \u001b[32m\"color contrast ratio is at least 4.5:1\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.subscribe-button')\u001b[22m\n\n\n  3 | test.describe('Color Contrast for Subscribe Button', () => {\n  4 |   test('71XP7YybYw0kEae0Fjvt3_scenario_02', async ({ page }) => {\n> 5 |     await expect(page.locator('.subscribe-button')).toHaveText('color contrast ratio is at least 4.5:1');\n    |                                                     ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_02.spec.ts:5:53"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T15:12:29.376Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-71XP7YybYw0kEae0Fjvt3\\run-71XP7YybYw0kEae0Fjvt3--5f984-ybYw0kEae0Fjvt3-scenario-02-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_02.spec.ts",
+                        "column": 53,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0fc1218d647067a07cac-1b20135fbcc0e691aa7b",
+              "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_02.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_03.spec.ts",
+      "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_03.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Check for Typos in 'Subscribe' Text",
+          "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_03.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "71XP7YybYw0kEae0Fjvt3_scenario_03",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 2295,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: .subscribe-button::text\nExpected: \u001b[32m\"text is correct and error-free\"\u001b[39m\nError: Unexpected token \":\" while parsing css selector \".subscribe-button::text\". Did you mean to CSS.escape it?\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for .subscribe-button::text\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: .subscribe-button::text\nExpected: \u001b[32m\"text is correct and error-free\"\u001b[39m\nError: Unexpected token \":\" while parsing css selector \".subscribe-button::text\". Did you mean to CSS.escape it?\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for .subscribe-button::text\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_03.spec.ts:5:59",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_03.spec.ts",
+                          "column": 59,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check for Typos in \\'Subscribe\\' Text'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'71XP7YybYw0kEae0Fjvt3_scenario_03'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.subscribe-button::text'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'text is correct and error-free'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_03.spec.ts",
+                            "column": 59,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: .subscribe-button::text\nExpected: \u001b[32m\"text is correct and error-free\"\u001b[39m\nError: Unexpected token \":\" while parsing css selector \".subscribe-button::text\". Did you mean to CSS.escape it?\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for .subscribe-button::text\u001b[22m\n\n\n  3 | test.describe('Check for Typos in \\'Subscribe\\' Text', () => {\n  4 |   test('71XP7YybYw0kEae0Fjvt3_scenario_03', async ({ page }) => {\n> 5 |     await expect(page.locator('.subscribe-button::text')).toHaveText('text is correct and error-free');\n    |                                                           ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_03.spec.ts:5:59"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T15:12:29.352Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-71XP7YybYw0kEae0Fjvt3\\run-71XP7YybYw0kEae0Fjvt3--0dadb-ybYw0kEae0Fjvt3-scenario-03-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_03.spec.ts",
+                        "column": 59,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "a5027b8f73576ef6a128-3f73a4bd35392aba6668",
+              "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_03.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_04.spec.ts",
+      "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_04.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Verify Search Form Submission",
+          "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_04.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "71XP7YybYw0kEae0Fjvt3_scenario_04",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 11356,
+                      "error": {
+                        "message": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('#search-icon')\u001b[22m\n",
+                        "stack": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('#search-icon')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_04.spec.ts:5:40",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_04.spec.ts",
+                          "column": 40,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Verify Search Form Submission'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'71XP7YybYw0kEae0Fjvt3_scenario_04'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#search-icon'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.search-bar input'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'QA testing'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m     \u001b[90m// Custom action: submit on .search-bar form\u001b[39m\n \u001b[90m 8 |\u001b[39m   })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_04.spec.ts",
+                            "column": 40,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('#search-icon')\u001b[22m\n\n\n  3 | test.describe('Verify Search Form Submission', () => {\n  4 |   test('71XP7YybYw0kEae0Fjvt3_scenario_04', async ({ page }) => {\n> 5 |     await page.locator('#search-icon').click();\n    |                                        ^\n  6 |     await page.locator('.search-bar input').fill('QA testing');\n  7 |     // Custom action: submit on .search-bar form\n  8 |   });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_04.spec.ts:5:40"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T15:12:29.379Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-71XP7YybYw0kEae0Fjvt3\\run-71XP7YybYw0kEae0Fjvt3--e60f2-ybYw0kEae0Fjvt3-scenario-04-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_04.spec.ts",
+                        "column": 40,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "709db921dc3c8efe40c6-ce1da53776605e1386c1",
+              "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_04.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_05.spec.ts",
+      "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_05.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Validate Navigation from Homepage to Video Details Page",
+          "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_05.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "71XP7YybYw0kEae0Fjvt3_scenario_05",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 9998,
+                      "error": {
+                        "message": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('.video-title')\u001b[22m\n",
+                        "stack": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('.video-title')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_05.spec.ts:5:40",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_05.spec.ts",
+                          "column": 40,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Validate Navigation from Homepage to Video Details Page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'71XP7YybYw0kEae0Fjvt3_scenario_05'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.video-title'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_05.spec.ts",
+                            "column": 40,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('.video-title')\u001b[22m\n\n\n  3 | test.describe('Validate Navigation from Homepage to Video Details Page', () => {\n  4 |   test('71XP7YybYw0kEae0Fjvt3_scenario_05', async ({ page }) => {\n> 5 |     await page.locator('.video-title').click();\n    |                                        ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_05.spec.ts:5:40"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T15:12:29.368Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-71XP7YybYw0kEae0Fjvt3\\run-71XP7YybYw0kEae0Fjvt3--73e2b-ybYw0kEae0Fjvt3-scenario-05-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-71XP7YybYw0kEae0Fjvt3\\71XP7YybYw0kEae0Fjvt3_scenario_05.spec.ts",
+                        "column": 40,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "57d728f94c24ffea2a5b-4a5e1e771892ee1e5c07",
+              "file": "run-71XP7YybYw0kEae0Fjvt3/71XP7YybYw0kEae0Fjvt3_scenario_05.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-07-06T15:12:28.331Z",
+    "duration": 14725.561000000002,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

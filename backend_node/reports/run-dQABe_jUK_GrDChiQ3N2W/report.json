@@ -1,0 +1,1014 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Rohan_projects\\unisys_\\backend_node\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "generated-tests/run-dQABe_jUK_GrDChiQ3N2W/",
+      "--reporter=json",
+      "--output=reports/run-dQABe_jUK_GrDChiQ3N2W"
+    ],
+    "configFile": "C:\\Rohan_projects\\unisys_\\backend_node\\playwright.config.ts",
+    "rootDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 6
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-dQABe_jUK_GrDChiQ3N2W",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-dQABe_jUK_GrDChiQ3N2W",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-dQABe_jUK_GrDChiQ3N2W",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 6,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_01.spec.ts",
+      "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_01.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Verify touch targets for dashboard elements",
+          "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_01.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_01",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 30050,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:12.737Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--14ace-jUK-GrDChiQ3N2W-scenario-01-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9ea11a1f5175dd5dbcef-d44ba2059a328a3746ba",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_01.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_01",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "timedOut",
+                      "duration": 30036,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_01.spec.ts",
+                            "column": 45,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=\\'button\\']')\u001b[22m\n\n\n  3 | test.describe('Verify touch targets for dashboard elements', () => {\n  4 |   test('dQABe_jUK_GrDChiQ3N2W_scenario_01', async ({ page }) => {\n> 5 |     await page.locator('[role=\\'button\\']').click();\n    |                                             ^\n  6 |     await page.locator('[aria-label=\\'Dashboard Menu\\']').click();\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_01.spec.ts:5:45"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:12.772Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--14ace-jUK-GrDChiQ3N2W-scenario-01-firefox\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9ea11a1f5175dd5dbcef-54d3a119ece0f159fef3",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_01.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_01",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 3,
+                      "status": "timedOut",
+                      "duration": 30025,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:43.619Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--14ace-jUK-GrDChiQ3N2W-scenario-01-webkit\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9ea11a1f5175dd5dbcef-7af1c806adc0fbdd18dc",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_01.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+      "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Check color contrast for dashboard elements",
+          "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_02",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 5333,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\nExpected: \u001b[32m\"Contrast ratio >= 4.5:1\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\nExpected: \u001b[32m\"Contrast ratio >= 4.5:1\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts:5:104",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+                          "column": 104,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast for dashboard elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'dQABe_jUK_GrDChiQ3N2W_scenario_02'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Contrast ratio >= 4.5:1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[style*=\\'color: #ffffff;\\'] [style*=\\'background-color: #000000;\\']'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Contrast ratio >= 3:1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+                            "column": 104,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\nExpected: \u001b[32m\"Contrast ratio >= 4.5:1\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\u001b[22m\n\n\n  3 | test.describe('Check color contrast for dashboard elements', () => {\n  4 |   test('dQABe_jUK_GrDChiQ3N2W_scenario_02', async ({ page }) => {\n> 5 |     await expect(page.locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')).toHaveText('Contrast ratio >= 4.5:1');\n    |                                                                                                        ^\n  6 |     await expect(page.locator('[style*=\\'color: #ffffff;\\'] [style*=\\'background-color: #000000;\\']')).toHaveText('Contrast ratio >= 3:1');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts:5:104"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:12.759Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--dd46e-jUK-GrDChiQ3N2W-scenario-02-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+                        "column": 104,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3e32661a3dc27c16e80a-fbceac47607a5803e18a",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_02",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 5967,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\nExpected: \u001b[32m\"Contrast ratio >= 4.5:1\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\nExpected: \u001b[32m\"Contrast ratio >= 4.5:1\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts:5:104",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+                          "column": 104,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast for dashboard elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'dQABe_jUK_GrDChiQ3N2W_scenario_02'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Contrast ratio >= 4.5:1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[style*=\\'color: #ffffff;\\'] [style*=\\'background-color: #000000;\\']'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Contrast ratio >= 3:1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+                            "column": 104,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\nExpected: \u001b[32m\"Contrast ratio >= 4.5:1\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\u001b[22m\n\n\n  3 | test.describe('Check color contrast for dashboard elements', () => {\n  4 |   test('dQABe_jUK_GrDChiQ3N2W_scenario_02', async ({ page }) => {\n> 5 |     await expect(page.locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')).toHaveText('Contrast ratio >= 4.5:1');\n    |                                                                                                        ^\n  6 |     await expect(page.locator('[style*=\\'color: #ffffff;\\'] [style*=\\'background-color: #000000;\\']')).toHaveText('Contrast ratio >= 3:1');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts:5:104"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:18.823Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--dd46e-jUK-GrDChiQ3N2W-scenario-02-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+                        "column": 104,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3e32661a3dc27c16e80a-f5a61d552c34a4312c08",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_02",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5607,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\nExpected: \u001b[32m\"Contrast ratio >= 4.5:1\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\nExpected: \u001b[32m\"Contrast ratio >= 4.5:1\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts:5:104",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+                          "column": 104,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast for dashboard elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'dQABe_jUK_GrDChiQ3N2W_scenario_02'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Contrast ratio >= 4.5:1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[style*=\\'color: #ffffff;\\'] [style*=\\'background-color: #000000;\\']'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Contrast ratio >= 3:1'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+                            "column": 104,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\nExpected: \u001b[32m\"Contrast ratio >= 4.5:1\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')\u001b[22m\n\n\n  3 | test.describe('Check color contrast for dashboard elements', () => {\n  4 |   test('dQABe_jUK_GrDChiQ3N2W_scenario_02', async ({ page }) => {\n> 5 |     await expect(page.locator('[style*=\\'color: #000000;\\'] [style*=\\'background-color: #ffffff;\\']')).toHaveText('Contrast ratio >= 4.5:1');\n    |                                                                                                        ^\n  6 |     await expect(page.locator('[style*=\\'color: #ffffff;\\'] [style*=\\'background-color: #000000;\\']')).toHaveText('Contrast ratio >= 3:1');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts:5:104"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:43.620Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--dd46e-jUK-GrDChiQ3N2W-scenario-02-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+                        "column": 104,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3e32661a3dc27c16e80a-35923671c5823ce86881",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_02.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+      "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Check for typos in dashboard content",
+          "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_03",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 5273,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[class=\\'oxd-text oxd-text--p\\']')\nExpected: \u001b[32m\"No typos or grammatical errors found\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[class=\\'oxd-text oxd-text--p\\']')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[class=\\'oxd-text oxd-text--p\\']')\nExpected: \u001b[32m\"No typos or grammatical errors found\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[class=\\'oxd-text oxd-text--p\\']')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts:5:68",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+                          "column": 68,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check for typos in dashboard content'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'dQABe_jUK_GrDChiQ3N2W_scenario_03'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[class=\\'oxd-text oxd-text--p\\']'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'No typos or grammatical errors found'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+                            "column": 68,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[class=\\'oxd-text oxd-text--p\\']')\nExpected: \u001b[32m\"No typos or grammatical errors found\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[class=\\'oxd-text oxd-text--p\\']')\u001b[22m\n\n\n  3 | test.describe('Check for typos in dashboard content', () => {\n  4 |   test('dQABe_jUK_GrDChiQ3N2W_scenario_03', async ({ page }) => {\n> 5 |     await expect(page.locator('[class=\\'oxd-text oxd-text--p\\']')).toHaveText('No typos or grammatical errors found');\n    |                                                                    ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts:5:68"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:12.741Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--a252d-jUK-GrDChiQ3N2W-scenario-03-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+                        "column": 68,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "a91eb90e91e60a3c3373-cabe7c2b185b2feb68d3",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_03",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 5913,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[class=\\'oxd-text oxd-text--p\\']')\nExpected: \u001b[32m\"No typos or grammatical errors found\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[class=\\'oxd-text oxd-text--p\\']')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[class=\\'oxd-text oxd-text--p\\']')\nExpected: \u001b[32m\"No typos or grammatical errors found\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[class=\\'oxd-text oxd-text--p\\']')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts:5:68",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+                          "column": 68,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check for typos in dashboard content'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'dQABe_jUK_GrDChiQ3N2W_scenario_03'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[class=\\'oxd-text oxd-text--p\\']'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'No typos or grammatical errors found'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+                            "column": 68,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[class=\\'oxd-text oxd-text--p\\']')\nExpected: \u001b[32m\"No typos or grammatical errors found\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[class=\\'oxd-text oxd-text--p\\']')\u001b[22m\n\n\n  3 | test.describe('Check for typos in dashboard content', () => {\n  4 |   test('dQABe_jUK_GrDChiQ3N2W_scenario_03', async ({ page }) => {\n> 5 |     await expect(page.locator('[class=\\'oxd-text oxd-text--p\\']')).toHaveText('No typos or grammatical errors found');\n    |                                                                    ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts:5:68"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:18.835Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--a252d-jUK-GrDChiQ3N2W-scenario-03-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+                        "column": 68,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "a91eb90e91e60a3c3373-147f4801ae7856604d3b",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_03",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 5534,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[class=\\'oxd-text oxd-text--p\\']')\nExpected: \u001b[32m\"No typos or grammatical errors found\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[class=\\'oxd-text oxd-text--p\\']')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[class=\\'oxd-text oxd-text--p\\']')\nExpected: \u001b[32m\"No typos or grammatical errors found\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[class=\\'oxd-text oxd-text--p\\']')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts:5:68",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+                          "column": 68,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check for typos in dashboard content'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'dQABe_jUK_GrDChiQ3N2W_scenario_03'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[class=\\'oxd-text oxd-text--p\\']'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'No typos or grammatical errors found'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                    \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+                            "column": 68,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[class=\\'oxd-text oxd-text--p\\']')\nExpected: \u001b[32m\"No typos or grammatical errors found\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[class=\\'oxd-text oxd-text--p\\']')\u001b[22m\n\n\n  3 | test.describe('Check for typos in dashboard content', () => {\n  4 |   test('dQABe_jUK_GrDChiQ3N2W_scenario_03', async ({ page }) => {\n> 5 |     await expect(page.locator('[class=\\'oxd-text oxd-text--p\\']')).toHaveText('No typos or grammatical errors found');\n    |                                                                    ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts:5:68"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:43.745Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--a252d-jUK-GrDChiQ3N2W-scenario-03-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+                        "column": 68,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "a91eb90e91e60a3c3373-248a05350c46a61254fe",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_03.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_04.spec.ts",
+      "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_04.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Validate dashboard menu functionality",
+          "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_04.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_04",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "timedOut",
+                      "duration": 30065,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:12.711Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--5c69f-jUK-GrDChiQ3N2W-scenario-04-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "f5a545467f0842e3fa2b-2b8a48dcd75dedad6bc5",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_04.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_04",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 1,
+                      "status": "timedOut",
+                      "duration": 30055,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:27.175Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--5c69f-jUK-GrDChiQ3N2W-scenario-04-firefox\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "f5a545467f0842e3fa2b-f36d7288a95fc4838602",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_04.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_04",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 5,
+                      "status": "timedOut",
+                      "duration": 30025,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:44.983Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--5c69f-jUK-GrDChiQ3N2W-scenario-04-webkit\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "f5a545467f0842e3fa2b-004aa81591767598c704",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_04.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-dQABe_jUK_GrDChiQ3N2W\\dQABe_jUK_GrDChiQ3N2W_scenario_05.spec.ts",
+      "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_05.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Validate navigation from dashboard to other pages",
+          "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_05.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_05",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "timedOut",
+                      "duration": 30030,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:12.789Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--c4b15-jUK-GrDChiQ3N2W-scenario-05-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c7a6fc4b961035917539-abd95d368d2f6c0d7c98",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_05.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_05",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 2,
+                      "status": "timedOut",
+                      "duration": 30036,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:27.202Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--c4b15-jUK-GrDChiQ3N2W-scenario-05-firefox\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c7a6fc4b961035917539-e96bbdabbd175bb316f8",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_05.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "dQABe_jUK_GrDChiQ3N2W_scenario_05",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 30030,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:38:49.914Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-dQABe_jUK_GrDChiQ3N2W\\run-dQABe_jUK_GrDChiQ3N2W--c4b15-jUK-GrDChiQ3N2W-scenario-05-webkit\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "c7a6fc4b961035917539-78dc5cf70733dd74d936",
+              "file": "run-dQABe_jUK_GrDChiQ3N2W/dQABe_jUK_GrDChiQ3N2W_scenario_05.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-07-06T06:38:11.881Z",
+    "duration": 68223.519,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 15,
+    "flaky": 0
+  }
+}

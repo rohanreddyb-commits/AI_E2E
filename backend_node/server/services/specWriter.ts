@@ -32,39 +32,46 @@ test.describe('${scenario.name.replace(/'/g, "\\'")}', () => {
   return filePath;
 }
 
-/**
- * Calls Qwen to synthesize Playwright test code statements based on the JSON scenario.
- */
-export async function generateSpecCode(scenario: TestScenario): Promise<string> {
-  const systemPrompt = `You are a senior Playwright TypeScript engineer. Convert the given test scenario JSON into valid Playwright Test syntax.
-Use standard modern Playwright locators such as page.getByRole(), page.getByLabel(), page.getByPlaceholder(), page.getByText(), or page.locator() based on the step target.
-
-Assert rules:
-- ONLY use standard Playwright assertions such as expect(locator).toBeVisible(), expect(locator).toBeHidden(), expect(locator).toHaveText('string'), or expect(locator).toHaveValue('string').
-- DO NOT use non-existent or custom assertion methods (e.g. do NOT use toHaveHeight, toHaveWidth, toHavegrabbable, toBeAbove, etc.).
-- If you need to verify size or coordinates, get the bounding box first, for example:
-  const box = await page.locator('selector').boundingBox();
-  expect(box).not.toBeNull();
-  expect(box!.width).toBeGreaterThan(43);
-
-Return ONLY the test function body as a string — no imports, no test.describe or test() wrappers, and no markdown backticks. Just return the executable statements directly.`;
-
-  const userMessage = JSON.stringify(scenario, null, 2);
-  const rawCode = await qwenGenerate(systemPrompt, userMessage);
-
-  // Clean markdown block wrappers if present
-  let cleanCode = rawCode.trim();
-  if (cleanCode.startsWith('```')) {
-    const firstNewline = cleanCode.indexOf('\n');
-    if (firstNewline !== -1) {
-      cleanCode = cleanCode.slice(firstNewline + 1);
+function compileScenarioToPlaywright(scenario: TestScenario): string {
+  const codeLines: string[] = [];
+  if (!scenario.steps || !Array.isArray(scenario.steps)) return '';
+  
+  for (const step of scenario.steps) {
+    if (!step) continue;
+    let locator = `page.locator('${step.target.replace(/'/g, "\\'")}')`;
+    
+    // Parse selector elements or labels
+    if (step.target.startsWith('button') || step.target.startsWith('input') || step.target.startsWith('a[') || step.target.startsWith('.')) {
+      locator = `page.locator('${step.target.replace(/'/g, "\\'")}')`;
+    } else if (step.target.startsWith('"') || step.target.startsWith("'") || /^[a-zA-Z0-9\s]+$/.test(step.target)) {
+      const cleanVal = step.target.replace(/['"]/g, '');
+      locator = `page.getByText('${cleanVal.replace(/'/g, "\\'")}')`;
+    }
+    
+    if (step.action === 'navigate') {
+      const urlVal = step.value || step.target;
+      codeLines.push(`await page.goto('${urlVal.replace(/'/g, "\\'")}');`);
+    } else if (step.action === 'click') {
+      codeLines.push(`await ${locator}.click();`);
+    } else if (step.action === 'type') {
+      codeLines.push(`await ${locator}.fill('${(step.value || '').replace(/'/g, "\\'")}');`);
+    } else if (step.action === 'verify') {
+      if (step.assertion) {
+        codeLines.push(`await expect(${locator}).toHaveText('${step.assertion.replace(/'/g, "\\'")}');`);
+      } else {
+        codeLines.push(`await expect(${locator}).toBeVisible();`);
+      }
     } else {
-      cleanCode = cleanCode.replace(/^```[a-zA-Z]*/, '');
+      codeLines.push(`// Custom action: ${step.action} on ${step.target}`);
     }
   }
-  if (cleanCode.endsWith('```')) {
-    cleanCode = cleanCode.slice(0, -3);
-  }
-
-  return cleanCode.trim();
+  return codeLines.join('\n');
 }
+
+/**
+ * Synthesizes Playwright test code statements programmatically based on the JSON scenario.
+ */
+export async function generateSpecCode(scenario: TestScenario): Promise<string> {
+  return compileScenarioToPlaywright(scenario);
+}
+

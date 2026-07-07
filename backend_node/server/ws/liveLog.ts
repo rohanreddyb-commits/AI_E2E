@@ -1,0 +1,110 @@
+import { WebSocketServer, WebSocket } from 'ws';
+import http from 'http';
+
+// Map of runId -> Set of WebSockets
+const clientsByRun = new Map<string, Set<WebSocket>>();
+
+/**
+ * Attaches the WebSocket server to the Express HTTP server upgrade event.
+ */
+export function setupWsServer(server: http.Server): void {
+  const wss = new WebSocketServer({ noServer: true });
+
+  server.on('upgrade', (request, socket, head) => {
+    // Only handle WebSocket connections to /ws/ path
+    if (request.url?.includes('/ws/')) {
+      wss.handleUpgrade(request, socket, head, (ws) => {
+        wss.emit('connection', ws, request);
+      });
+    } else {
+      socket.destroy();
+    }
+  });
+
+  wss.on('connection', (ws, request) => {
+    const url = request.url || '';
+    const match = url.match(/\/ws\/([^/?#]+)/);
+    const runId = match ? match[1] : null;
+
+    if (!runId) {
+      console.log('[WS] Connection closed: Missing runId in URL', url);
+      ws.close(1008, 'Missing runId');
+      return;
+    }
+
+    if (!clientsByRun.has(runId)) {
+      clientsByRun.set(runId, new Set());
+    }
+    clientsByRun.get(runId)!.add(ws);
+    console.log(`[WS] Client connected for run ${runId}. Active runs:`, clientsByRun.size);
+
+    ws.on('close', () => {
+      const runClients = clientsByRun.get(runId);
+      if (runClients) {
+        runClients.delete(ws);
+        if (runClients.size === 0) {
+          clientsByRun.delete(runId);
+        }
+      }
+      console.log(`[WS] Client disconnected for run ${runId}.`);
+    });
+
+    ws.on('error', (err) => {
+      console.error(`[WS] Client connection error for run ${runId}:`, err);
+      const runClients = clientsByRun.get(runId);
+      if (runClients) {
+        runClients.delete(ws);
+        if (runClients.size === 0) {
+          clientsByRun.delete(runId);
+        }
+      }
+    });
+  });
+}
+
+/**
+ * Broadcasts stdout execution logs of a run to all connected clients.
+ */
+export function broadcastLogToWebSocket(runId: string, message: string): void {
+  const payload = JSON.stringify({
+    runId,
+    log: message,
+  });
+
+  const runClients = clientsByRun.get(runId);
+  if (runClients) {
+    for (const client of runClients) {
+      if (client.readyState === WebSocket.OPEN) {
+        try {
+          client.send(payload);
+        } catch (err) {
+          console.error(`[WS] Error sending log packet to client:`, err);
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Broadcasts base64 screenshots (CDP screencast frames) of a run to all connected clients.
+ */
+export function broadcastScreencastToWebSocket(runId: string, base64Frame: string): void {
+  const payload = JSON.stringify({
+    runId,
+    type: 'screencast',
+    screencast: base64Frame,
+  });
+
+  const runClients = clientsByRun.get(runId);
+  if (runClients) {
+    for (const client of runClients) {
+      if (client.readyState === WebSocket.OPEN) {
+        try {
+          client.send(payload);
+        } catch (err) {
+          console.error(`[WS] Error sending screencast frame to client:`, err);
+        }
+      }
+    }
+  }
+}

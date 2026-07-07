@@ -1,0 +1,1078 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Rohan_projects\\unisys_\\backend_node\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "generated-tests/run-G43qk3S-pSEfKOw1iJMvf/",
+      "--reporter=json",
+      "--output=reports/run-G43qk3S-pSEfKOw1iJMvf"
+    ],
+    "configFile": "C:\\Rohan_projects\\unisys_\\backend_node\\playwright.config.ts",
+    "rootDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 6
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-G43qk3S-pSEfKOw1iJMvf",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-G43qk3S-pSEfKOw1iJMvf",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-G43qk3S-pSEfKOw1iJMvf",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 6,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_01.spec.ts",
+      "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_01.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Verify touch target size for UI elements",
+          "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_01.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_01",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 30035,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_01.spec.ts",
+                            "column": 37,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.nav-link')\u001b[22m\n\n\n  3 | test.describe('Verify touch target size for UI elements', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_01', async ({ page }) => {\n> 5 |     await page.locator('.nav-link').click();\n    |                                     ^\n  6 |     await page.locator('#submit-btn').click();\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_01.spec.ts:5:37"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:36:49.995Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--48016-S-pSEfKOw1iJMvf-scenario-01-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "bb08cb1208f9b34a2a23-bf64a254ea71353c058b",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_01.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_01",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "timedOut",
+                      "duration": 30065,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_01.spec.ts",
+                            "column": 37,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.nav-link')\u001b[22m\n\n\n  3 | test.describe('Verify touch target size for UI elements', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_01', async ({ page }) => {\n> 5 |     await page.locator('.nav-link').click();\n    |                                     ^\n  6 |     await page.locator('#submit-btn').click();\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_01.spec.ts:5:37"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:36:50.008Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--48016-S-pSEfKOw1iJMvf-scenario-01-firefox\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "bb08cb1208f9b34a2a23-e00588b322185f73d149",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_01.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_01",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 30049,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_01.spec.ts",
+                            "column": 37,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.nav-link')\u001b[22m\n\n\n  3 | test.describe('Verify touch target size for UI elements', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_01', async ({ page }) => {\n> 5 |     await page.locator('.nav-link').click();\n    |                                     ^\n  6 |     await page.locator('#submit-btn').click();\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_01.spec.ts:5:37"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:37:21.054Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--48016-S-pSEfKOw1iJMvf-scenario-01-webkit\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "bb08cb1208f9b34a2a23-a98f7fd1487fa823f5db",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_01.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+      "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Check color contrast and alignment of UI elements",
+          "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_02",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 5376,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#headline-text')\nExpected: \u001b[32m\"Text should have sufficient contrast ratio\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#headline-text')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#headline-text')\nExpected: \u001b[32m\"Text should have sufficient contrast ratio\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#headline-text')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts:5:50",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+                          "column": 50,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast and alignment of UI elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'G43qk3S-pSEfKOw1iJMvf_scenario_02'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#headline-text'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should have sufficient contrast ratio'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.content-section'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Elements should be aligned properly'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+                            "column": 50,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#headline-text')\nExpected: \u001b[32m\"Text should have sufficient contrast ratio\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#headline-text')\u001b[22m\n\n\n  3 | test.describe('Check color contrast and alignment of UI elements', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_02', async ({ page }) => {\n> 5 |     await expect(page.locator('#headline-text')).toHaveText('Text should have sufficient contrast ratio');\n    |                                                  ^\n  6 |     await expect(page.locator('.content-section')).toHaveText('Elements should be aligned properly');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts:5:50"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:36:50.008Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--d9391-S-pSEfKOw1iJMvf-scenario-02-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+                        "column": 50,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b359b24602780b1bed90-3a4aff3be17cbfdc8acb",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_02",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 5902,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#headline-text')\nExpected: \u001b[32m\"Text should have sufficient contrast ratio\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#headline-text')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#headline-text')\nExpected: \u001b[32m\"Text should have sufficient contrast ratio\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#headline-text')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts:5:50",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+                          "column": 50,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast and alignment of UI elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'G43qk3S-pSEfKOw1iJMvf_scenario_02'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#headline-text'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should have sufficient contrast ratio'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.content-section'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Elements should be aligned properly'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+                            "column": 50,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#headline-text')\nExpected: \u001b[32m\"Text should have sufficient contrast ratio\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#headline-text')\u001b[22m\n\n\n  3 | test.describe('Check color contrast and alignment of UI elements', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_02', async ({ page }) => {\n> 5 |     await expect(page.locator('#headline-text')).toHaveText('Text should have sufficient contrast ratio');\n    |                                                  ^\n  6 |     await expect(page.locator('.content-section')).toHaveText('Elements should be aligned properly');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts:5:50"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:36:56.158Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--d9391-S-pSEfKOw1iJMvf-scenario-02-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+                        "column": 50,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b359b24602780b1bed90-d4f1cb3f627124938256",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_02",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 5604,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#headline-text')\nExpected: \u001b[32m\"Text should have sufficient contrast ratio\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#headline-text')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#headline-text')\nExpected: \u001b[32m\"Text should have sufficient contrast ratio\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#headline-text')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts:5:50",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+                          "column": 50,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast and alignment of UI elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'G43qk3S-pSEfKOw1iJMvf_scenario_02'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#headline-text'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should have sufficient contrast ratio'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.content-section'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Elements should be aligned properly'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+                            "column": 50,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#headline-text')\nExpected: \u001b[32m\"Text should have sufficient contrast ratio\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('#headline-text')\u001b[22m\n\n\n  3 | test.describe('Check color contrast and alignment of UI elements', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_02', async ({ page }) => {\n> 5 |     await expect(page.locator('#headline-text')).toHaveText('Text should have sufficient contrast ratio');\n    |                                                  ^\n  6 |     await expect(page.locator('.content-section')).toHaveText('Elements should be aligned properly');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts:5:50"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:37:21.036Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--d9391-S-pSEfKOw1iJMvf-scenario-02-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+                        "column": 50,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b359b24602780b1bed90-c7f4924bc81311eb58ac",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_02.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+      "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Inspect page text for content errors",
+          "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_03",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 5353,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.cta-button')\nExpected: \u001b[32m\"CTA text should be clear and descriptive\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.cta-button')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.cta-button')\nExpected: \u001b[32m\"CTA text should be clear and descriptive\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.cta-button')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts:5:47",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+                          "column": 47,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect page text for content errors'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'G43qk3S-pSEfKOw1iJMvf_scenario_03'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.cta-button'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'CTA text should be clear and descriptive'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#content-description'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text content should have no grammatical errors or typos'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+                            "column": 47,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.cta-button')\nExpected: \u001b[32m\"CTA text should be clear and descriptive\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.cta-button')\u001b[22m\n\n\n  3 | test.describe('Inspect page text for content errors', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_03', async ({ page }) => {\n> 5 |     await expect(page.locator('.cta-button')).toHaveText('CTA text should be clear and descriptive');\n    |                                               ^\n  6 |     await expect(page.locator('#content-description')).toHaveText('Text content should have no grammatical errors or typos');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts:5:47"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:36:50.002Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--aa889-S-pSEfKOw1iJMvf-scenario-03-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+                        "column": 47,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "dba7c26fbf87f1925d91-d8d6fe703dbdf90157f3",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_03",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 5926,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.cta-button')\nExpected: \u001b[32m\"CTA text should be clear and descriptive\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.cta-button')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.cta-button')\nExpected: \u001b[32m\"CTA text should be clear and descriptive\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.cta-button')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts:5:47",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+                          "column": 47,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect page text for content errors'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'G43qk3S-pSEfKOw1iJMvf_scenario_03'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.cta-button'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'CTA text should be clear and descriptive'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#content-description'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text content should have no grammatical errors or typos'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+                            "column": 47,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.cta-button')\nExpected: \u001b[32m\"CTA text should be clear and descriptive\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.cta-button')\u001b[22m\n\n\n  3 | test.describe('Inspect page text for content errors', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_03', async ({ page }) => {\n> 5 |     await expect(page.locator('.cta-button')).toHaveText('CTA text should be clear and descriptive');\n    |                                               ^\n  6 |     await expect(page.locator('#content-description')).toHaveText('Text content should have no grammatical errors or typos');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts:5:47"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:36:56.167Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--aa889-S-pSEfKOw1iJMvf-scenario-03-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+                        "column": 47,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "dba7c26fbf87f1925d91-0eb02dcd1e4f7cc181ab",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_03",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 5646,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.cta-button')\nExpected: \u001b[32m\"CTA text should be clear and descriptive\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.cta-button')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.cta-button')\nExpected: \u001b[32m\"CTA text should be clear and descriptive\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.cta-button')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts:5:47",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+                          "column": 47,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect page text for content errors'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'G43qk3S-pSEfKOw1iJMvf_scenario_03'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.cta-button'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'CTA text should be clear and descriptive'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                               \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'#content-description'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text content should have no grammatical errors or typos'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+                            "column": 47,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.cta-button')\nExpected: \u001b[32m\"CTA text should be clear and descriptive\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.cta-button')\u001b[22m\n\n\n  3 | test.describe('Inspect page text for content errors', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_03', async ({ page }) => {\n> 5 |     await expect(page.locator('.cta-button')).toHaveText('CTA text should be clear and descriptive');\n    |                                               ^\n  6 |     await expect(page.locator('#content-description')).toHaveText('Text content should have no grammatical errors or typos');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts:5:47"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:37:21.022Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--aa889-S-pSEfKOw1iJMvf-scenario-03-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+                        "column": 47,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "dba7c26fbf87f1925d91-747ac7a02e644ae918d3",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_03.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_04.spec.ts",
+      "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_04.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Validate form operations and field validations",
+          "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_04.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_04",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "timedOut",
+                      "duration": 30033,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_04.spec.ts",
+                            "column": 40,
+                            "line": 5
+                          },
+                          "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#input-field')\u001b[22m\n\n\n  3 | test.describe('Validate form operations and field validations', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_04', async ({ page }) => {\n> 5 |     await page.locator('#input-field').fill('test input');\n    |                                        ^\n  6 |     await page.locator('#submit-btn').click();\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_04.spec.ts:5:40"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:36:50.011Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--e08f3-S-pSEfKOw1iJMvf-scenario-04-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3bcafc831c474da9ee74-d2bae13b85a226e5f840",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_04.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_04",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 1,
+                      "status": "timedOut",
+                      "duration": 30027,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_04.spec.ts",
+                            "column": 40,
+                            "line": 5
+                          },
+                          "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#input-field')\u001b[22m\n\n\n  3 | test.describe('Validate form operations and field validations', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_04', async ({ page }) => {\n> 5 |     await page.locator('#input-field').fill('test input');\n    |                                        ^\n  6 |     await page.locator('#submit-btn').click();\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_04.spec.ts:5:40"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:37:03.338Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--e08f3-S-pSEfKOw1iJMvf-scenario-04-firefox\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3bcafc831c474da9ee74-7583a047208d643bcb00",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_04.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_04",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 5,
+                      "status": "timedOut",
+                      "duration": 30027,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_04.spec.ts",
+                            "column": 40,
+                            "line": 5
+                          },
+                          "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#input-field')\u001b[22m\n\n\n  3 | test.describe('Validate form operations and field validations', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_04', async ({ page }) => {\n> 5 |     await page.locator('#input-field').fill('test input');\n    |                                        ^\n  6 |     await page.locator('#submit-btn').click();\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_04.spec.ts:5:40"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:37:22.335Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--e08f3-S-pSEfKOw1iJMvf-scenario-04-webkit\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3bcafc831c474da9ee74-ce52059df37f5725990c",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_04.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_05.spec.ts",
+      "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_05.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Test multi-page navigation flows",
+          "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_05.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_05",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "timedOut",
+                      "duration": 30024,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_05.spec.ts",
+                            "column": 37,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.nav-link')\u001b[22m\n\n\n  3 | test.describe('Test multi-page navigation flows', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_05', async ({ page }) => {\n> 5 |     await page.locator('.nav-link').click();\n    |                                     ^\n  6 |     await expect(page.locator('#secondary-page')).toHaveText('Secondary page should load correctly and retain session state');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_05.spec.ts:5:37"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:36:49.986Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--43ff3-S-pSEfKOw1iJMvf-scenario-05-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "21ad5c51c0f1ab896a1a-acdd0dd37f5ad550c9f8",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_05.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_05",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 2,
+                      "status": "timedOut",
+                      "duration": 30032,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_05.spec.ts",
+                            "column": 37,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.nav-link')\u001b[22m\n\n\n  3 | test.describe('Test multi-page navigation flows', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_05', async ({ page }) => {\n> 5 |     await page.locator('.nav-link').click();\n    |                                     ^\n  6 |     await expect(page.locator('#secondary-page')).toHaveText('Secondary page should load correctly and retain session state');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_05.spec.ts:5:37"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:37:03.948Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--43ff3-S-pSEfKOw1iJMvf-scenario-05-firefox\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "21ad5c51c0f1ab896a1a-ca91e361062108c624af",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_05.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "G43qk3S-pSEfKOw1iJMvf_scenario_05",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 4,
+                      "status": "timedOut",
+                      "duration": 30036,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_05.spec.ts",
+                            "column": 37,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.nav-link')\u001b[22m\n\n\n  3 | test.describe('Test multi-page navigation flows', () => {\n  4 |   test('G43qk3S-pSEfKOw1iJMvf_scenario_05', async ({ page }) => {\n> 5 |     await page.locator('.nav-link').click();\n    |                                     ^\n  6 |     await expect(page.locator('#secondary-page')).toHaveText('Secondary page should load correctly and retain session state');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-G43qk3S-pSEfKOw1iJMvf\\G43qk3S-pSEfKOw1iJMvf_scenario_05.spec.ts:5:37"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T05:37:27.141Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-G43qk3S-pSEfKOw1iJMvf\\run-G43qk3S-pSEfKOw1iJMvf--43ff3-S-pSEfKOw1iJMvf-scenario-05-webkit\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "21ad5c51c0f1ab896a1a-ce881ddf09f29f8388d7",
+              "file": "run-G43qk3S-pSEfKOw1iJMvf/G43qk3S-pSEfKOw1iJMvf_scenario_05.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-07-06T05:36:49.173Z",
+    "duration": 68122.101,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 15,
+    "flaky": 0
+  }
+}
