@@ -1,0 +1,459 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Rohan_projects\\unisys_\\backend_node\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "generated-tests/run-T8R6gaJJib8V4QgtX5rW8/",
+      "--reporter=json",
+      "--output=reports/run-T8R6gaJJib8V4QgtX5rW8"
+    ],
+    "configFile": "C:\\Rohan_projects\\unisys_\\backend_node\\playwright.config.ts",
+    "rootDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 5
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-T8R6gaJJib8V4QgtX5rW8",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 5
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 6,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_01.spec.ts",
+      "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_01.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Touch Target Size for Video Thumbnails",
+          "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_01.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "T8R6gaJJib8V4QgtX5rW8_scenario_01",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1400,
+                      "error": {
+                        "message": "Error: locator.click: SyntaxError: Failed to execute 'querySelectorAll' on 'Document': '[role=\"button\" or role=\"link\"]' is not a valid selector.\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\nCall log:\n\u001b[2m  - waiting for locator('[role=\"button\" or role=\"link\"]')\u001b[22m\n",
+                        "stack": "Error: locator.click: SyntaxError: Failed to execute 'querySelectorAll' on 'Document': '[role=\"button\" or role=\"link\"]' is not a valid selector.\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\nCall log:\n\u001b[2m  - waiting for locator('[role=\"button\" or role=\"link\"]')\u001b[22m\n\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_01.spec.ts:5:58",
+                        "location": {
+                          "file": "<anonymous>",
+                          "column": 41,
+                          "line": 5448
+                        }
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<anonymous>",
+                            "column": 41,
+                            "line": 5448
+                          },
+                          "message": "Error: locator.click: SyntaxError: Failed to execute 'querySelectorAll' on 'Document': '[role=\"button\" or role=\"link\"]' is not a valid selector.\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\nCall log:\n\u001b[2m  - waiting for locator('[role=\"button\" or role=\"link\"]')\u001b[22m\n\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_01.spec.ts:5:58"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:41:16.572Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-T8R6gaJJib8V4QgtX5rW8\\run-T8R6gaJJib8V4QgtX5rW8--d6f45-JJib8V4QgtX5rW8-scenario-01-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<anonymous>",
+                        "column": 41,
+                        "line": 5448
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "37f71b47ba0fd62d58bb-671a462bd558e68a60fc",
+              "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_01.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_02.spec.ts",
+      "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_02.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Color Contrast for Text Elements",
+          "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_02.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "T8R6gaJJib8V4QgtX5rW8_scenario_02",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 906,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[aria-label or text content]')\nExpected: \u001b[32m\"Text elements should have sufficient contrast ratio with their background\"\u001b[39m\nError: SyntaxError: Failed to execute 'querySelectorAll' on 'Document': '[aria-label or text content]' is not a valid selector.\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[aria-label or text content]')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[aria-label or text content]')\nExpected: \u001b[32m\"Text elements should have sufficient contrast ratio with their background\"\u001b[39m\nError: SyntaxError: Failed to execute 'querySelectorAll' on 'Document': '[aria-label or text content]' is not a valid selector.\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[aria-label or text content]')\u001b[22m\n\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_02.spec.ts:5:64",
+                        "location": {
+                          "file": "<anonymous>",
+                          "column": 41,
+                          "line": 5448
+                        }
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<anonymous>",
+                            "column": 41,
+                            "line": 5448
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[aria-label or text content]')\nExpected: \u001b[32m\"Text elements should have sufficient contrast ratio with their background\"\u001b[39m\nError: SyntaxError: Failed to execute 'querySelectorAll' on 'Document': '[aria-label or text content]' is not a valid selector.\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[aria-label or text content]')\u001b[22m\n\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_02.spec.ts:5:64"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:41:16.585Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-T8R6gaJJib8V4QgtX5rW8\\run-T8R6gaJJib8V4QgtX5rW8--0b72e-JJib8V4QgtX5rW8-scenario-02-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<anonymous>",
+                        "column": 41,
+                        "line": 5448
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "a5b470a4438051b7bbdc-39173a6c0f71193090fc",
+              "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_02.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_03.spec.ts",
+      "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_03.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Check for Typos and Grammar in Video Descriptions",
+          "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_03.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "T8R6gaJJib8V4QgtX5rW8_scenario_03",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 904,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[aria-label or video description]')\nExpected: \u001b[32m\"Text should be free of spelling and grammatical errors\"\u001b[39m\nError: SyntaxError: Failed to execute 'querySelectorAll' on 'Document': '[aria-label or video description]' is not a valid selector.\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[aria-label or video description]')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[aria-label or video description]')\nExpected: \u001b[32m\"Text should be free of spelling and grammatical errors\"\u001b[39m\nError: SyntaxError: Failed to execute 'querySelectorAll' on 'Document': '[aria-label or video description]' is not a valid selector.\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[aria-label or video description]')\u001b[22m\n\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_03.spec.ts:5:69",
+                        "location": {
+                          "file": "<anonymous>",
+                          "column": 41,
+                          "line": 5448
+                        }
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<anonymous>",
+                            "column": 41,
+                            "line": 5448
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[aria-label or video description]')\nExpected: \u001b[32m\"Text should be free of spelling and grammatical errors\"\u001b[39m\nError: SyntaxError: Failed to execute 'querySelectorAll' on 'Document': '[aria-label or video description]' is not a valid selector.\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[aria-label or video description]')\u001b[22m\n\n    at query (<anonymous>:5448:41)\n    at <anonymous>:5458:7\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl._queryCSS (<anonymous>:5445:17)\n    at SelectorEvaluatorImpl._querySimple (<anonymous>:5325:19)\n    at <anonymous>:5273:29\n    at SelectorEvaluatorImpl._cached (<anonymous>:5235:20)\n    at SelectorEvaluatorImpl.query (<anonymous>:5266:19)\n    at Object.query (<anonymous>:5480:44)\n    at <anonymous>:5438:21\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_03.spec.ts:5:69"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:41:16.568Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-T8R6gaJJib8V4QgtX5rW8\\run-T8R6gaJJib8V4QgtX5rW8--6e9c2-JJib8V4QgtX5rW8-scenario-03-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<anonymous>",
+                        "column": 41,
+                        "line": 5448
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1b702b0ce0befac6f840-9ed6ae9954f67255e3a0",
+              "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_03.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_04.spec.ts",
+      "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_04.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Button Click to Trigger Correct Page State Transition",
+          "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_04.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "T8R6gaJJib8V4QgtX5rW8_scenario_04",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "timedOut",
+                      "duration": 30047,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_04.spec.ts",
+                            "column": 43,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=\"button\"]')\u001b[22m\n\n\n  3 | test.describe('Button Click to Trigger Correct Page State Transition', () => {\n  4 |   test('T8R6gaJJib8V4QgtX5rW8_scenario_04', async ({ page }) => {\n> 5 |     await page.locator('[role=\"button\"]').click();\n    |                                           ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_04.spec.ts:5:43"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:41:16.603Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-T8R6gaJJib8V4QgtX5rW8\\run-T8R6gaJJib8V4QgtX5rW8--e89ec-JJib8V4QgtX5rW8-scenario-04-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e5b8b23c611afdecba21-d5f50e569752c333e1d1",
+              "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_04.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_05.spec.ts",
+      "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_05.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Multi-Page Navigation to Video Detail Page",
+          "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_05.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "T8R6gaJJib8V4QgtX5rW8_scenario_05",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "timedOut",
+                      "duration": 30064,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_05.spec.ts",
+                            "column": 52,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[aria-label=\"Open menu\"]')\u001b[22m\n\n\n  3 | test.describe('Multi-Page Navigation to Video Detail Page', () => {\n  4 |   test('T8R6gaJJib8V4QgtX5rW8_scenario_05', async ({ page }) => {\n> 5 |     await page.locator('[aria-label=\"Open menu\"]').click();\n    |                                                    ^\n  6 |     await page.locator('[aria-label=\"Select video to view details\"]').click();\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-T8R6gaJJib8V4QgtX5rW8\\T8R6gaJJib8V4QgtX5rW8_scenario_05.spec.ts:5:52"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:41:16.589Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-T8R6gaJJib8V4QgtX5rW8\\run-T8R6gaJJib8V4QgtX5rW8--1790b-JJib8V4QgtX5rW8-scenario-05-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "83e43404b44d18437004-8adc6f9d6ed250a665ad",
+              "file": "run-T8R6gaJJib8V4QgtX5rW8/T8R6gaJJib8V4QgtX5rW8_scenario_05.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-07-06T07:41:15.869Z",
+    "duration": 32736.818999999996,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

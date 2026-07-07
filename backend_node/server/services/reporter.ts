@@ -3,7 +3,7 @@ import path from 'path';
 import dotenv from 'dotenv';
 import { z } from 'zod';
 import { nanoid } from 'nanoid';
-import db from '../db/sqlite.js';
+import db from '../db/postgres.js';
 import { qwenJson } from '../llm/qwen.js';
 import { BugReport } from '../models/types.js';
 
@@ -74,8 +74,12 @@ export async function generateBugReport(runId: string, playwrightReportPath: str
     const screenshotAttachment = lastResult?.attachments?.find(
       (a: any) => a.name === 'screenshot' || a.contentType?.startsWith('image/')
     );
-    if (screenshotAttachment) {
-      screenshotPath = screenshotAttachment.path || null;
+    if (screenshotAttachment && screenshotAttachment.path) {
+      const absPath = screenshotAttachment.path;
+      // Get path relative to the backend root directory (e.g. backend_node/)
+      const rootDir = path.resolve(path.dirname(playwrightReportPath), '../../');
+      const relativePath = path.relative(rootDir, absPath);
+      screenshotPath = relativePath.replace(/\\/g, '/');
     }
 
     // Try to load the corresponding spec file code for context
@@ -137,7 +141,7 @@ ${errorStack}
     };
 
     // Store in DB
-    db.prepare(`
+    await db.prepare(`
       INSERT INTO bug_reports (id, run_id, test_name, root_cause, steps, fix, screenshot_path)
       VALUES (?, ?, ?, ?, ?, ?, ?)
     `).run(
@@ -197,7 +201,7 @@ ${errorMessage}`;
         screenshotPath: null,
       };
 
-      db.prepare(`
+      await db.prepare(`
         INSERT INTO bug_reports (id, run_id, test_name, root_cause, steps, fix, screenshot_path)
         VALUES (?, ?, ?, ?, ?, ?, ?)
       `).run(
@@ -272,7 +276,7 @@ export async function finalizeRun(runId: string, exitCode: number): Promise<void
       // Update individual scenario statuses in DB
       for (const scenarioId of allSpecs) {
         const status = failedSpecs.has(scenarioId) ? 'failed' : 'completed';
-        db.prepare(`
+        await db.prepare(`
           UPDATE scenarios
           SET status = ?
           WHERE id = ? AND run_id = ?
@@ -296,7 +300,7 @@ export async function finalizeRun(runId: string, exitCode: number): Promise<void
     passed: exitCode === 0 && testPlanPassed,
   });
 
-  db.prepare(`
+  await db.prepare(`
     UPDATE runs
     SET status = ?, completed_at = ?, summary_json = ?
     WHERE id = ?

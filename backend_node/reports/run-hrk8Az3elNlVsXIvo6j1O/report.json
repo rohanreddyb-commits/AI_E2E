@@ -1,0 +1,1014 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Rohan_projects\\unisys_\\backend_node\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "generated-tests/run-hrk8Az3elNlVsXIvo6j1O/",
+      "--reporter=json",
+      "--output=reports/run-hrk8Az3elNlVsXIvo6j1O"
+    ],
+    "configFile": "C:\\Rohan_projects\\unisys_\\backend_node\\playwright.config.ts",
+    "rootDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 6
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-hrk8Az3elNlVsXIvo6j1O",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-hrk8Az3elNlVsXIvo6j1O",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-hrk8Az3elNlVsXIvo6j1O",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 6,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_1.spec.ts",
+      "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Verify touch targets are large enough for all buttons on the dashboard page",
+          "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_1.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_1",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 30033,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:16.478Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--43152-z3elNlVsXIvo6j1O-scenario-1-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "da1f1e5e2ffa35e6dd07-4231ba1889775074aba4",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_1.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_1",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "timedOut",
+                      "duration": 30070,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_1.spec.ts",
+                            "column": 43,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[role=\"button\"]')\u001b[22m\n\n\n  3 | test.describe('Verify touch targets are large enough for all buttons on the dashboard page', () => {\n  4 |   test('hrk8Az3elNlVsXIvo6j1O_scenario_1', async ({ page }) => {\n> 5 |     await page.locator('[role=\"button\"]').click();\n    |                                           ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_1.spec.ts:5:43"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:16.470Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--43152-z3elNlVsXIvo6j1O-scenario-1-firefox\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "da1f1e5e2ffa35e6dd07-79d94e6cb75200ecc90d",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_1.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_1",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 30033,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:47.540Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--43152-z3elNlVsXIvo6j1O-scenario-1-webkit\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "da1f1e5e2ffa35e6dd07-e2a9ada62bd00aa7eb46",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_1.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+      "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Check color contrast on all elements on the dashboard page",
+          "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_2",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 5750,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator(':root')\nExpected: \u001b[32m\"Text should have a minimum contrast ratio of 4.5:1 with the background\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    10 × locator resolved to <html>…</html>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator(':root')\nExpected: \u001b[32m\"Text should have a minimum contrast ratio of 4.5:1 with the background\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    10 × locator resolved to <html>…</html>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts:5:41",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+                          "column": 41,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast on all elements on the dashboard page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'hrk8Az3elNlVsXIvo6j1O_scenario_2'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m':root'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should have a minimum contrast ratio of 4.5:1 with the background'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+                            "column": 41,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator(':root')\nExpected: \u001b[32m\"Text should have a minimum contrast ratio of 4.5:1 with the background\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    10 × locator resolved to <html>…</html>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n\n\n  3 | test.describe('Check color contrast on all elements on the dashboard page', () => {\n  4 |   test('hrk8Az3elNlVsXIvo6j1O_scenario_2', async ({ page }) => {\n> 5 |     await expect(page.locator(':root')).toHaveText('Text should have a minimum contrast ratio of 4.5:1 with the background');\n    |                                         ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts:5:41"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:16.472Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--c4809-z3elNlVsXIvo6j1O-scenario-2-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+                        "column": 41,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6cdf36240cae1255802d-635b29ad8df1ee96d625",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_2",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 5981,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator(':root')\nExpected: \u001b[32m\"Text should have a minimum contrast ratio of 4.5:1 with the background\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    13 × locator resolved to <html>…</html>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator(':root')\nExpected: \u001b[32m\"Text should have a minimum contrast ratio of 4.5:1 with the background\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    13 × locator resolved to <html>…</html>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts:5:41",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+                          "column": 41,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast on all elements on the dashboard page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'hrk8Az3elNlVsXIvo6j1O_scenario_2'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m':root'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should have a minimum contrast ratio of 4.5:1 with the background'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+                            "column": 41,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator(':root')\nExpected: \u001b[32m\"Text should have a minimum contrast ratio of 4.5:1 with the background\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    13 × locator resolved to <html>…</html>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n\n\n  3 | test.describe('Check color contrast on all elements on the dashboard page', () => {\n  4 |   test('hrk8Az3elNlVsXIvo6j1O_scenario_2', async ({ page }) => {\n> 5 |     await expect(page.locator(':root')).toHaveText('Text should have a minimum contrast ratio of 4.5:1 with the background');\n    |                                         ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts:5:41"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:23.294Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--c4809-z3elNlVsXIvo6j1O-scenario-2-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+                        "column": 41,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6cdf36240cae1255802d-5a530a5e758de332209c",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_2",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 5646,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator(':root')\nExpected: \u001b[32m\"Text should have a minimum contrast ratio of 4.5:1 with the background\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    13 × locator resolved to <html>…</html>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator(':root')\nExpected: \u001b[32m\"Text should have a minimum contrast ratio of 4.5:1 with the background\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    13 × locator resolved to <html>…</html>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts:5:41",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+                          "column": 41,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast on all elements on the dashboard page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'hrk8Az3elNlVsXIvo6j1O_scenario_2'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m':root'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should have a minimum contrast ratio of 4.5:1 with the background'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+                            "column": 41,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator(':root')\nExpected: \u001b[32m\"Text should have a minimum contrast ratio of 4.5:1 with the background\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator(':root')\u001b[22m\n\u001b[2m    13 × locator resolved to <html>…</html>\u001b[22m\n\u001b[2m       - unexpected value \"\"\u001b[22m\n\n\n  3 | test.describe('Check color contrast on all elements on the dashboard page', () => {\n  4 |   test('hrk8Az3elNlVsXIvo6j1O_scenario_2', async ({ page }) => {\n> 5 |     await expect(page.locator(':root')).toHaveText('Text should have a minimum contrast ratio of 4.5:1 with the background');\n    |                                         ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts:5:41"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:47.556Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--c4809-z3elNlVsXIvo6j1O-scenario-2-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+                        "column": 41,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6cdf36240cae1255802d-f2314b86013a273b3926",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_2.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+      "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Inspect texts and labels for typos, spelling errors, and correct grammar on the dashboard page",
+          "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_3",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 5818,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.oxd-text')\nExpected: \u001b[32m\"Text should be correct in spelling and grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.oxd-text')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.oxd-text')\nExpected: \u001b[32m\"Text should be correct in spelling and grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.oxd-text')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts:5:45",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+                          "column": 45,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect texts and labels for typos, spelling errors, and correct grammar on the dashboard page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'hrk8Az3elNlVsXIvo6j1O_scenario_3'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.oxd-text'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should be correct in spelling and grammar'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+                            "column": 45,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.oxd-text')\nExpected: \u001b[32m\"Text should be correct in spelling and grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.oxd-text')\u001b[22m\n\n\n  3 | test.describe('Inspect texts and labels for typos, spelling errors, and correct grammar on the dashboard page', () => {\n  4 |   test('hrk8Az3elNlVsXIvo6j1O_scenario_3', async ({ page }) => {\n> 5 |     await expect(page.locator('.oxd-text')).toHaveText('Text should be correct in spelling and grammar');\n    |                                             ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts:5:45"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:16.436Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--c3a5f-z3elNlVsXIvo6j1O-scenario-3-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+                        "column": 45,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "37d5e76824f0e30a9e71-db8929eaae423342304e",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_3",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 5892,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.oxd-text')\nExpected: \u001b[32m\"Text should be correct in spelling and grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.oxd-text')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.oxd-text')\nExpected: \u001b[32m\"Text should be correct in spelling and grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.oxd-text')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts:5:45",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+                          "column": 45,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect texts and labels for typos, spelling errors, and correct grammar on the dashboard page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'hrk8Az3elNlVsXIvo6j1O_scenario_3'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.oxd-text'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should be correct in spelling and grammar'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+                            "column": 45,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.oxd-text')\nExpected: \u001b[32m\"Text should be correct in spelling and grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.oxd-text')\u001b[22m\n\n\n  3 | test.describe('Inspect texts and labels for typos, spelling errors, and correct grammar on the dashboard page', () => {\n  4 |   test('hrk8Az3elNlVsXIvo6j1O_scenario_3', async ({ page }) => {\n> 5 |     await expect(page.locator('.oxd-text')).toHaveText('Text should be correct in spelling and grammar');\n    |                                             ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts:5:45"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:23.270Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--c3a5f-z3elNlVsXIvo6j1O-scenario-3-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+                        "column": 45,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "37d5e76824f0e30a9e71-96016322d65a845873b3",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_3",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 5459,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.oxd-text')\nExpected: \u001b[32m\"Text should be correct in spelling and grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.oxd-text')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.oxd-text')\nExpected: \u001b[32m\"Text should be correct in spelling and grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.oxd-text')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts:5:45",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+                          "column": 45,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect texts and labels for typos, spelling errors, and correct grammar on the dashboard page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'hrk8Az3elNlVsXIvo6j1O_scenario_3'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.oxd-text'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should be correct in spelling and grammar'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+                            "column": 45,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.oxd-text')\nExpected: \u001b[32m\"Text should be correct in spelling and grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.oxd-text')\u001b[22m\n\n\n  3 | test.describe('Inspect texts and labels for typos, spelling errors, and correct grammar on the dashboard page', () => {\n  4 |   test('hrk8Az3elNlVsXIvo6j1O_scenario_3', async ({ page }) => {\n> 5 |     await expect(page.locator('.oxd-text')).toHaveText('Text should be correct in spelling and grammar');\n    |                                             ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts:5:45"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:47.671Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--c3a5f-z3elNlVsXIvo6j1O-scenario-3-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+                        "column": 45,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "37d5e76824f0e30a9e71-e6155777033c95c887d1",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_3.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_4.spec.ts",
+      "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_4.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Validate that clicking on the 'Dashboard' link triggers the correct page state transition",
+          "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_4.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_4",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "timedOut",
+                      "duration": 30034,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:16.454Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--b3c91-z3elNlVsXIvo6j1O-scenario-4-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6b2e5911b3640a3b8802-be05902955c284f2f4aa",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_4.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_4",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 2,
+                      "status": "timedOut",
+                      "duration": 30045,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:32.713Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--b3c91-z3elNlVsXIvo6j1O-scenario-4-firefox\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6b2e5911b3640a3b8802-4a000922f1655ab0687b",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_4.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_4",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 5,
+                      "status": "timedOut",
+                      "duration": 30027,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:48.965Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--b3c91-z3elNlVsXIvo6j1O-scenario-4-webkit\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6b2e5911b3640a3b8802-ed7a60e2c313f97f232f",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_4.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-hrk8Az3elNlVsXIvo6j1O\\hrk8Az3elNlVsXIvo6j1O_scenario_5.spec.ts",
+      "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_5.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Validate the multi-page navigation from the dashboard page to other relevant pages",
+          "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_5.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_5",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "timedOut",
+                      "duration": 30026,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:16.528Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--c3dac-z3elNlVsXIvo6j1O-scenario-5-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ff80ea9fda103e1ec4a2-d3c8331f081199e1d3c9",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_5.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_5",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 1,
+                      "status": "timedOut",
+                      "duration": 30063,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:32.703Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--c3dac-z3elNlVsXIvo6j1O-scenario-5-firefox\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ff80ea9fda103e1ec4a2-a2c2e3f039c254c13189",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_5.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "hrk8Az3elNlVsXIvo6j1O_scenario_5",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 3,
+                      "status": "timedOut",
+                      "duration": 30060,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T06:13:53.781Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-hrk8Az3elNlVsXIvo6j1O\\run-hrk8Az3elNlVsXIvo6j1O--c3dac-z3elNlVsXIvo6j1O-scenario-5-webkit\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ff80ea9fda103e1ec4a2-e7cf810ab4a67f5dac33",
+              "file": "run-hrk8Az3elNlVsXIvo6j1O/hrk8Az3elNlVsXIvo6j1O_scenario_5.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-07-06T06:13:15.609Z",
+    "duration": 68367.37700000001,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 15,
+    "flaky": 0
+  }
+}

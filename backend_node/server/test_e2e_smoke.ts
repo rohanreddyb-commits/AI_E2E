@@ -12,9 +12,16 @@ async function smokeTest() {
   // 1. Send POST /api/run to trigger test run
   console.log("\n1. Triggering test run via POST /api/run...");
   const runPayload = {
-    url: 'https://example.com',
-    auth: { mode: 'none' },
-    scope: ['ui_ux'],
+    url: 'https://opensource-demo.orangehrmlive.com/web/index.php/dashboard/index',
+    auth: {
+      mode: 'manual',
+      credentials: {
+        username: 'Admin',
+        password: 'admin123'
+      },
+      login_url: 'https://opensource-demo.orangehrmlive.com/web/index.php/auth/login'
+    },
+    scope: ['ui_ux', 'functional', 'content', 'flow'],
     slowMo: 10
   };
 
@@ -25,7 +32,8 @@ async function smokeTest() {
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to start run: ${response.status} ${response.statusText}`);
+    const errorText = await response.text();
+    throw new Error(`Failed to start run: ${response.status} ${response.statusText} - Body: ${errorText}`);
   }
 
   const { runId, scenarios } = (await response.json()) as { runId: string; scenarios: any[] };

@@ -1,0 +1,1150 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Rohan_projects\\unisys_\\backend_node\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "generated-tests/run-5dNH0pEmZGOU_UFMrQajR/",
+      "--reporter=json",
+      "--output=reports/run-5dNH0pEmZGOU_UFMrQajR"
+    ],
+    "configFile": "C:\\Rohan_projects\\unisys_\\backend_node\\playwright.config.ts",
+    "rootDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 6
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-5dNH0pEmZGOU_UFMrQajR",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-5dNH0pEmZGOU_UFMrQajR",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-5dNH0pEmZGOU_UFMrQajR",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 6,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+      "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Verify touch target size for navigation elements",
+          "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_1",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 829,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#nav-container a\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#nav-container a\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Verify touch target size for navigation elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_1'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'#nav-container a'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#nav-container a\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Verify touch target size for navigation elements', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_1', async ({ page }) => {\n> 5 |     await page.goto('#nav-container a');\n    |                ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:33.968Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--552dc-pEmZGOU-UFMrQajR-scenario-1-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e72e126493336252aef9-fb1afca0969e7c35dced",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_1",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "failed",
+                      "duration": 1634,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"#nav-container a\"\nCall log:\n\u001b[2m  - navigating to \"#nav-container a\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"#nav-container a\"\nCall log:\n\u001b[2m  - navigating to \"#nav-container a\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Verify touch target size for navigation elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_1'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'#nav-container a'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"#nav-container a\"\nCall log:\n\u001b[2m  - navigating to \"#nav-container a\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Verify touch target size for navigation elements', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_1', async ({ page }) => {\n> 5 |     await page.goto('#nav-container a');\n    |                ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:34.011Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--552dc-pEmZGOU-UFMrQajR-scenario-1-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e72e126493336252aef9-cba03ebf425b82ee43e3",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_1",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 5,
+                      "status": "failed",
+                      "duration": 1036,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#nav-container a\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#nav-container a\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Verify touch target size for navigation elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_1'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'#nav-container a'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#nav-container a\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Verify touch target size for navigation elements', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_1', async ({ page }) => {\n> 5 |     await page.goto('#nav-container a');\n    |                ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:54.125Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--552dc-pEmZGOU-UFMrQajR-scenario-1-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "e72e126493336252aef9-be9ee53dee46e1a84191",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_1.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+      "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Verify color contrast for all text elements",
+          "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_2",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 5417,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('body *:not([aria-hidden=\\'true\\'])')\nExpected: \u001b[32m\"Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('body *:not([aria-hidden=\\'true\\'])')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('body *:not([aria-hidden=\\'true\\'])')\nExpected: \u001b[32m\"Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('body *:not([aria-hidden=\\'true\\'])')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts:5:70",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+                          "column": 70,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Verify color contrast for all text elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_2'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'body *:not([aria-hidden=\\'true\\'])'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+                            "column": 70,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('body *:not([aria-hidden=\\'true\\'])')\nExpected: \u001b[32m\"Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('body *:not([aria-hidden=\\'true\\'])')\u001b[22m\n\n\n  3 | test.describe('Verify color contrast for all text elements', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_2', async ({ page }) => {\n> 5 |     await expect(page.locator('body *:not([aria-hidden=\\'true\\'])')).toHaveText('Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent');\n    |                                                                      ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts:5:70"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:33.963Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--f632b-pEmZGOU-UFMrQajR-scenario-2-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+                        "column": 70,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "f9af2e0b06da5be37985-d542d6fb533ab26ebff4",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_2",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 6196,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('body *:not([aria-hidden=\\'true\\'])')\nExpected: \u001b[32m\"Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('body *:not([aria-hidden=\\'true\\'])')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('body *:not([aria-hidden=\\'true\\'])')\nExpected: \u001b[32m\"Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('body *:not([aria-hidden=\\'true\\'])')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts:5:70",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+                          "column": 70,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Verify color contrast for all text elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_2'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'body *:not([aria-hidden=\\'true\\'])'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+                            "column": 70,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('body *:not([aria-hidden=\\'true\\'])')\nExpected: \u001b[32m\"Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('body *:not([aria-hidden=\\'true\\'])')\u001b[22m\n\n\n  3 | test.describe('Verify color contrast for all text elements', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_2', async ({ page }) => {\n> 5 |     await expect(page.locator('body *:not([aria-hidden=\\'true\\'])')).toHaveText('Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent');\n    |                                                                      ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts:5:70"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:40.804Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--f632b-pEmZGOU-UFMrQajR-scenario-2-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+                        "column": 70,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "f9af2e0b06da5be37985-fbcbd304162b79d90bc5",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_2",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 5308,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('body *:not([aria-hidden=\\'true\\'])')\nExpected: \u001b[32m\"Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('body *:not([aria-hidden=\\'true\\'])')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('body *:not([aria-hidden=\\'true\\'])')\nExpected: \u001b[32m\"Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('body *:not([aria-hidden=\\'true\\'])')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts:5:70",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+                          "column": 70,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Verify color contrast for all text elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_2'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'body *:not([aria-hidden=\\'true\\'])'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+                            "column": 70,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('body *:not([aria-hidden=\\'true\\'])')\nExpected: \u001b[32m\"Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('body *:not([aria-hidden=\\'true\\'])')\u001b[22m\n\n\n  3 | test.describe('Verify color contrast for all text elements', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_2', async ({ page }) => {\n> 5 |     await expect(page.locator('body *:not([aria-hidden=\\'true\\'])')).toHaveText('Each element should have a contrast ratio greater than or equal to 4.5:1 with its parent');\n    |                                                                      ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts:5:70"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:54.488Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--f632b-pEmZGOU-UFMrQajR-scenario-2-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+                        "column": 70,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "f9af2e0b06da5be37985-0b452ecca0a42a3d9403",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_2.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+      "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Inspect homepage texts for typos and grammar",
+          "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_3",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 5278,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header-text, .footer-text, h1, p')\nExpected: \u001b[32m\"All texts should be free of spelling and grammatical errors\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header-text, .footer-text, h1, p')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header-text, .footer-text, h1, p')\nExpected: \u001b[32m\"All texts should be free of spelling and grammatical errors\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header-text, .footer-text, h1, p')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts:5:69",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+                          "column": 69,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect homepage texts for typos and grammar'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_3'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.header-text, .footer-text, h1, p'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'All texts should be free of spelling and grammatical errors'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+                            "column": 69,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header-text, .footer-text, h1, p')\nExpected: \u001b[32m\"All texts should be free of spelling and grammatical errors\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header-text, .footer-text, h1, p')\u001b[22m\n\n\n  3 | test.describe('Inspect homepage texts for typos and grammar', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_3', async ({ page }) => {\n> 5 |     await expect(page.locator('.header-text, .footer-text, h1, p')).toHaveText('All texts should be free of spelling and grammatical errors');\n    |                                                                     ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts:5:69"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:33.980Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--6b388-pEmZGOU-UFMrQajR-scenario-3-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+                        "column": 69,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "28635edb85beca4b4259-128f017a340328cc2140",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_3",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6208,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header-text, .footer-text, h1, p')\nExpected: \u001b[32m\"All texts should be free of spelling and grammatical errors\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header-text, .footer-text, h1, p')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header-text, .footer-text, h1, p')\nExpected: \u001b[32m\"All texts should be free of spelling and grammatical errors\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header-text, .footer-text, h1, p')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts:5:69",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+                          "column": 69,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect homepage texts for typos and grammar'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_3'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.header-text, .footer-text, h1, p'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'All texts should be free of spelling and grammatical errors'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+                            "column": 69,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header-text, .footer-text, h1, p')\nExpected: \u001b[32m\"All texts should be free of spelling and grammatical errors\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header-text, .footer-text, h1, p')\u001b[22m\n\n\n  3 | test.describe('Inspect homepage texts for typos and grammar', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_3', async ({ page }) => {\n> 5 |     await expect(page.locator('.header-text, .footer-text, h1, p')).toHaveText('All texts should be free of spelling and grammatical errors');\n    |                                                                     ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts:5:69"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:40.807Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--6b388-pEmZGOU-UFMrQajR-scenario-3-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+                        "column": 69,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "28635edb85beca4b4259-53127dd789cefe6e773b",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_3",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5368,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header-text, .footer-text, h1, p')\nExpected: \u001b[32m\"All texts should be free of spelling and grammatical errors\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header-text, .footer-text, h1, p')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header-text, .footer-text, h1, p')\nExpected: \u001b[32m\"All texts should be free of spelling and grammatical errors\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header-text, .footer-text, h1, p')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts:5:69",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+                          "column": 69,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect homepage texts for typos and grammar'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_3'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.header-text, .footer-text, h1, p'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'All texts should be free of spelling and grammatical errors'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+                            "column": 69,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header-text, .footer-text, h1, p')\nExpected: \u001b[32m\"All texts should be free of spelling and grammatical errors\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header-text, .footer-text, h1, p')\u001b[22m\n\n\n  3 | test.describe('Inspect homepage texts for typos and grammar', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_3', async ({ page }) => {\n> 5 |     await expect(page.locator('.header-text, .footer-text, h1, p')).toHaveText('All texts should be free of spelling and grammatical errors');\n    |                                                                     ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts:5:69"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:55.016Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--6b388-pEmZGOU-UFMrQajR-scenario-3-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+                        "column": 69,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "28635edb85beca4b4259-e038d63bd976de063f35",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_3.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+      "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Validate login form operations",
+          "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_4",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 842,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#login-button\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#login-button\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Validate login form operations'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_4'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'#login-button'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#Email'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'test@example.com'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#Password'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'password123'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-button'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#login-button\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Validate login form operations', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_4', async ({ page }) => {\n> 5 |     await page.goto('#login-button');\n    |                ^\n  6 |     await page.locator('#Email').fill('test@example.com');\n  7 |     await page.locator('#Password').fill('password123');\n  8 |     await page.locator('#login-button').click();\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:33.975Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--184fe-pEmZGOU-UFMrQajR-scenario-4-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9082beee5a493a04b71f-2023e91ce1d2f00c116e",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_4",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 1823,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"#login-button\"\nCall log:\n\u001b[2m  - navigating to \"#login-button\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"#login-button\"\nCall log:\n\u001b[2m  - navigating to \"#login-button\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Validate login form operations'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_4'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'#login-button'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#Email'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'test@example.com'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#Password'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'password123'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-button'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"#login-button\"\nCall log:\n\u001b[2m  - navigating to \"#login-button\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Validate login form operations', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_4', async ({ page }) => {\n> 5 |     await page.goto('#login-button');\n    |                ^\n  6 |     await page.locator('#Email').fill('test@example.com');\n  7 |     await page.locator('#Password').fill('password123');\n  8 |     await page.locator('#login-button').click();\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:40.809Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--184fe-pEmZGOU-UFMrQajR-scenario-4-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9082beee5a493a04b71f-63c41097f168561f2449",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_4",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 835,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#login-button\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#login-button\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Validate login form operations'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_4'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'#login-button'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#Email'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'test@example.com'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#Password'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'password123'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#login-button'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#login-button\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Validate login form operations', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_4', async ({ page }) => {\n> 5 |     await page.goto('#login-button');\n    |                ^\n  6 |     await page.locator('#Email').fill('test@example.com');\n  7 |     await page.locator('#Password').fill('password123');\n  8 |     await page.locator('#login-button').click();\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:55.535Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--184fe-pEmZGOU-UFMrQajR-scenario-4-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9082beee5a493a04b71f-8d286f2214abeb5661f3",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_4.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+      "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Test navigation from home to product detail page",
+          "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_5",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 891,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#products a:nth-child(1)\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#products a:nth-child(1)\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Test navigation from home to product detail page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_5'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'#products a:nth-child(1)'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#products a:nth-child(1)'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#products a:nth-child(1)\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Test navigation from home to product detail page', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_5', async ({ page }) => {\n> 5 |     await page.goto('#products a:nth-child(1)');\n    |                ^\n  6 |     await page.locator('#products a:nth-child(1)').click();\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:34.020Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--14c3a-pEmZGOU-UFMrQajR-scenario-5-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6a377f07d101fbfa7698-be466fe913b18d2ae422",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_5",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 5,
+                      "status": "failed",
+                      "duration": 1857,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"#products a:nth-child(1)\"\nCall log:\n\u001b[2m  - navigating to \"#products a:nth-child(1)\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"#products a:nth-child(1)\"\nCall log:\n\u001b[2m  - navigating to \"#products a:nth-child(1)\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Test navigation from home to product detail page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_5'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'#products a:nth-child(1)'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#products a:nth-child(1)'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"#products a:nth-child(1)\"\nCall log:\n\u001b[2m  - navigating to \"#products a:nth-child(1)\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Test navigation from home to product detail page', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_5', async ({ page }) => {\n> 5 |     await page.goto('#products a:nth-child(1)');\n    |                ^\n  6 |     await page.locator('#products a:nth-child(1)').click();\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:40.935Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--14c3a-pEmZGOU-UFMrQajR-scenario-5-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6a377f07d101fbfa7698-2f41aa3f943974739bf6",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "5dNH0pEmZGOU_UFMrQajR_scenario_5",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 798,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#products a:nth-child(1)\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#products a:nth-child(1)\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Test navigation from home to product detail page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'5dNH0pEmZGOU_UFMrQajR_scenario_5'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'#products a:nth-child(1)'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'#products a:nth-child(1)'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"#products a:nth-child(1)\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Test navigation from home to product detail page', () => {\n  4 |   test('5dNH0pEmZGOU_UFMrQajR_scenario_5', async ({ page }) => {\n> 5 |     await page.goto('#products a:nth-child(1)');\n    |                ^\n  6 |     await page.locator('#products a:nth-child(1)').click();\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:22:55.802Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-5dNH0pEmZGOU_UFMrQajR\\run-5dNH0pEmZGOU_UFMrQajR--14c3a-pEmZGOU-UFMrQajR-scenario-5-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-5dNH0pEmZGOU_UFMrQajR\\5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6a377f07d101fbfa7698-a568c2e31008799cdbb7",
+              "file": "run-5dNH0pEmZGOU_UFMrQajR/5dNH0pEmZGOU_UFMrQajR_scenario_5.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-07-06T07:22:33.153Z",
+    "duration": 27401.561999999998,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 15,
+    "flaky": 0
+  }
+}

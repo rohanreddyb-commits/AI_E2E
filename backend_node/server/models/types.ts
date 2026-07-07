@@ -8,6 +8,7 @@ export interface AuthConfig {
   mode: 'manual' | 'jwt' | 'sso';
   storageStatePath?: string;
   credentials?: Credentials;
+  login_url?: string;
   scope?: string[];
   additionalPrompt?: string;
 }
@@ -77,3 +78,58 @@ export interface DiscoveryData {
   scope?: string[];
   userPrompt?: string;
 }
+
+export interface Project {
+  id: string;
+  name: string;
+  url: string;
+  createdAt: string;
+}
+
+export interface TestPlan {
+  id: string;
+  runId: string;
+  featureName: string;
+  businessGoal: string;
+  testObjective: string;
+  preconditions: string[]; // De-serialized in service layer
+  scenarios: TestScenario[];
+  createdAt: string;
+}
+
+export interface FlowStep {
+  id: string;
+  flowId: string;
+  block_type: 'navigate' | 'click' | 'type' | 'verify' | 'login' | 'screenshot' | 'upload_file' | 'download_file' | 'javascript' | 'wait' | 'api_call' | 'loop' | 'condition' | 'variable' | 'extract_text' | 'store_value' | 'compare' | 'custom_ai';
+  description: string;
+  target_selector: string | null;
+  value: string | null;
+  assertion: string | null;
+  order_index: number;
+  metadata_json?: string | null;
+}
+
+export interface TestFlow {
+  id: string;
+  runId: string;
+  name: string;
+  description: string;
+  status: 'draft' | 'approved';
+  playwright_code?: string | null;
+  steps?: FlowStep[];
+  createdAt: string;
+}
+
+export interface Execution {
+  id: string;
+  runId: string;
+  flowId: string;
+  status: 'pending' | 'running' | 'paused' | 'completed' | 'failed' | 'stopped';
+  startedAt: string | null;
+  finishedAt: string | null;
+  durationMs: number | null;
+  logOutputPath: string | null;
+  videoArtifactPath: string | null;
+  traceArtifactPath: string | null;
+}
+

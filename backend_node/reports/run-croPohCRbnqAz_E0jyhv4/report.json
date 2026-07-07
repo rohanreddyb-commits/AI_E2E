@@ -1,0 +1,80 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Rohan_projects\\unisys_\\backend_node\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "generated-tests/run-croPohCRbnqAz_E0jyhv4/",
+      "--reporter=line",
+      "--reporter=json",
+      "--output=reports/run-croPohCRbnqAz_E0jyhv4"
+    ],
+    "configFile": "C:\\Rohan_projects\\unisys_\\backend_node\\playwright.config.ts",
+    "rootDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-croPohCRbnqAz_E0jyhv4",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 6,
+    "webServer": null
+  },
+  "suites": [],
+  "errors": [
+    {
+      "message": "SyntaxError: C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-croPohCRbnqAz_E0jyhv4\\GCkVSl07jRvACqPzM9ZNp.spec.ts: Unexpected token, expected \",\" (100:41)\n\n\u001b[0m \u001b[90m  98 |\u001b[39m       console\u001b[33m.\u001b[39mlog(\u001b[32m'running step flow_GCkVSl07jRvACqPzM9ZNp step_lOEbpkoWfuRqnRVVRkEYU'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m  99 |\u001b[39m       \u001b[90m// AI Custom step: Enter 'MrBeast' in the search bar and press enter\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 100 |\u001b[39m       console\u001b[33m.\u001b[39mlog(\u001b[32m'AI action run: Enter '\u001b[39m\u001b[33mMrBeast\u001b[39m\u001b[32m' in the search bar and press enter'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 101 |\u001b[39m       console\u001b[33m.\u001b[39mlog(\u001b[32m'passed step flow_GCkVSl07jRvACqPzM9ZNp step_lOEbpkoWfuRqnRVVRkEYU'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 102 |\u001b[39m       \n \u001b[90m 103 |\u001b[39m     } \u001b[36mcatch\u001b[39m (err\u001b[33m:\u001b[39m any) {\u001b[0m",
+      "stack": "SyntaxError: C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-croPohCRbnqAz_E0jyhv4\\GCkVSl07jRvACqPzM9ZNp.spec.ts: Unexpected token, expected \",\" (100:41)\n\n\u001b[0m \u001b[90m  98 |\u001b[39m       console\u001b[33m.\u001b[39mlog(\u001b[32m'running step flow_GCkVSl07jRvACqPzM9ZNp step_lOEbpkoWfuRqnRVVRkEYU'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m  99 |\u001b[39m       \u001b[90m// AI Custom step: Enter 'MrBeast' in the search bar and press enter\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 100 |\u001b[39m       console\u001b[33m.\u001b[39mlog(\u001b[32m'AI action run: Enter '\u001b[39m\u001b[33mMrBeast\u001b[39m\u001b[32m' in the search bar and press enter'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                          \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 101 |\u001b[39m       console\u001b[33m.\u001b[39mlog(\u001b[32m'passed step flow_GCkVSl07jRvACqPzM9ZNp step_lOEbpkoWfuRqnRVVRkEYU'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 102 |\u001b[39m       \n \u001b[90m 103 |\u001b[39m     } \u001b[36mcatch\u001b[39m (err\u001b[33m:\u001b[39m any) {\u001b[0m",
+      "location": {
+        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-croPohCRbnqAz_E0jyhv4\\GCkVSl07jRvACqPzM9ZNp.spec.ts",
+        "line": 100,
+        "column": 41
+      },
+      "snippet": "\u001b[90m   at \u001b[39mrun-croPohCRbnqAz_E0jyhv4\\GCkVSl07jRvACqPzM9ZNp.spec.ts:100\n\n\u001b[0m \u001b[90m  98 |\u001b[39m       console\u001b[33m.\u001b[39mlog(\u001b[32m'running step flow_GCkVSl07jRvACqPzM9ZNp step_lOEbpkoWfuRqnRVVRkEYU'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m  99 |\u001b[39m       \u001b[90m// AI Custom step: Enter 'MrBeast' in the search bar and press enter\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 100 |\u001b[39m       console\u001b[33m.\u001b[39mlog(\u001b[32m'AI action run: Enter '\u001b[39m\u001b[33mMrBeast\u001b[39m\u001b[32m' in the search bar and press enter'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                         \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 101 |\u001b[39m       console\u001b[33m.\u001b[39mlog(\u001b[32m'passed step flow_GCkVSl07jRvACqPzM9ZNp step_lOEbpkoWfuRqnRVVRkEYU'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 102 |\u001b[39m       \n \u001b[90m 103 |\u001b[39m     } \u001b[36mcatch\u001b[39m (err\u001b[33m:\u001b[39m any) {\u001b[0m"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-07-07T06:18:30.151Z",
+    "duration": 105.779,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

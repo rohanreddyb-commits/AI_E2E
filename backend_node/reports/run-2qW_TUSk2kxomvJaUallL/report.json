@@ -1,0 +1,163 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Rohan_projects\\unisys_\\backend_node\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "generated-tests/run-2qW_TUSk2kxomvJaUallL/",
+      "--reporter=json",
+      "--output=reports/run-2qW_TUSk2kxomvJaUallL"
+    ],
+    "configFile": "C:\\Rohan_projects\\unisys_\\backend_node\\playwright.config.ts",
+    "rootDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-2qW_TUSk2kxomvJaUallL",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 6,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "run-2qW_TUSk2kxomvJaUallL\\b-UYPzN9KbZCEcmVqdxtT.spec.ts",
+      "file": "run-2qW_TUSk2kxomvJaUallL/b-UYPzN9KbZCEcmVqdxtT.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Search for a dress and add to cart",
+          "file": "run-2qW_TUSk2kxomvJaUallL/b-UYPzN9KbZCEcmVqdxtT.spec.ts",
+          "line": 12,
+          "column": 6,
+          "specs": [
+            {
+              "title": "b-UYPzN9KbZCEcmVqdxtT",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 31102,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-2qW_TUSk2kxomvJaUallL\\b-UYPzN9KbZCEcmVqdxtT.spec.ts",
+                            "column": 48,
+                            "line": 26
+                          },
+                          "message": "Error: locator.fill: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#twotabsearchinput')\u001b[22m\n\u001b[2m    - waiting for\" https://www.amazon.in/\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"https://www.amazon.in/\"\u001b[22m\n\n\n  24 |       await checkPause(runId);\n  25 |       console.log('running step flow_b-UYPzN9KbZCEcmVqdxtT step_LHKC24gRbO9Uwt9Ea2COR');\n> 26 |       await page.locator('#twotabsearchinput').fill('Dress');\n     |                                                ^\n  27 |       console.log('passed step flow_b-UYPzN9KbZCEcmVqdxtT step_LHKC24gRbO9Uwt9Ea2COR');\n  28 |       \n  29 |       // Step 2: Click on the first search result\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-2qW_TUSk2kxomvJaUallL\\b-UYPzN9KbZCEcmVqdxtT.spec.ts:26:48"
+                        }
+                      ],
+                      "stdout": [
+                        {
+                          "text": "Starting test execution flow_b-UYPzN9KbZCEcmVqdxtT\n"
+                        },
+                        {
+                          "text": "running step flow_b-UYPzN9KbZCEcmVqdxtT step_Ii8Afcjjfli_Ns7dt9og_\n"
+                        },
+                        {
+                          "text": "passed step flow_b-UYPzN9KbZCEcmVqdxtT step_Ii8Afcjjfli_Ns7dt9og_\n"
+                        },
+                        {
+                          "text": "running step flow_b-UYPzN9KbZCEcmVqdxtT step_LHKC24gRbO9Uwt9Ea2COR\n"
+                        }
+                      ],
+                      "stderr": [
+                        {
+                          "text": "failed step flow_b-UYPzN9KbZCEcmVqdxtT\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-07-06T16:55:01.870Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-2qW_TUSk2kxomvJaUallL\\run-2qW_TUSk2kxomvJaUallL--a9baf--cart-b-UYPzN9KbZCEcmVqdxtT-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "0cd3f0f1a7a05e7c58ea-b5b9eb860b868318261d",
+              "file": "run-2qW_TUSk2kxomvJaUallL/b-UYPzN9KbZCEcmVqdxtT.spec.ts",
+              "line": 13,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-07-06T16:55:01.228Z",
+    "duration": 33730.353,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

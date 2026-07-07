@@ -36,6 +36,27 @@ export function getSnapshotTree(snapshotResult: any): any {
  * Finds the username or password input ref in the accessibility tree snapshot.
  */
 export function findFieldRef(snapshot: any, fieldType: 'username' | 'password'): string {
+  const text = snapshot?.content?.[0]?.text || '';
+  if (text.includes('### Snapshot') || text.includes('- textbox') || text.includes('- generic')) {
+    const lines = text.split('\n');
+    for (const line of lines) {
+      if (fieldType === 'username') {
+        const isInput = line.includes('textbox') || line.includes('searchbox') || line.includes('entry') || line.includes('text');
+        const matchesName = line.toLowerCase().includes('username') || line.toLowerCase().includes('email') || line.toLowerCase().includes('login') || line.toLowerCase().includes('id');
+        if (isInput && matchesName) {
+          const match = line.match(/\[ref=(e\d+)\]/);
+          if (match) return match[1];
+        }
+      } else {
+        const isPassword = line.toLowerCase().includes('password') && (line.includes('textbox') || line.includes('password'));
+        if (isPassword) {
+          const match = line.match(/\[ref=(e\d+)\]/);
+          if (match) return match[1];
+        }
+      }
+    }
+  }
+
   const tree = getSnapshotTree(snapshot);
   const node = findNode(tree, (n: any) => {
     const role = (n.role || '').toLowerCase();
@@ -60,6 +81,19 @@ export function findFieldRef(snapshot: any, fieldType: 'username' | 'password'):
  * Finds the submit button ref in the accessibility tree snapshot.
  */
 export function findSubmitRef(snapshot: any): string {
+  const text = snapshot?.content?.[0]?.text || '';
+  if (text.includes('### Snapshot') || text.includes('- textbox') || text.includes('- generic')) {
+    const lines = text.split('\n');
+    for (const line of lines) {
+      const isButton = line.includes('button');
+      const matchesName = line.toLowerCase().includes('submit') || line.toLowerCase().includes('log in') || line.toLowerCase().includes('sign in') || line.toLowerCase().includes('enter') || line.toLowerCase().includes('login') || line.toLowerCase().includes('go');
+      if (isButton && matchesName) {
+        const match = line.match(/\[ref=(e\d+)\]/);
+        if (match) return match[1];
+      }
+    }
+  }
+
   const tree = getSnapshotTree(snapshot);
   const node = findNode(tree, (n: any) => {
     const role = (n.role || '').toLowerCase();
@@ -86,14 +120,36 @@ export function findSubmitRef(snapshot: any): string {
  * Performs manual login steps via MCP tools using the provided credentials.
  */
 export async function performManualLogin(mcp: Client, creds: Credentials): Promise<void> {
-  const rawSnapshot = await mcp.callTool({ name: 'browser_snapshot', arguments: {} });
-  const usernameRef = findFieldRef(rawSnapshot, 'username');
-  const passwordRef = findFieldRef(rawSnapshot, 'password');
+  // Wait initially for dynamic SPAs and loading animations to settle
+  await new Promise((resolve) => setTimeout(resolve, 3000));
+
+  let rawSnapshot: any;
+  let usernameRef = '';
+  let passwordRef = '';
+  let lastError: any;
+
+  // Retry finding the fields up to 5 times (waiting 1.5s between retries)
+  for (let i = 0; i < 5; i++) {
+    try {
+      rawSnapshot = await mcp.callTool({ name: 'browser_snapshot', arguments: {} });
+      usernameRef = findFieldRef(rawSnapshot, 'username');
+      passwordRef = findFieldRef(rawSnapshot, 'password');
+      break;
+    } catch (err) {
+      lastError = err;
+      console.warn(`[Login Retry ${i + 1}/5] Could not locate login fields yet. Retrying in 1.5s...`);
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    }
+  }
+
+  if (!usernameRef || !passwordRef) {
+    throw new Error(`Failed to locate login fields: ${lastError?.message || 'Unknown error'}`);
+  }
 
   await mcp.callTool({ name: 'browser_type', arguments: { ref: usernameRef, text: creds.username ?? '' } });
   await mcp.callTool({ name: 'browser_type', arguments: { ref: passwordRef, text: creds.password ?? '' } });
   await mcp.callTool({ name: 'browser_click', arguments: { ref: findSubmitRef(rawSnapshot) } });
-  await mcp.callTool({ name: 'browser_wait_for', arguments: { state: 'networkidle' } });
+  await mcp.callTool({ name: 'browser_wait_for', arguments: { state: 'load' } });
 }
 
 /**

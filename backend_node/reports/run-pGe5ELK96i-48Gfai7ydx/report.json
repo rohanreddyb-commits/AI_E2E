@@ -1,0 +1,1150 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Rohan_projects\\unisys_\\backend_node\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "generated-tests/run-pGe5ELK96i-48Gfai7ydx/",
+      "--reporter=json",
+      "--output=reports/run-pGe5ELK96i-48Gfai7ydx"
+    ],
+    "configFile": "C:\\Rohan_projects\\unisys_\\backend_node\\playwright.config.ts",
+    "rootDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 6
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-pGe5ELK96i-48Gfai7ydx",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-pGe5ELK96i-48Gfai7ydx",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-pGe5ELK96i-48Gfai7ydx",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 6,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+      "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Verify touch target sizes for navigation elements",
+          "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_01",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5423,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test*=\\'nav-link\\']')\nExpected: \u001b[32m\"Touch target should be at least 44x44px\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-test*=\\'nav-link\\']')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test*=\\'nav-link\\']')\nExpected: \u001b[32m\"Touch target should be at least 44x44px\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-test*=\\'nav-link\\']')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts:5:61",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+                          "column": 61,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Verify touch target sizes for navigation elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_01'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[data-test*=\\'nav-link\\']'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Touch target should be at least 44x44px'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+                            "column": 61,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test*=\\'nav-link\\']')\nExpected: \u001b[32m\"Touch target should be at least 44x44px\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-test*=\\'nav-link\\']')\u001b[22m\n\n\n  3 | test.describe('Verify touch target sizes for navigation elements', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_01', async ({ page }) => {\n> 5 |     await expect(page.locator('[data-test*=\\'nav-link\\']')).toHaveText('Touch target should be at least 44x44px');\n    |                                                             ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts:5:61"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:06.358Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--fb8bf-K96i-48Gfai7ydx-scenario-01-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+                        "column": 61,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "608ed071c7fd5237cefc-fd94f4d3e6cb7493bfa5",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_01",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "failed",
+                      "duration": 6068,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test*=\\'nav-link\\']')\nExpected: \u001b[32m\"Touch target should be at least 44x44px\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-test*=\\'nav-link\\']')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test*=\\'nav-link\\']')\nExpected: \u001b[32m\"Touch target should be at least 44x44px\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-test*=\\'nav-link\\']')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts:5:61",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+                          "column": 61,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Verify touch target sizes for navigation elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_01'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[data-test*=\\'nav-link\\']'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Touch target should be at least 44x44px'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+                            "column": 61,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test*=\\'nav-link\\']')\nExpected: \u001b[32m\"Touch target should be at least 44x44px\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-test*=\\'nav-link\\']')\u001b[22m\n\n\n  3 | test.describe('Verify touch target sizes for navigation elements', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_01', async ({ page }) => {\n> 5 |     await expect(page.locator('[data-test*=\\'nav-link\\']')).toHaveText('Touch target should be at least 44x44px');\n    |                                                             ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts:5:61"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:06.375Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--fb8bf-K96i-48Gfai7ydx-scenario-01-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+                        "column": 61,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "608ed071c7fd5237cefc-19c503e0796e686ece02",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_01",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 5624,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test*=\\'nav-link\\']')\nExpected: \u001b[32m\"Touch target should be at least 44x44px\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-test*=\\'nav-link\\']')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test*=\\'nav-link\\']')\nExpected: \u001b[32m\"Touch target should be at least 44x44px\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-test*=\\'nav-link\\']')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts:5:61",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+                          "column": 61,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Verify touch target sizes for navigation elements'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_01'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[data-test*=\\'nav-link\\']'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Touch target should be at least 44x44px'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                             \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+                            "column": 61,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-test*=\\'nav-link\\']')\nExpected: \u001b[32m\"Touch target should be at least 44x44px\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-test*=\\'nav-link\\']')\u001b[22m\n\n\n  3 | test.describe('Verify touch target sizes for navigation elements', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_01', async ({ page }) => {\n> 5 |     await expect(page.locator('[data-test*=\\'nav-link\\']')).toHaveText('Touch target should be at least 44x44px');\n    |                                                             ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts:5:61"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:16.027Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--fb8bf-K96i-48Gfai7ydx-scenario-01-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+                        "column": 61,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "608ed071c7fd5237cefc-dd0a551bf05a3ae4480d",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_01.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+      "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Check color contrast and alignment for elements on the home page",
+          "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_02",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 5460,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header')\nExpected: \u001b[32m\"Text should have sufficient contrast against its background\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header')\nExpected: \u001b[32m\"Text should have sufficient contrast against its background\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts:5:43",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+                          "column": 43,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast and alignment for elements on the home page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_02'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.header'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should have sufficient contrast against its background'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.nav-bar'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Elements should be aligned properly without overlapping'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+                            "column": 43,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header')\nExpected: \u001b[32m\"Text should have sufficient contrast against its background\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header')\u001b[22m\n\n\n  3 | test.describe('Check color contrast and alignment for elements on the home page', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_02', async ({ page }) => {\n> 5 |     await expect(page.locator('.header')).toHaveText('Text should have sufficient contrast against its background');\n    |                                           ^\n  6 |     await expect(page.locator('.nav-bar')).toHaveText('Elements should be aligned properly without overlapping');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts:5:43"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:06.366Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--14a5b-K96i-48Gfai7ydx-scenario-02-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+                        "column": 43,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9f61e886b69d8cc4f2f9-d0cab95c70deba447972",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_02",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 6462,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header')\nExpected: \u001b[32m\"Text should have sufficient contrast against its background\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header')\nExpected: \u001b[32m\"Text should have sufficient contrast against its background\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts:5:43",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+                          "column": 43,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast and alignment for elements on the home page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_02'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.header'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should have sufficient contrast against its background'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.nav-bar'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Elements should be aligned properly without overlapping'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+                            "column": 43,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header')\nExpected: \u001b[32m\"Text should have sufficient contrast against its background\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header')\u001b[22m\n\n\n  3 | test.describe('Check color contrast and alignment for elements on the home page', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_02', async ({ page }) => {\n> 5 |     await expect(page.locator('.header')).toHaveText('Text should have sufficient contrast against its background');\n    |                                           ^\n  6 |     await expect(page.locator('.nav-bar')).toHaveText('Elements should be aligned properly without overlapping');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts:5:43"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:09.233Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--14a5b-K96i-48Gfai7ydx-scenario-02-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+                        "column": 43,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9f61e886b69d8cc4f2f9-bd0212248841554a51d5",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_02",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 5628,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header')\nExpected: \u001b[32m\"Text should have sufficient contrast against its background\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header')\nExpected: \u001b[32m\"Text should have sufficient contrast against its background\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts:5:43",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+                          "column": 43,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast and alignment for elements on the home page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_02'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.header'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should have sufficient contrast against its background'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                           \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.nav-bar'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Elements should be aligned properly without overlapping'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+                            "column": 43,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header')\nExpected: \u001b[32m\"Text should have sufficient contrast against its background\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header')\u001b[22m\n\n\n  3 | test.describe('Check color contrast and alignment for elements on the home page', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_02', async ({ page }) => {\n> 5 |     await expect(page.locator('.header')).toHaveText('Text should have sufficient contrast against its background');\n    |                                           ^\n  6 |     await expect(page.locator('.nav-bar')).toHaveText('Elements should be aligned properly without overlapping');\n  7 |   });\n  8 | });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts:5:43"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:16.045Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--14a5b-K96i-48Gfai7ydx-scenario-02-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+                        "column": 43,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "9f61e886b69d8cc4f2f9-4907cb8953ceab887735",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_02.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+      "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Inspect the 'About' page for spelling and grammar errors",
+          "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_03",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 954,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/about\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/about\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect the \\'About\\' page for spelling and grammar errors'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_03'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/about'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/about\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Inspect the \\'About\\' page for spelling and grammar errors', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_03', async ({ page }) => {\n> 5 |     await page.goto('/about');\n    |                ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:06.366Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--594eb-K96i-48Gfai7ydx-scenario-03-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "21cbee27ef93a09291cd-fe87d0ecad0d1a0cffa7",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_03",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 1939,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"/about\"\nCall log:\n\u001b[2m  - navigating to \"/about\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"/about\"\nCall log:\n\u001b[2m  - navigating to \"/about\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect the \\'About\\' page for spelling and grammar errors'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_03'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/about'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"/about\"\nCall log:\n\u001b[2m  - navigating to \"/about\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Inspect the \\'About\\' page for spelling and grammar errors', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_03', async ({ page }) => {\n> 5 |     await page.goto('/about');\n    |                ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:09.277Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--594eb-K96i-48Gfai7ydx-scenario-03-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "21cbee27ef93a09291cd-004ee06ddace5535c608",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_03",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 816,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/about\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/about\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect the \\'About\\' page for spelling and grammar errors'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_03'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/about'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/about\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Inspect the \\'About\\' page for spelling and grammar errors', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_03', async ({ page }) => {\n> 5 |     await page.goto('/about');\n    |                ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:19.338Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--594eb-K96i-48Gfai7ydx-scenario-03-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "21cbee27ef93a09291cd-6d968f85bbeeba12541d",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_03.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+      "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Validate the registration form on the 'Register' page",
+          "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_04",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 912,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Validate the registration form on the \\'Register\\' page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_04'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/register'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=\\'FirstName\\']'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'TestFirstName'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=\\'LastName\\']'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'TestLastName'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=\\'Email\\']'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'test@example.com'\u001b[39m)\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Validate the registration form on the \\'Register\\' page', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_04', async ({ page }) => {\n> 5 |     await page.goto('/register');\n    |                ^\n  6 |     await page.locator('[name=\\'FirstName\\']').fill('TestFirstName');\n  7 |     await page.locator('[name=\\'LastName\\']').fill('TestLastName');\n  8 |     await page.locator('[name=\\'Email\\']').fill('test@example.com');\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:06.342Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--9e774-K96i-48Gfai7ydx-scenario-04-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "bd99179042a4ce630dcb-4fcaeb27e4c2d2c4c464",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_04",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 3,
+                      "status": "failed",
+                      "duration": 2212,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"/register\"\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"/register\"\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Validate the registration form on the \\'Register\\' page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_04'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/register'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=\\'FirstName\\']'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'TestFirstName'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=\\'LastName\\']'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'TestLastName'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=\\'Email\\']'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'test@example.com'\u001b[39m)\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"/register\"\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Validate the registration form on the \\'Register\\' page', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_04', async ({ page }) => {\n> 5 |     await page.goto('/register');\n    |                ^\n  6 |     await page.locator('[name=\\'FirstName\\']').fill('TestFirstName');\n  7 |     await page.locator('[name=\\'LastName\\']').fill('TestLastName');\n  8 |     await page.locator('[name=\\'Email\\']').fill('test@example.com');\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:09.334Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--9e774-K96i-48Gfai7ydx-scenario-04-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "bd99179042a4ce630dcb-f3c67942a2be8a3788b6",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_04",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 880,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Validate the registration form on the \\'Register\\' page'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_04'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/register'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=\\'FirstName\\']'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'TestFirstName'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=\\'LastName\\']'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'TestLastName'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=\\'Email\\']'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'test@example.com'\u001b[39m)\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Validate the registration form on the \\'Register\\' page', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_04', async ({ page }) => {\n> 5 |     await page.goto('/register');\n    |                ^\n  6 |     await page.locator('[name=\\'FirstName\\']').fill('TestFirstName');\n  7 |     await page.locator('[name=\\'LastName\\']').fill('TestLastName');\n  8 |     await page.locator('[name=\\'Email\\']').fill('test@example.com');\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:20.472Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--9e774-K96i-48Gfai7ydx-scenario-04-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "bd99179042a4ce630dcb-cbaceb28ab9b476ca973",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_04.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+      "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Test multi-page navigation from the home page to 'Register' and back",
+          "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_05",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 946,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Test multi-page navigation from the home page to \\'Register\\' and back'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_05'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/register'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=\\'FirstName\\']'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'TestFirstName'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.cancel-button'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m   })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Test multi-page navigation from the home page to \\'Register\\' and back', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_05', async ({ page }) => {\n> 5 |     await page.goto('/register');\n    |                ^\n  6 |     await page.locator('[name=\\'FirstName\\']').fill('TestFirstName');\n  7 |     await page.locator('.cancel-button').click();\n  8 |   });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:06.397Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--c60b8-K96i-48Gfai7ydx-scenario-05-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "55ef0bd2d81aba4e8ca7-5dfe8c8857ad40b3933b",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_05",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 5,
+                      "status": "failed",
+                      "duration": 1512,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"/register\"\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"/register\"\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Test multi-page navigation from the home page to \\'Register\\' and back'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_05'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/register'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=\\'FirstName\\']'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'TestFirstName'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.cancel-button'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m   })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Page.navigate): Invalid url: \"/register\"\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Test multi-page navigation from the home page to \\'Register\\' and back', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_05', async ({ page }) => {\n> 5 |     await page.goto('/register');\n    |                ^\n  6 |     await page.locator('[name=\\'FirstName\\']').fill('TestFirstName');\n  7 |     await page.locator('.cancel-button').click();\n  8 |   });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:16.029Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--c60b8-K96i-48Gfai7ydx-scenario-05-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "55ef0bd2d81aba4e8ca7-9537997f8d83c546d754",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "pGe5ELK96i-48Gfai7ydx_scenario_05",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 5,
+                      "status": "failed",
+                      "duration": 936,
+                      "error": {
+                        "message": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n",
+                        "stack": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts:5:16",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+                          "column": 16,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Test multi-page navigation from the home page to \\'Register\\' and back'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'pGe5ELK96i-48Gfai7ydx_scenario_05'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgoto(\u001b[32m'/register'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'[name=\\'FirstName\\']'\u001b[39m)\u001b[33m.\u001b[39mfill(\u001b[32m'TestFirstName'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mlocator(\u001b[32m'.cancel-button'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m   })\u001b[33m;\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+                            "column": 16,
+                            "line": 5
+                          },
+                          "message": "Error: page.goto: Protocol error (Playwright.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"/register\", waiting until \"load\"\u001b[22m\n\n\n  3 | test.describe('Test multi-page navigation from the home page to \\'Register\\' and back', () => {\n  4 |   test('pGe5ELK96i-48Gfai7ydx_scenario_05', async ({ page }) => {\n> 5 |     await page.goto('/register');\n    |                ^\n  6 |     await page.locator('[name=\\'FirstName\\']').fill('TestFirstName');\n  7 |     await page.locator('.cancel-button').click();\n  8 |   });\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts:5:16"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:32:20.491Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-pGe5ELK96i-48Gfai7ydx\\run-pGe5ELK96i-48Gfai7ydx--c60b8-K96i-48Gfai7ydx-scenario-05-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-pGe5ELK96i-48Gfai7ydx\\pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+                        "column": 16,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "55ef0bd2d81aba4e8ca7-8d5112597c65b6cb1f2b",
+              "file": "run-pGe5ELK96i-48Gfai7ydx/pGe5ELK96i-48Gfai7ydx_scenario_05.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-07-06T07:32:05.478Z",
+    "duration": 16385.32,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 15,
+    "flaky": 0
+  }
+}

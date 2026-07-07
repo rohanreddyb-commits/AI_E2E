@@ -1,0 +1,1014 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Rohan_projects\\unisys_\\backend_node\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "generated-tests/run-LZgtuA072A0Y0rcjZ2pgU/",
+      "--reporter=json",
+      "--output=reports/run-LZgtuA072A0Y0rcjZ2pgU"
+    ],
+    "configFile": "C:\\Rohan_projects\\unisys_\\backend_node\\playwright.config.ts",
+    "rootDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 6
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-LZgtuA072A0Y0rcjZ2pgU",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-LZgtuA072A0Y0rcjZ2pgU",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Rohan_projects/unisys_/backend_node/reports/run-LZgtuA072A0Y0rcjZ2pgU",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 6
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "C:/Rohan_projects/unisys_/backend_node/generated-tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 6,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_001.spec.ts",
+      "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Verify large touch targets",
+          "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_001.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_001",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 30025,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:16:55.947Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--19569-72A0Y0rcjZ2pgU-scenario-001-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1b6003584c25af426614-af38168fa4826d30fdc4",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_001.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_001",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 5,
+                      "status": "timedOut",
+                      "duration": 30079,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_001.spec.ts",
+                            "column": 42,
+                            "line": 5
+                          },
+                          "message": "Error: locator.click: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.nav-menu-item')\u001b[22m\n\n\n  3 | test.describe('Verify large touch targets', () => {\n  4 |   test('LZgtuA072A0Y0rcjZ2pgU_scenario_001', async ({ page }) => {\n> 5 |     await page.locator('.nav-menu-item').click();\n    |                                          ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_001.spec.ts:5:42"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:16:55.968Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--19569-72A0Y0rcjZ2pgU-scenario-001-firefox\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1b6003584c25af426614-7c894c35f50e43661dcb",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_001.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_001",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 3,
+                      "status": "timedOut",
+                      "duration": 30026,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:17:26.864Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--19569-72A0Y0rcjZ2pgU-scenario-001-webkit\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "1b6003584c25af426614-fe50743f0c64bcb73e76",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_001.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+      "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Check color contrast and alignment",
+          "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_002",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 5327,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header, .content, .footer')\nExpected: \u001b[32m\"Color contrast should be sufficient and visual alignment is correct\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header, .content, .footer')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header, .content, .footer')\nExpected: \u001b[32m\"Color contrast should be sufficient and visual alignment is correct\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header, .content, .footer')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts:5:62",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+                          "column": 62,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast and alignment'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'LZgtuA072A0Y0rcjZ2pgU_scenario_002'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.header, .content, .footer'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Color contrast should be sufficient and visual alignment is correct'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+                            "column": 62,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header, .content, .footer')\nExpected: \u001b[32m\"Color contrast should be sufficient and visual alignment is correct\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header, .content, .footer')\u001b[22m\n\n\n  3 | test.describe('Check color contrast and alignment', () => {\n  4 |   test('LZgtuA072A0Y0rcjZ2pgU_scenario_002', async ({ page }) => {\n> 5 |     await expect(page.locator('.header, .content, .footer')).toHaveText('Color contrast should be sufficient and visual alignment is correct');\n    |                                                              ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts:5:62"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:16:55.924Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--35c62-72A0Y0rcjZ2pgU-scenario-002-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+                        "column": 62,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "caa73e502d4469371c9f-50ddbb9ef08445531287",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_002",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 1,
+                      "status": "failed",
+                      "duration": 5829,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header, .content, .footer')\nExpected: \u001b[32m\"Color contrast should be sufficient and visual alignment is correct\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header, .content, .footer')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header, .content, .footer')\nExpected: \u001b[32m\"Color contrast should be sufficient and visual alignment is correct\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header, .content, .footer')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts:5:62",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+                          "column": 62,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast and alignment'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'LZgtuA072A0Y0rcjZ2pgU_scenario_002'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.header, .content, .footer'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Color contrast should be sufficient and visual alignment is correct'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+                            "column": 62,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header, .content, .footer')\nExpected: \u001b[32m\"Color contrast should be sufficient and visual alignment is correct\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header, .content, .footer')\u001b[22m\n\n\n  3 | test.describe('Check color contrast and alignment', () => {\n  4 |   test('LZgtuA072A0Y0rcjZ2pgU_scenario_002', async ({ page }) => {\n> 5 |     await expect(page.locator('.header, .content, .footer')).toHaveText('Color contrast should be sufficient and visual alignment is correct');\n    |                                                              ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts:5:62"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:17:02.259Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--35c62-72A0Y0rcjZ2pgU-scenario-002-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+                        "column": 62,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "caa73e502d4469371c9f-013b0c7174f32df5ad00",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_002",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 4,
+                      "status": "failed",
+                      "duration": 5600,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header, .content, .footer')\nExpected: \u001b[32m\"Color contrast should be sufficient and visual alignment is correct\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header, .content, .footer')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header, .content, .footer')\nExpected: \u001b[32m\"Color contrast should be sufficient and visual alignment is correct\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header, .content, .footer')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts:5:62",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+                          "column": 62,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Check color contrast and alignment'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'LZgtuA072A0Y0rcjZ2pgU_scenario_002'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.header, .content, .footer'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Color contrast should be sufficient and visual alignment is correct'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+                            "column": 62,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.header, .content, .footer')\nExpected: \u001b[32m\"Color contrast should be sufficient and visual alignment is correct\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.header, .content, .footer')\u001b[22m\n\n\n  3 | test.describe('Check color contrast and alignment', () => {\n  4 |   test('LZgtuA072A0Y0rcjZ2pgU_scenario_002', async ({ page }) => {\n> 5 |     await expect(page.locator('.header, .content, .footer')).toHaveText('Color contrast should be sufficient and visual alignment is correct');\n    |                                                              ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts:5:62"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:17:26.911Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--35c62-72A0Y0rcjZ2pgU-scenario-002-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+                        "column": 62,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "caa73e502d4469371c9f-34b8491960f95486b44a",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_002.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+      "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Inspect texts for typos and grammar",
+          "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_003",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 5869,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-name, .product-description, .button-text')\nExpected: \u001b[32m\"Text should be free of typos and correct grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-name, .product-description, .button-text')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-name, .product-description, .button-text')\nExpected: \u001b[32m\"Text should be free of typos and correct grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-name, .product-description, .button-text')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts:5:85",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+                          "column": 85,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect texts for typos and grammar'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'LZgtuA072A0Y0rcjZ2pgU_scenario_003'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.product-name, .product-description, .button-text'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should be free of typos and correct grammar'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+                            "column": 85,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-name, .product-description, .button-text')\nExpected: \u001b[32m\"Text should be free of typos and correct grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-name, .product-description, .button-text')\u001b[22m\n\n\n  3 | test.describe('Inspect texts for typos and grammar', () => {\n  4 |   test('LZgtuA072A0Y0rcjZ2pgU_scenario_003', async ({ page }) => {\n> 5 |     await expect(page.locator('.product-name, .product-description, .button-text')).toHaveText('Text should be free of typos and correct grammar');\n    |                                                                                     ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts:5:85"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:16:55.966Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--b519c-72A0Y0rcjZ2pgU-scenario-003-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+                        "column": 85,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "f6f1fab718c2fdefd509-e5e3866573ccc73c975f",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_003",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 5910,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-name, .product-description, .button-text')\nExpected: \u001b[32m\"Text should be free of typos and correct grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-name, .product-description, .button-text')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-name, .product-description, .button-text')\nExpected: \u001b[32m\"Text should be free of typos and correct grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-name, .product-description, .button-text')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts:5:85",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+                          "column": 85,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect texts for typos and grammar'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'LZgtuA072A0Y0rcjZ2pgU_scenario_003'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.product-name, .product-description, .button-text'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should be free of typos and correct grammar'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+                            "column": 85,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-name, .product-description, .button-text')\nExpected: \u001b[32m\"Text should be free of typos and correct grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-name, .product-description, .button-text')\u001b[22m\n\n\n  3 | test.describe('Inspect texts for typos and grammar', () => {\n  4 |   test('LZgtuA072A0Y0rcjZ2pgU_scenario_003', async ({ page }) => {\n> 5 |     await expect(page.locator('.product-name, .product-description, .button-text')).toHaveText('Text should be free of typos and correct grammar');\n    |                                                                                     ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts:5:85"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:17:02.719Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--b519c-72A0Y0rcjZ2pgU-scenario-003-firefox\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+                        "column": 85,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "f6f1fab718c2fdefd509-08cc513b3e39155e6a98",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_003",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5560,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-name, .product-description, .button-text')\nExpected: \u001b[32m\"Text should be free of typos and correct grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-name, .product-description, .button-text')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-name, .product-description, .button-text')\nExpected: \u001b[32m\"Text should be free of typos and correct grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-name, .product-description, .button-text')\u001b[22m\n\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts:5:85",
+                        "location": {
+                          "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+                          "column": 85,
+                          "line": 5
+                        },
+                        "snippet": "\u001b[0m \u001b[90m 3 |\u001b[39m test\u001b[33m.\u001b[39mdescribe(\u001b[32m'Inspect texts for typos and grammar'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n \u001b[90m 4 |\u001b[39m   test(\u001b[32m'LZgtuA072A0Y0rcjZ2pgU_scenario_003'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 5 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'.product-name, .product-description, .button-text'\u001b[39m))\u001b[33m.\u001b[39mtoHaveText(\u001b[32m'Text should be free of typos and correct grammar'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m   |\u001b[39m                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 6 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 7 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 8 |\u001b[39m\u001b[0m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+                            "column": 85,
+                            "line": 5
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.product-name, .product-description, .button-text')\nExpected: \u001b[32m\"Text should be free of typos and correct grammar\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.product-name, .product-description, .button-text')\u001b[22m\n\n\n  3 | test.describe('Inspect texts for typos and grammar', () => {\n  4 |   test('LZgtuA072A0Y0rcjZ2pgU_scenario_003', async ({ page }) => {\n> 5 |     await expect(page.locator('.product-name, .product-description, .button-text')).toHaveText('Text should be free of typos and correct grammar');\n    |                                                                                     ^\n  6 |   });\n  7 | });\n  8 |\n    at C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts:5:85"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:17:26.892Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--b519c-72A0Y0rcjZ2pgU-scenario-003-webkit\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "C:\\Rohan_projects\\unisys_\\backend_node\\generated-tests\\run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+                        "column": 85,
+                        "line": 5
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "f6f1fab718c2fdefd509-cd12ee984a58c69c52bf",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_003.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_004.spec.ts",
+      "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_004.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Validate form operations",
+          "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_004.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_004",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "timedOut",
+                      "duration": 30020,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:16:55.932Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--d6422-72A0Y0rcjZ2pgU-scenario-004-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "feb8ad6ad14f82abd3e9-edc46d49e0c8f4e22621",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_004.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_004",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 2,
+                      "status": "timedOut",
+                      "duration": 30029,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:17:11.182Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--d6422-72A0Y0rcjZ2pgU-scenario-004-firefox\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "feb8ad6ad14f82abd3e9-d5f1442166797841380f",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_004.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_004",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 5,
+                      "status": "timedOut",
+                      "duration": 30033,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:17:28.249Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--d6422-72A0Y0rcjZ2pgU-scenario-004-webkit\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "feb8ad6ad14f82abd3e9-48fe370d874938be0665",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_004.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "run-LZgtuA072A0Y0rcjZ2pgU\\LZgtuA072A0Y0rcjZ2pgU_scenario_005.spec.ts",
+      "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_005.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Test multi-page navigation flow",
+          "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_005.spec.ts",
+          "line": 3,
+          "column": 6,
+          "specs": [
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_005",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 4,
+                      "status": "timedOut",
+                      "duration": 30023,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:16:55.952Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--16a91-72A0Y0rcjZ2pgU-scenario-005-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "838814566d51e4988cc9-504c68d99bc52c84ea1d",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_005.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_005",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox",
+                  "projectName": "firefox",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 1,
+                      "status": "timedOut",
+                      "duration": 30036,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:17:11.166Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--16a91-72A0Y0rcjZ2pgU-scenario-005-firefox\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "838814566d51e4988cc9-e8b20b74f68dda303989",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_005.spec.ts",
+              "line": 4,
+              "column": 7
+            },
+            {
+              "title": "LZgtuA072A0Y0rcjZ2pgU_scenario_005",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 14,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 30047,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-07-06T07:17:32.999Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "C:\\Rohan_projects\\unisys_\\backend_node\\reports\\run-LZgtuA072A0Y0rcjZ2pgU\\run-LZgtuA072A0Y0rcjZ2pgU--16a91-72A0Y0rcjZ2pgU-scenario-005-webkit\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "838814566d51e4988cc9-b7453ddad97f8009fda1",
+              "file": "run-LZgtuA072A0Y0rcjZ2pgU/LZgtuA072A0Y0rcjZ2pgU_scenario_005.spec.ts",
+              "line": 4,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-07-06T07:16:55.066Z",
+    "duration": 68117.025,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 15,
+    "flaky": 0
+  }
+}
