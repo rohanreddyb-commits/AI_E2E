@@ -5,6 +5,12 @@ import path from 'path';
 // Load environment variables from .env file
 dotenv.config({ path: path.resolve(__dirname, '.env') });
 
+const isCi = !!process.env.CI;
+const isHeadless = process.env.PW_HEADLESS
+  ? process.env.PW_HEADLESS === 'true'
+  : isCi;
+const runAllBrowsers = process.env.PW_ALL_BROWSERS === 'true';
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -27,24 +33,33 @@ export default defineConfig({
   use: {
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+    headless: isHeadless,
     launchOptions: {
       slowMo: process.env.PW_SLOW_MO ? Number(process.env.PW_SLOW_MO) : 0,
     },
   },
 
   /* Configure projects for major browsers */
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
-  ],
+  projects: runAllBrowsers
+    ? [
+        {
+          name: 'chromium',
+          use: { ...devices['Desktop Chrome'] },
+        },
+        {
+          name: 'firefox',
+          use: { ...devices['Desktop Firefox'] },
+        },
+        {
+          name: 'webkit',
+          use: { ...devices['Desktop Safari'] },
+        },
+      ]
+    : [
+        {
+          name: 'chromium',
+          use: { ...devices['Desktop Chrome'] },
+        },
+      ],
 });

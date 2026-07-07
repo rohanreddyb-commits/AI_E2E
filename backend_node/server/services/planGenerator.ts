@@ -7,96 +7,70 @@ import { runFlowAudit } from './audits/flowAudit.js';
 import { DiscoveryData, TestPlan } from '../models/types.js';
 import { parseAccessibilityTree } from './discovery.js';
 
-// Define the validation schemas
-const ScenarioStepSchema = z.object({
-  action: z.string(),
-  target: z.string(),
-  value: z.string().nullable(),
-  assertion: z.string().nullable(),
-});
-
+// Define the validation schemas for the new QA Plan Vision
 const TestScenarioSchema = z.object({
   id: z.string(),
-  type: z.enum(['ui_ux', 'content', 'functional', 'flow']),
   name: z.string(),
   description: z.string(),
   priority: z.enum(['high', 'medium', 'low']),
-  steps: z.array(ScenarioStepSchema),
+  type: z.enum(['ui_ux', 'content', 'functional', 'flow']),
+  happyPath: z.boolean(),
+  preconditions: z.array(z.string()),
+  assertions: z.array(z.string()),
 });
 
-const TestPlanSchema = z.object({
+const QAPlanSchema = z.object({
+  featureName: z.string(),
+  businessGoal: z.string(),
+  testObjective: z.string(),
+  preconditions: z.array(z.string()),
   scenarios: z.array(TestScenarioSchema),
 });
 
+export type QAPlan = z.infer<typeof QAPlanSchema>;
+
 /**
- * Communicates with the local Ollama LLM to generate a validated JSON test plan.
+ * Communicates with Ollama/Qwen to generate a structured QA Test Plan.
  */
-export async function generateTestPlan(data: DiscoveryData): Promise<TestPlan> {
-  const elements = parseAccessibilityTree(data.snapshot);
-  const scopes = data.scope || ['ui_ux', 'content', 'functional', 'flow'];
-  const auditInstructions: string[] = [];
+export async function generateTestPlan(
+  url: string,
+  discoveryModel: any,
+  userPrompt: string
+): Promise<QAPlan> {
+  const interactiveSummary = JSON.stringify(discoveryModel.interactiveElements || {}, null, 2);
 
-  if (scopes.includes('ui_ux')) {
-    auditInstructions.push(runUiUxAudit(elements));
-  }
-  if (scopes.includes('content')) {
-    auditInstructions.push(runContentAudit(elements));
-  }
-  if (scopes.includes('functional')) {
-    auditInstructions.push(runFunctionalAudit(elements));
-  }
-  if (scopes.includes('flow')) {
-    auditInstructions.push(runFlowAudit(elements));
-  }
-
-  // Format high risk elements
-  const highRiskElements = data.riskScored
-    .filter((el) => el.priority === 'high' || el.priority === 'medium')
-    .map(
-      (el) =>
-        `- Element: "${el.text}" (Role: ${el.role}, Tag: ${el.tagName}, Risk Score: ${el.riskScore.toFixed(
-          2
-        )}, Priority: ${el.priority})`
-    )
-    .join('\n');
-
-  const systemPrompt = `You are an expert QA engineer. You will receive page outline details, network logs, and ML risk scores.
-Your task is to analyze this page and generate a set of target E2E test scenarios covering the requested scopes: ${scopes.join(
-    ', '
-  )}.
-
+  const systemPrompt = `You are an expert QA Engineer. Your task is to analyze a web application's interactive elements and a user's testing requirement to produce a structured, high-level QA Test Plan.
+Do NOT write code or Playwright locators yet. Think about preconditions, verification points, happy paths, and edge cases.
 Return ONLY valid JSON matching this schema:
 {
+  "featureName": "Name of the feature being tested",
+  "businessGoal": "Why this feature is valuable to the business",
+  "testObjective": "What QA aims to verify",
+  "preconditions": ["System precondition 1", "System precondition 2"],
   "scenarios": [
     {
       "id": "scenario_unique_id",
-      "type": "ui_ux" | "content" | "functional" | "flow",
-      "name": "Human readable name",
-      "description": "One sentence description",
+      "name": "Readable scenario name",
+      "description": "Short scenario summary",
       "priority": "high" | "medium" | "low",
-      "steps": [
-        { "action": "click" | "type" | "navigate" | "verify", "target": "ARIA role, text label, or css selector", "value": "value to type/select (or null)", "assertion": "expected result to assert (or null)" }
-      ]
+      "type": "ui_ux" | "content" | "functional" | "flow",
+      "happyPath": true,
+      "preconditions": ["Scenario precondition 1"],
+      "assertions": ["Verification check 1", "Verification check 2"]
     }
   ]
 }
+DO NOT include any markdown formatting, backticks, or text comments in the response. Return ONLY raw JSON.`;
 
-DO NOT include any markdown fences, code blocks, or explanations. Return ONLY the raw JSON object.`;
+  const userMessage = `URL: ${url}
 
-  const userMessage = `URL: ${data.url}
+Application Interactive Elements:
+${interactiveSummary}
 
-Selected Scopes: ${scopes.join(', ')}
+User Requirement / Focus Instructions:
+"${userPrompt}"
 
-ML High Risk Elements:
-${highRiskElements || 'None'}
+Please output the QA Test Plan.`;
 
-Specific Audit Guidelines:
-${auditInstructions.join('\n\n')}
-
-User Custom Instruction:
-${data.userPrompt || 'None'}
-
-Please analyze the accessibility tree and network requests to produce the JSON test plan.`;
-
-  return await qwenJson(systemPrompt, userMessage, TestPlanSchema);
+  return await qwenJson(systemPrompt, userMessage, QAPlanSchema);
 }
