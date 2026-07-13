@@ -27,13 +27,66 @@ export function compileFlowToPlaywright(flow: TestFlow): string {
     switch (step.block_type) {
       case 'navigate':
         codeLines.push(`await page.goto('${(step.value || '').replace(/'/g, "\\'")}');`);
+        codeLines.push(`
+        // Dismiss cookie/consent dialogs automatically
+        try {
+          await page.waitForTimeout(2000);
+          const consentSelectors = [
+            'button:has-text("Accept")',
+            'button:has-text("Agree")',
+            'button:has-text("Accept all")',
+            'button:has-text("I agree")',
+            'button:has-text("Allow all")',
+            'button:has-text("Reject all")',
+            '[aria-label*="Accept"]',
+            '[aria-label*="Agree"]',
+            '#agree-button',
+            'button.yt-spec-button-shape-next--filled'
+          ];
+          for (const sel of consentSelectors) {
+            const btn = page.locator(sel);
+            if (await btn.count() > 0 && await btn.first().isVisible()) {
+              console.log('Dismissing consent screen using: ' + sel);
+              await btn.first().click();
+              await page.waitForTimeout(1000);
+              break;
+            }
+          }
+        } catch (_) {}
+        `);
         break;
-      case 'click':
-        codeLines.push(`await executeActionWithHealing(page, '${step.id}', 'click', '${(step.target_selector || '').replace(/'/g, "\\'")}', '', runId);`);
+      case 'click': {
+        let expectedOutcomeStr = 'undefined';
+        const currentIndex = sortedSteps.indexOf(step);
+        for (let j = currentIndex + 1; j < sortedSteps.length; j++) {
+          const nextStep = sortedSteps[j];
+          if (nextStep && nextStep.block_type === 'verify') {
+            expectedOutcomeStr = `{ type: 'element_visible', value: '${(nextStep.target_selector || '').replace(/'/g, "\\'")}' }`;
+            break;
+          }
+          if (nextStep && (nextStep.block_type === 'click' || nextStep.block_type === 'type' || nextStep.block_type === 'navigate' || nextStep.block_type === 'wait' || nextStep.block_type === 'screenshot' || nextStep.block_type === 'javascript' || nextStep.block_type === 'custom_ai')) {
+            break;
+          }
+        }
+        codeLines.push(`await executeActionWithHealing(page, { runId, stepId: '${step.id}', actionType: 'click', originalSelector: '${(step.target_selector || '').replace(/'/g, "\\'")}', value: '', stepDescription: '${(step.description || '').replace(/'/g, "\\'")}', expectedOutcome: ${expectedOutcomeStr} });`);
         break;
-      case 'type':
-        codeLines.push(`await executeActionWithHealing(page, '${step.id}', 'type', '${(step.target_selector || '').replace(/'/g, "\\'")}', '${(step.value || '').replace(/'/g, "\\'")}', runId);`);
+      }
+      case 'type': {
+        let expectedOutcomeStr = 'undefined';
+        const currentIndex = sortedSteps.indexOf(step);
+        for (let j = currentIndex + 1; j < sortedSteps.length; j++) {
+          const nextStep = sortedSteps[j];
+          if (nextStep && nextStep.block_type === 'verify') {
+            expectedOutcomeStr = `{ type: 'element_visible', value: '${(nextStep.target_selector || '').replace(/'/g, "\\'")}' }`;
+            break;
+          }
+          if (nextStep && (nextStep.block_type === 'click' || nextStep.block_type === 'type' || nextStep.block_type === 'navigate' || nextStep.block_type === 'wait' || nextStep.block_type === 'screenshot' || nextStep.block_type === 'javascript' || nextStep.block_type === 'custom_ai')) {
+            break;
+          }
+        }
+        codeLines.push(`await executeActionWithHealing(page, { runId, stepId: '${step.id}', actionType: 'type', originalSelector: '${(step.target_selector || '').replace(/'/g, "\\'")}', value: '${(step.value || '').replace(/'/g, "\\'")}', stepDescription: '${(step.description || '').replace(/'/g, "\\'")}', expectedOutcome: ${expectedOutcomeStr} });`);
         break;
+      }
       case 'verify':
         if (step.assertion === 'visible' || !step.assertion) {
           codeLines.push(`await expect(${locator}).toBeVisible();`);
@@ -68,6 +121,7 @@ export function compileFlowToPlaywright(flow: TestFlow): string {
   return `import { test, expect } from '@playwright/test';
 import fs from 'fs';
 import path from 'path';
+import { executeActionWithHealing } from '../../server/services/healing-engine/index.js';
 
 async function checkPause(runId: string) {
   const lockPath = path.resolve('reports', 'run-' + runId, 'pause.lock');
@@ -80,64 +134,9 @@ async function checkPause(runId: string) {
   }
 }
 
-async function executeActionWithHealing(page: any, stepId: string, actionType: string, originalSelector: string, value: string, runId: string) {
-  const getLocator = (sel: string) => {
-    if (sel.startsWith('button') || sel.startsWith('input') || sel.startsWith('a[') || sel.startsWith('.') || sel.startsWith('#')) {
-      return page.locator(sel);
-    }
-    return page.getByText(sel.replace(/['"]/g, ''));
-  };
-
-  try {
-    const locator = getLocator(originalSelector);
-    await locator.waitFor({ state: 'visible', timeout: 5000 });
-    if (actionType === 'click') {
-      await locator.click();
-    } else if (actionType === 'type') {
-      await locator.pressSequentially(value, { delay: 150 });
-    }
-  } catch (err) {
-    console.log('[Self-Healing] Selector ' + originalSelector + ' failed. Scrape elements & attempt recovery...');
-    
-    let elements = [];
-    try {
-      elements = await page.evaluate(() => {
-        return Array.from(document.querySelectorAll('button, input, a, [role="button"], select')).map(el => ({
-          tagName: el.tagName.toLowerCase(),
-          id: el.id || '',
-          className: el.className || '',
-          text: el.textContent?.trim().slice(0, 50) || '',
-          placeholder: (el as HTMLInputElement).placeholder || '',
-          role: el.getAttribute('role') || ''
-        }));
-      });
-    } catch (_) {}
-
-    try {
-      const response = await page.request.post('http://localhost:8000/api/run/' + runId + '/heal', {
-        data: { stepId, failedSelector: originalSelector, elements }
-      });
-      const result = await response.json();
-
-      if (result && result.healedSelector) {
-        console.log('[Self-Healing] Successfully healed selector to: ' + result.healedSelector);
-        const healedLocator = getLocator(result.healedSelector);
-        if (actionType === 'click') {
-          await healedLocator.click();
-        } else if (actionType === 'type') {
-          await healedLocator.pressSequentially(value, { delay: 150 });
-        }
-      } else {
-        throw err;
-      }
-    } catch (healErr) {
-      throw err;
-    }
-  }
-}
-
 test.describe('${flow.name.replace(/'/g, "\\'")}', () => {
   test('${flow.id}', async ({ page }) => {
+    test.setTimeout(90000); // 90s timeout for self-healing tests
     const runId = process.env.PW_RUN_ID || 'local';
     console.log('Starting test execution flow_${flow.id}');
     

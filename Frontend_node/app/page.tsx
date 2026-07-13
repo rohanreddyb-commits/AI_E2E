@@ -1,444 +1,270 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useTestRun } from '@/hooks/useTestRun';
-import { RunConfig } from '@/lib/types';
+import Link from 'next/link';
 import { 
-  Bot, Globe, Eye, FileText, CheckSquare, Route, 
-  ArrowRight, Key, ShieldCheck, Compass, Play, 
-  HelpCircle, ChevronRight, Activity, Award, Check
+  Bot, ArrowRight, Activity, ShieldAlert, PlayCircle, 
+  Terminal, Search, FileText, BrainCircuit, ListTodo, 
+  BarChart3, Sparkles, Code2, Cpu
 } from 'lucide-react';
 
 export default function LandingPage() {
-  const router = useRouter();
-  const { startTestRun, loading, error } = useTestRun();
+  const [activeStep, setActiveStep] = useState(0);
 
-  // State parameters matching landing configuration form
-  const [targetUrl, setTargetUrl] = useState('https://app.yourproduct.com');
-  const [authMode, setAuthMode] = useState<'sso' | 'manual' | 'jwt'>('manual');
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [jwtToken, setJwtToken] = useState('');
-  const [focusInstructions, setFocusInstructions] = useState('');
-  const [slowMo, setSlowMo] = useState(500); // balance slowMo speed slider
-  const [scope, setScope] = useState<'Smoke' | 'Regression' | 'Performance'>('Smoke');
-
-  const handleLaunchSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!targetUrl) return;
-
-    // Map Smoke/Regression/Performance to API run scope
-    let apiScope: 'full' | 'targeted' | 'ui_ux' | 'content' | 'flow' = 'full';
-    if (scope === 'Smoke') {
-      apiScope = 'ui_ux';
-    } else if (scope === 'Regression') {
-      apiScope = 'full';
-    } else if (scope === 'Performance') {
-      apiScope = 'flow';
+  const steps = [
+    {
+      title: "1. Web App Discovery",
+      desc: "Automatically crawl your application under test, parsing routes, links, inputs, and interactive DOM nodes to build a comprehensive application map.",
+      icon: Search,
+      badge: "Discovery",
+      preview: (
+        <div className="bg-[#121214] border border-[#27272a] rounded-xl p-4 font-mono text-[11px] text-gray-400 space-y-2">
+          <div className="text-emerald-400 font-bold">// Crawling http://my-app.com...</div>
+          <div>{"→"} Discovered: <span className="text-white">/login</span></div>
+          <div>{"→"} Discovered: <span className="text-white">/dashboard</span></div>
+          <div>{"→"} Discovered: <span className="text-white">/profile</span></div>
+          <div className="text-gray-500">Scraped 34 interactive elements (buttons, inputs)</div>
+        </div>
+      )
+    },
+    {
+      title: "2. Requirements Alignment",
+      desc: "Import or define software requirement specifications. The platform automatically indexes your feature specs to build target coverage maps.",
+      icon: FileText,
+      badge: "Requirements",
+      preview: (
+        <div className="bg-[#121214] border border-[#27272a] rounded-xl p-4 space-y-3">
+          <div className="flex justify-between items-center text-xs">
+            <span className="text-white font-semibold">REQ-012: User Search Input</span>
+            <span className="bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded text-[10px] font-bold">HIGH</span>
+          </div>
+          <p className="text-[11px] text-gray-400">{"\"The dashboard must contain a search input. Pressing Enter must filter results immediately without page reload.\""}</p>
+        </div>
+      )
+    },
+    {
+      title: "3. Visual Step Compilation",
+      desc: "Define action sequences (clicks, text input, asserts) visually. The system compiles these block definitions into executable Playwright spec code on the fly.",
+      icon: ListTodo,
+      badge: "Planning & Compilation",
+      preview: (
+        <div className="bg-[#121214] border border-[#27272a] rounded-xl p-4 font-mono text-[11px] space-y-1 text-indigo-300">
+          <div><span className="text-pink-400">test</span>(<span className="text-emerald-300">{"'Search Flow'"}</span>, <span className="text-amber-300">async</span> ({"{ page }"}) =&gt; {"{"}</div>
+          <div className="pl-4">await page.goto(<span className="text-emerald-300">{"'/dashboard'"}</span>);</div>
+          <div className="pl-4">await <span className="text-white">executeActionWithHealing</span>(page, {"{"});</div>
+          <div className="pl-8">actionType: <span className="text-emerald-300">{"'type'"}</span>,</div>
+          <div className="pl-8">originalSelector: <span className="text-emerald-300">{"'#search-input'"}</span></div>
+          <div className="pl-4">{"});"}</div>
+          <div>{"});"}</div>
+        </div>
+      )
+    },
+    {
+      title: "4. Self-Healing Execution",
+      desc: "Execute your test suite. If an element locator fails due to UI changes, our dual-tier engine invokes local similarity metrics and NVIDIA live LLM fallback to heal the step and resume execution.",
+      icon: PlayCircle,
+      badge: "Automated Runner",
+      preview: (
+        <div className="bg-[#121214] border border-[#27272a] rounded-xl p-4 space-y-2 text-xs">
+          <div className="text-red-400 font-bold flex items-center gap-1.5">
+            <ShieldAlert size={14} /> Element '#target-btn' not visible (Timeout 5s)
+          </div>
+          <div className="text-gray-400 text-[11px]">Dismissing overlays (Escape key)...</div>
+          <div className="text-indigo-400 font-semibold">{"→ Heuristics matched: \"getByRole('button', { name: 'Click Me' })\""}</div>
+          <div className="text-emerald-400 font-bold">{"→ Verification success! Resuming execution..."}</div>
+        </div>
+      )
+    },
+    {
+      title: "5. Standalone Diagnostic Reports",
+      desc: "Parse aggregate stats, copy recordings, and construct developer-friendly standalone HTML reports containing embedded logs, failure screenshots, and self-healing analysis.",
+      icon: BarChart3,
+      badge: "Reporting & Insights",
+      preview: (
+        <div className="bg-[#121214] border border-[#27272a] rounded-xl p-4 flex items-center justify-between text-xs">
+          <div>
+            <span className="text-white font-semibold">execution-report-pXsul4.html</span>
+            <div className="text-[10px] text-gray-500 mt-1">Single-file. Embedded logs & screenshots.</div>
+          </div>
+          <button className="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-3 py-1.5 rounded-lg text-[10px]">
+            Download Report
+          </button>
+        </div>
+      )
     }
-
-    const runConfig: RunConfig = {
-      url: targetUrl,
-      auth: {
-        mode: authMode,
-        credentials: authMode === 'manual' ? { username, password } : undefined,
-        jwt: authMode === 'jwt' ? jwtToken : undefined,
-      },
-      scope: apiScope,
-      slowMo
-    };
-
-    await startTestRun(runConfig);
-  };
+  ];
 
   return (
-    <div className="bg-bg-page overflow-x-hidden min-h-screen text-on-surface font-sans">
-      {/* Section 1: Top Navigation Bar */}
-      <header className="fixed top-0 w-full z-50 h-[52px] bg-white border-b border-border-light flex items-center justify-between px-sp-6">
-        <div className="flex items-center gap-sp-2">
-          <div className="w-6 h-6 bg-primary-container rounded-sm flex items-center justify-center text-white">
-            <Bot className="w-4 h-4" />
+    <div className="min-h-screen bg-[#09090b] text-[#e4e4e7] overflow-y-auto selection:bg-indigo-500/30">
+      
+      {/* Background glowing canvas */}
+      <div className="absolute top-0 left-0 w-full h-[600px] overflow-hidden pointer-events-none z-0">
+        <div className="absolute -top-[100px] left-[15%] w-[450px] h-[450px] bg-indigo-600/10 rounded-full blur-[120px] animate-pulse"></div>
+        <div className="absolute top-[100px] right-[20%] w-[350px] h-[350px] bg-purple-600/10 rounded-full blur-[100px]"></div>
+      </div>
+
+      {/* Header Sticky Navigation */}
+      <header className="sticky top-0 w-full z-40 bg-[#09090b]/80 backdrop-blur-md border-b border-[#1f1f23] px-10 py-3.5 flex justify-between items-center">
+        <div className="flex items-center gap-2.5">
+          <div className="w-7 h-7 bg-indigo-600 rounded flex items-center justify-center text-white shadow-lg shadow-indigo-600/20">
+            <Bot size={16} />
           </div>
-          <span className="font-heading-sm text-[15px] font-semibold text-on-surface">Agentic Tester</span>
+          <span className="font-bold text-sm text-white tracking-tight">Agentic Tester</span>
         </div>
-        <nav className="hidden md:flex items-center gap-sp-6">
-          <a className="font-label text-text-secondary hover:text-on-surface transition-colors" href="#">Documentation</a>
-          <a className="font-label text-text-secondary hover:text-on-surface transition-colors flex items-center gap-1" href="#">
-            GitHub
-            <span className="w-3.5 h-3.5"><Globe className="w-3.5 h-3.5 inline" /></span>
-          </a>
-          <button 
-            onClick={() => {
-              const el = document.getElementById('launch-config-form');
-              el?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="bg-primary-container text-white h-[34px] px-sp-4 rounded-lg font-label text-[13px] hover:opacity-90 transition-opacity flex items-center gap-1 cursor-pointer"
-          >
-            Launch App
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </nav>
+        
+        <div className="flex items-center gap-6">
+          <Link href="/dashboard" className="text-xs font-semibold text-gray-300 hover:text-white transition-colors">
+            Workspace
+          </Link>
+          <Link href="/dashboard" className="px-4 py-1.5 bg-[#18181b] border border-[#27272a] hover:bg-[#202024] text-white text-xs font-semibold rounded-lg shadow-sm transition-all cursor-pointer">
+            Go to Dashboard
+          </Link>
+        </div>
       </header>
 
-      <main className="pt-[52px]">
-        {/* Section 2: Hero */}
-        <section className="flex flex-col items-center text-center px-sp-6 py-[72px] pb-[64px] relative overflow-hidden">
-          {/* Subtle Grid Background */}
-          <div 
-            className="absolute inset-0 opacity-40 pointer-events-none" 
-            style={{
-              backgroundImage: 'radial-gradient(var(--border-strong) 0.5px, transparent 0.5px)',
-              backgroundSize: '24px 24px'
-            }}
-          />
-          <div className="max-w-[680px] relative z-10">
-            <div className="inline-flex items-center bg-accent-light border border-accent-border px-sp-3 py-sp-1 rounded-full mb-sp-6">
-              <span className="font-label text-accent-text text-[12px]">AI-Powered QA Automation</span>
-            </div>
-            <h1 className="font-display text-display text-on-surface mb-sp-4 tracking-tight leading-tight">
-              Test any web application. Automatically.
-            </h1>
-            <p className="font-body-md text-text-secondary max-w-[520px] mx-auto leading-relaxed mb-sp-8">
-              Agentic Tester logs into your app, maps every screen, generates hundreds of test cases using AI, executes them in real time, and delivers a detailed report — in minutes, not weeks.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-sp-4">
-              <button 
-                onClick={() => {
-                  const el = document.getElementById('launch-config-form');
-                  el?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="w-full sm:w-auto bg-primary-container text-white px-sp-8 h-[44px] rounded-lg font-heading-sm flex items-center justify-center gap-2 hover:opacity-95 transition-all cursor-pointer"
+      {/* Hero Section */}
+      <section className="relative z-10 max-w-4xl mx-auto text-center px-6 pt-24 pb-16">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-[10px] font-bold uppercase tracking-wider mb-6 animate-fade-in">
+          <Sparkles size={10} /> Next-Generation QA Automation
+        </div>
+        
+        <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight leading-tight mb-6">
+          Agentic E2E Testing with <br/>
+          <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+            Self-Healing Live Automation
+          </span>
+        </h1>
+        
+        <p className="text-sm md:text-base text-gray-400 max-w-2xl mx-auto leading-relaxed mb-10">
+          Sync software requirements, map application routers automatically, compile test specifications visually, and execute E2E tests with double-tier self-healing logic powered by heuristics and live AI.
+        </p>
+
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Link href="/dashboard" className="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
+            Launch Platform Workspace <ArrowRight size={14} />
+          </Link>
+          <a href="#workflow" className="px-6 py-3 bg-[#18181b] border border-[#27272a] hover:bg-[#202024] text-gray-300 hover:text-white rounded-xl text-xs font-bold transition-all">
+            See How it Works
+          </a>
+        </div>
+      </section>
+
+      {/* Stepper Workflow Visualizer */}
+      <section id="workflow" className="relative z-10 max-w-5xl mx-auto px-6 py-20 border-t border-[#1a1a1e]">
+        <div className="text-center mb-16">
+          <h2 className="text-2xl font-extrabold text-white tracking-tight">Interactive E2E Testing Workflow</h2>
+          <p className="text-xs text-gray-400 mt-2">Click each phase to inspect the actions and data models generated at runtime.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          {/* Stepper controls */}
+          <div className="md:col-span-5 space-y-3">
+            {steps.map((s, idx) => (
+              <button
+                key={idx}
+                onClick={() => setActiveStep(idx)}
+                className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer ${
+                  activeStep === idx 
+                    ? 'bg-[#18181b] border-indigo-500/50 shadow-md shadow-indigo-500/5' 
+                    : 'bg-transparent border-transparent hover:bg-[#141416]/50 text-gray-400 hover:text-gray-200'
+                }`}
               >
-                Start Testing Now
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button 
-                onClick={() => {
-                  const el = document.getElementById('launch-config-form');
-                  el?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="w-full sm:w-auto bg-white border border-border-default text-on-surface px-sp-8 h-[44px] rounded-lg font-heading-sm hover:bg-bg-hover transition-all cursor-pointer"
-              >
-                Watch Demo
-              </button>
-            </div>
-          </div>
-
-          {/* Hero Mockup/Visual */}
-          <div className="mt-[64px] w-full max-w-[1000px] border border-border-light bg-white rounded-xl p-sp-1 overflow-hidden">
-            <div className="bg-bg-subtle border border-border-light rounded-lg h-[400px] flex items-center justify-center overflow-hidden relative">
-              <img 
-                className="w-full h-full object-cover" 
-                alt="Agentic Tester QA dashboard visual layout showing pass rates and diagnostic logs"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUI_vU2uPKKuVF0zhz8zKx_QSHHVZ6Xfuy9IoTHyBRlZm9JT6PqYvjhf7S0ex1fTQi95ZZ7ZijyrG2tLzMwPm8_a4TJ9GzZzan2L5xDkznq1UAbY50py9orMReoiHLxAOFMQDRNS5x1g9ZZOk6VrK76ykpZAHl0b2ERkjNL1Bqi524ZA2HdInBTtxifUjbqPCv-OxJfMtjesNAComkWv0uF55dLAbc366nx0HBqo5j_3xlnWL78PsIctvDuF6wu8y6Yb_eXOulrpBa"
-              />
-            </div>
-          </div>
-        </section>
-
-        {/* Section 3: How it Works */}
-        <section className="bg-white border-y border-border-light py-[56px]">
-          <div className="max-w-[1100px] mx-auto px-sp-6">
-            <div className="mb-sp-12">
-              <h2 className="font-heading-lg text-on-surface mb-1">How it works</h2>
-              <p className="font-body-sm text-text-secondary">Five steps from URL to detailed test report.</p>
-            </div>
-            <div className="max-w-[900px] mx-auto">
-              <div className="relative flex items-center justify-between">
-                {/* Connecting Line (Only visible on desktop) */}
-                <div className="absolute top-[16px] left-0 w-full h-[1px] bg-border-light z-0" />
-                
-                {/* Step 1 */}
-                <div className="relative z-10 flex flex-col items-center group">
-                  <div className="w-8 h-8 rounded-full bg-accent-light border border-accent-border flex items-center justify-center text-accent-text font-bold text-[14px] transition-transform group-hover:scale-110">1</div>
-                  <span className="mt-sp-3 font-heading-sm text-[13px] text-on-surface">Analyse</span>
-                </div>
-                {/* Step 2 */}
-                <div className="relative z-10 flex flex-col items-center group">
-                  <div className="w-8 h-8 rounded-full bg-accent-light border border-accent-border flex items-center justify-center text-accent-text font-bold text-[14px] transition-transform group-hover:scale-110">2</div>
-                  <span className="mt-sp-3 font-heading-sm text-[13px] text-on-surface">Discover</span>
-                </div>
-                {/* Step 3 */}
-                <div className="relative z-10 flex flex-col items-center group">
-                  <div className="w-8 h-8 rounded-full bg-accent-light border border-accent-border flex items-center justify-center text-accent-text font-bold text-[14px] transition-transform group-hover:scale-110">3</div>
-                  <span className="mt-sp-3 font-heading-sm text-[13px] text-on-surface">Generate</span>
-                </div>
-                {/* Step 4 */}
-                <div className="relative z-10 flex flex-col items-center group">
-                  <div className="w-8 h-8 rounded-full bg-accent-light border border-accent-border flex items-center justify-center text-accent-text font-bold text-[14px] transition-transform group-hover:scale-110">4</div>
-                  <span className="mt-sp-3 font-heading-sm text-[13px] text-on-surface">Execute</span>
-                </div>
-                {/* Step 5 */}
-                <div className="relative z-10 flex flex-col items-center group">
-                  <div className="w-8 h-8 rounded-full bg-accent-light border border-accent-border flex items-center justify-center text-accent-text font-bold text-[14px] transition-transform group-hover:scale-110">5</div>
-                  <span className="mt-sp-3 font-heading-sm text-[13px] text-on-surface">Report</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 4: Key Capabilities */}
-        <section className="bg-bg-page py-[56px]">
-          <div className="max-w-[1100px] mx-auto px-sp-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-sp-6">
-              {/* Card 1 */}
-              <div className="bg-white border border-border-light rounded-xl p-sp-6 border-l-[3px] border-l-primary-container">
-                <div className="w-10 h-10 rounded-lg bg-bg-subtle flex items-center justify-center mb-sp-4 text-primary-container">
-                  <Eye className="w-5 h-5" />
-                </div>
-                <h3 className="font-heading-md text-on-surface mb-sp-2">UI/UX Audit</h3>
-                <p className="font-body-sm text-text-secondary">Detect accessibility issues, visual regressions, and broken components across different viewport sizes automatically.</p>
-              </div>
-              {/* Card 2 */}
-              <div className="bg-white border border-border-light rounded-xl p-sp-6 border-l-[3px] border-l-info">
-                <div className="w-10 h-10 rounded-lg bg-info-bg flex items-center justify-center mb-sp-4 text-info">
-                  <FileText className="w-5 h-5" />
-                </div>
-                <h3 className="font-heading-md text-on-surface mb-sp-2">Content Audit</h3>
-                <p className="font-body-sm text-text-secondary">Scan for 404s, broken links, SEO metadata gaps, and spelling errors across your entire application Sitemap.</p>
-              </div>
-              {/* Card 3 */}
-              <div className="bg-white border border-border-light rounded-xl p-sp-6 border-l-[3px] border-l-pass">
-                <div className="w-10 h-10 rounded-lg bg-pass-bg flex items-center justify-center mb-sp-4 text-pass">
-                  <CheckSquare className="w-5 h-5" />
-                </div>
-                <h3 className="font-heading-md text-on-surface mb-sp-2">Functional Tests</h3>
-                <p className="font-body-sm text-text-secondary">AI agents verify business logic, form validation, and data integrity by interacting with your application like a human.</p>
-              </div>
-              {/* Card 4 */}
-              <div className="bg-white border border-border-light rounded-xl p-sp-6 border-l-[3px] border-l-warn">
-                <div className="w-10 h-10 rounded-lg bg-warn-bg flex items-center justify-center mb-sp-4 text-warn">
-                  <Route className="w-5 h-5" />
-                </div>
-                <h3 className="font-heading-md text-on-surface mb-sp-2">Flow Tests</h3>
-                <p className="font-body-sm text-text-secondary">End-to-end critical path monitoring (Checkout, Onboarding, Sign-up) ensures your main funnels are always operational.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Section 5: Launch Configuration Form */}
-        <section id="launch-config-form" className="bg-white border-t border-border-light py-[56px] pb-[72px]">
-          <div className="max-w-[1100px] mx-auto px-sp-6 flex flex-col items-center">
-            <div className="text-center mb-[40px]">
-              <h2 className="font-display text-[24px] text-on-surface mb-sp-2">Ready to launch?</h2>
-              <p className="font-body-md text-text-secondary">Configure your first test run in seconds.</p>
-            </div>
-            
-            <div className="w-full max-w-[640px] bg-white border border-border-light rounded-xl p-[28px] md:p-[32px]">
-              <form onSubmit={handleLaunchSubmit} className="space-y-sp-6">
-                {error && (
-                  <div className="p-sp-3 bg-fail-bg border border-fail-border text-fail rounded-lg font-body-sm mb-4">
-                    {error}
+                <div className="flex items-start gap-3">
+                  <div className={`p-2 rounded-lg ${
+                    activeStep === idx ? 'bg-indigo-600 text-white' : 'bg-[#1e1e24] text-gray-400'
+                  }`}>
+                    <s.icon size={16} />
                   </div>
-                )}
-
-                {/* URL Field */}
-                <div>
-                  <label className="block font-label text-on-surface mb-sp-2">
-                    Application URL
-                  </label>
-                  <div className="relative">
-                    <span className="absolute left-sp-3 top-1/2 -translate-y-1/2 text-text-tertiary">
-                      <Globe className="w-[18px] h-[18px]" />
+                  <div>
+                    <h3 className={`text-xs font-bold ${activeStep === idx ? 'text-white' : 'text-gray-400'}`}>
+                      {s.title}
+                    </h3>
+                    <span className="text-[9px] uppercase tracking-wider text-gray-500 font-semibold">
+                      {s.badge}
                     </span>
-                    <input 
-                      type="url"
-                      required
-                      value={targetUrl}
-                      onChange={(e) => setTargetUrl(e.target.value)}
-                      className="w-full h-[38px] pl-[48px] border border-border-default rounded-lg font-body-sm focus:ring-2 focus:ring-primary-container/10 focus:border-primary-container outline-none transition-all"
-                      placeholder="https://app.yourproduct.com"
-                    />
                   </div>
                 </div>
-
-                {/* Authentication selector */}
-                <div>
-                  <label className="block font-label text-on-surface mb-sp-2">
-                    Authentication
-                  </label>
-                  <div className="flex gap-sp-2">
-                    <button 
-                      type="button"
-                      onClick={() => setAuthMode('manual')}
-                      className={`flex-1 h-[34px] rounded-lg font-label text-[12px] flex items-center justify-center cursor-pointer transition-colors ${
-                        authMode === 'manual' 
-                          ? 'bg-primary-container text-white font-medium' 
-                          : 'bg-white border border-border-default text-text-secondary hover:bg-bg-hover'
-                      }`}
-                    >
-                      Manual Login
-                    </button>
-                    <button 
-                      type="button"
-                      onClick={() => setAuthMode('jwt')}
-                      className={`flex-1 h-[34px] rounded-lg font-label text-[12px] flex items-center justify-center cursor-pointer transition-colors ${
-                        authMode === 'jwt' 
-                          ? 'bg-primary-container text-white font-medium' 
-                          : 'bg-white border border-border-default text-text-secondary hover:bg-bg-hover'
-                      }`}
-                    >
-                      JWT Token
-                    </button>
-                    <button 
-                      type="button"
-                      onClick={() => setAuthMode('sso')}
-                      className={`flex-1 h-[34px] rounded-lg font-label text-[12px] flex items-center justify-center cursor-pointer transition-colors ${
-                        authMode === 'sso' 
-                          ? 'bg-primary-container text-white font-medium' 
-                          : 'bg-white border border-border-default text-text-secondary hover:bg-bg-hover'
-                      }`}
-                    >
-                      SSO / OAuth
-                    </button>
-                  </div>
-
-                  {/* Auth Forms */}
-                  {authMode === 'manual' && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 animate-fadeIn">
-                      <input 
-                        type="text"
-                        placeholder="Username / Email"
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        className="h-[38px] border border-border-default rounded-lg px-sp-3 font-body-sm focus:ring-2 focus:ring-primary-container/10 focus:border-primary-container outline-none"
-                      />
-                      <input 
-                        type="password"
-                        placeholder="Password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        className="h-[38px] border border-border-default rounded-lg px-sp-3 font-body-sm focus:ring-2 focus:ring-primary-container/10 focus:border-primary-container outline-none"
-                      />
-                    </div>
-                  )}
-
-                  {authMode === 'jwt' && (
-                    <div className="mt-4 animate-fadeIn">
-                      <input 
-                        type="text"
-                        placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-                        value={jwtToken}
-                        onChange={(e) => setJwtToken(e.target.value)}
-                        className="w-full h-[38px] border border-border-default rounded-lg px-sp-3 font-mono text-xs focus:ring-2 focus:ring-primary-container/10 focus:border-primary-container outline-none"
-                      />
-                    </div>
-                  )}
-
-                  {authMode === 'sso' && (
-                    <div className="mt-4 p-4 border border-dashed border-border-default rounded-lg text-center font-body-sm text-text-secondary">
-                      Upload configuration states via JWT/Manual methods for offline stubs.
-                    </div>
-                  )}
-                </div>
-
-                {/* Focus Instructions */}
-                <div>
-                  <label className="block font-label text-on-surface mb-sp-2">
-                    Focus Instructions
-                  </label>
-                  <textarea 
-                    value={focusInstructions}
-                    onChange={(e) => setFocusInstructions(e.target.value)}
-                    className="w-full min-h-[80px] p-sp-3 border border-border-default rounded-lg font-body-sm focus:ring-2 focus:ring-primary-container/10 focus:border-primary-container outline-none resize-none"
-                    placeholder="e.g. Focus primarily on the checkout flow and user profile settings..."
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-sp-6">
-                  {/* Execution Speed */}
-                  <div>
-                    <label className="block font-label text-on-surface mb-sp-2">
-                      Execution Speed
-                    </label>
-                    <input 
-                      type="range"
-                      min="0"
-                      max="2000"
-                      step="100"
-                      value={slowMo}
-                      onChange={(e) => setSlowMo(Number(e.target.value))}
-                      className="w-full h-1.5 bg-border-light rounded-lg appearance-none cursor-pointer accent-primary-container"
-                    />
-                    <div className="flex justify-between mt-sp-1">
-                      <span className="font-caption text-text-tertiary">Safe</span>
-                      <span className="font-caption text-text-tertiary">Balanced</span>
-                      <span className="font-caption text-text-tertiary">Turbo</span>
-                    </div>
-                  </div>
-
-                  {/* Test Scope */}
-                  <div>
-                    <label className="block font-label text-on-surface mb-sp-2">
-                      Test Scope
-                    </label>
-                    <div className="flex flex-wrap gap-sp-2">
-                      {(['Smoke', 'Regression', 'Performance'] as const).map((sc) => (
-                        <button
-                          key={sc}
-                          type="button"
-                          onClick={() => setScope(sc)}
-                          className={`px-sp-2 py-sp-1 border font-caption rounded flex items-center gap-1 cursor-pointer transition-all ${
-                            scope === sc 
-                              ? 'bg-bg-subtle border-border-light text-on-surface font-medium' 
-                              : 'bg-white border border-border-light text-text-secondary hover:border-primary-container'
-                          }`}
-                        >
-                          <span>{sc}</span>
-                          {scope === sc && <Check className="w-3 h-3 text-on-surface" />}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <button 
-                  type="submit" 
-                  disabled={loading}
-                  className="w-full h-[40px] bg-primary-container text-white rounded-lg font-heading-sm flex items-center justify-center gap-2 hover:opacity-90 active:scale-95 transition-all mt-sp-4 cursor-pointer disabled:opacity-50"
-                >
-                  {loading ? (
-                    <>
-                      <Activity className="w-4 h-4 animate-spin" />
-                      Analyzing & Generating Tests...
-                    </>
-                  ) : (
-                    <>
-                      <span>Analyse & Generate Tests</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
-              </form>
-            </div>
+              </button>
+            ))}
           </div>
-        </section>
-      </main>
 
-      {/* Footer */}
-      <footer className="w-full py-sp-12 px-sp-6 border-t border-border-light bg-white">
-        <div className="max-w-[1100px] mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-sp-8">
-          <div className="flex flex-col gap-sp-2">
-            <div className="flex items-center gap-sp-2">
-              <div className="w-5 h-5 bg-on-surface rounded-sm flex items-center justify-center text-white">
-                <Bot className="w-3.5 h-3.5" />
+          {/* Stepper preview visualization */}
+          <div className="md:col-span-7 bg-[#141416] border border-[#27272a] rounded-2xl p-6 shadow-xl relative min-h-[300px] flex flex-col justify-between">
+            <div className="flex justify-between items-center border-b border-[#27272a]/60 pb-3 mb-4">
+              <span className="text-[10px] uppercase tracking-widest text-indigo-400 font-bold">Runtime Context Preview</span>
+              <div className="flex gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-red-500/60"></span>
+                <span className="w-2 h-2 rounded-full bg-amber-500/60"></span>
+                <span className="w-2 h-2 rounded-full bg-emerald-500/60"></span>
               </div>
-              <span className="font-heading-sm font-semibold tracking-tight text-on-surface">Agentic Tester</span>
             </div>
-            <p className="font-caption text-text-tertiary">© 2026 Agentic Tester AI. All rights reserved.</p>
-          </div>
-          <div className="flex flex-wrap gap-x-sp-8 gap-y-sp-4">
-            <a className="font-caption text-text-secondary hover:text-primary transition-colors text-xs" href="#">Privacy Policy</a>
-            <a className="font-caption text-text-secondary hover:text-primary transition-colors text-xs" href="#">Terms of Service</a>
-            <a className="font-caption text-text-secondary hover:text-primary transition-colors text-xs" href="#">Contact Support</a>
-            <a className="font-caption text-text-secondary hover:text-primary transition-colors text-xs" href="#">Twitter</a>
-            <a className="font-caption text-text-secondary hover:text-primary transition-colors text-xs" href="#">LinkedIn</a>
+
+            <div className="flex-1 flex flex-col justify-center">
+              <h4 className="text-sm font-bold text-white mb-2">{steps[activeStep].title}</h4>
+              <p className="text-xs text-gray-400 leading-relaxed mb-6">
+                {steps[activeStep].desc}
+              </p>
+              {steps[activeStep].preview}
+            </div>
           </div>
         </div>
-      </footer>
+      </section>
+
+      {/* Bento Bento Grid Feature Section */}
+      <section className="relative z-10 max-w-5xl mx-auto px-6 py-20 border-t border-[#1a1a1e]">
+        <div className="text-center mb-16">
+          <h2 className="text-2xl font-extrabold text-white tracking-tight">Core Automation Features</h2>
+          <p className="text-xs text-gray-400 mt-2">Engineered for resilience, speed, and comprehensive QA diagnostics.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Card 1: AI Heuristic Self-Healing */}
+          <div className="bg-[#18181b] border border-[#27272a] p-6 rounded-2xl hover:border-indigo-500/50 hover:shadow-lg hover:shadow-indigo-500/5 transition-all">
+            <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center mb-5">
+              <Cpu size={20} />
+            </div>
+            <h3 className="text-sm font-bold text-white mb-2">Dual-Tier Self-Healing</h3>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Recovers from broken selectors dynamically. Falls back from local tag-level heuristics to a live query using LLM completions.
+            </p>
+          </div>
+
+          {/* Card 2: Real-time CDP Screencast */}
+          <div className="bg-[#18181b] border border-[#27272a] p-6 rounded-2xl hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-500/5 transition-all">
+            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center mb-5">
+              <Activity size={20} />
+            </div>
+            <h3 className="text-sm font-bold text-white mb-2">Live CDP Browser Viewport</h3>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Monitor browser execution in real-time. Frames are streamed via WebSockets directly into your dashboard, alongside log feeds.
+            </p>
+          </div>
+
+          {/* Card 3: Downloadable HTML Reports */}
+          <div className="bg-[#18181b] border border-[#27272a] p-6 rounded-2xl hover:border-pink-500/50 hover:shadow-lg hover:shadow-pink-500/5 transition-all">
+            <div className="w-10 h-10 rounded-xl bg-pink-500/10 border border-pink-500/20 text-pink-400 flex items-center justify-center mb-5">
+              <Code2 size={20} />
+            </div>
+            <h3 className="text-sm font-bold text-white mb-2">Portable HTML Reports</h3>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Generate self-contained execution reports containing step flows, Base64 embedded screenshots, and stdout logs.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Footer Section */}
+      <section className="relative z-10 bg-gradient-to-b from-transparent to-indigo-950/20 border-t border-[#1a1a1e] py-20 px-6 text-center">
+        <h2 className="text-3xl font-extrabold text-white tracking-tight mb-4">Ready to automate your E2E workflows?</h2>
+        <p className="text-xs text-gray-400 max-w-lg mx-auto mb-8 leading-relaxed">
+          Skip manual script writing. Let AI trace your applications, align your specifications, and heal code selectors dynamically.
+        </p>
+        <Link href="/dashboard" className="px-8 py-3 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-indigo-600/20 transition-all cursor-pointer">
+          Open Workspace Dashboard
+        </Link>
+        <p className="text-[10px] text-gray-500 mt-12">&copy; {new Date().getFullYear()} Agentic Tester. Powered by Playwright and AI Heuristics.</p>
+      </section>
+
     </div>
   );
 }

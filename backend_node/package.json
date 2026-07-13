@@ -25,10 +25,16 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
     "@playwright/mcp": "^0.0.77",
+    "@types/cors": "^2.8.19",
+    "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
+    "express-rate-limit": "^8.5.2",
+    "helmet": "^8.2.0",
     "nanoid": "^5.1.16",
     "onnxruntime-node": "^1.27.0",
+    "openai": "^6.45.0",
+    "openid-client": "^6.8.4",
     "pg": "^8.22.0",
     "ws": "^8.21.0",
     "zod": "^4.4.3"

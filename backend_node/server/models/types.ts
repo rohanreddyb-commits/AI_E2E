@@ -5,12 +5,15 @@ export interface Credentials {
 }
 
 export interface AuthConfig {
-  mode: 'manual' | 'jwt' | 'sso';
+  mode: 'manual' | 'jwt' | 'sso' | 'oidc' | 'none';
   storageStatePath?: string;
   credentials?: Credentials;
   login_url?: string;
   scope?: string[];
   additionalPrompt?: string;
+  oidc_issuer?: string;
+  oidc_client_id?: string;
+  oidc_client_secret?: string;
 }
 
 export interface ScenarioStep {
@@ -18,6 +21,7 @@ export interface ScenarioStep {
   target: string;
   value: string | null;
   assertion: string | null;
+  description?: string;
 }
 
 export interface TestScenario {

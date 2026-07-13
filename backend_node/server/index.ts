@@ -5,9 +5,17 @@ import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import cors from 'cors';
 
-import apiRouter from './routes/api.js';
+import projectsRouter from './controllers/projects.controller.js';
+import requirementsRouter from './controllers/requirements.controller.js';
+import testPlansRouter from './controllers/testPlans.controller.js';
+import workflowsRouter from './controllers/workflows.controller.js';
+import runsRouter from './controllers/runs.controller.js';
+import reportsRouter from './controllers/reports.controller.js';
+import { healthRouter } from './routes/health.js';
+import { securityMiddleware } from './middleware/security.js';
 import { setupWsServer } from './ws/liveLog.js';
-import './db/postgres.js'; // Ensure database connection initializes and runs migrations
+import db from './db/postgres.js'; // Ensure database connection initializes and runs migrations
+import { generateSpecCode } from './services/specWriter.js';
 
 dotenv.config();
 
@@ -18,11 +26,19 @@ const app = express();
 const PORT = Number(process.env.PORT ?? 8000);
 const WS_PORT = Number(process.env.WS_PORT ?? 8001);
 
-app.use(cors());
+app.use(securityMiddleware.helmet());
+app.use(securityMiddleware.cors());
 app.use(express.json());
+app.use(securityMiddleware.apiLimiter);
 
 // Mount the test-runner API routes
-app.use('/api', apiRouter);
+app.use('/api/projects', projectsRouter);
+app.use('/api', requirementsRouter); // these have /projects/:id/...
+app.use('/api', testPlansRouter); // these have /projects/:id/...
+app.use('/api', workflowsRouter);
+app.use('/api', runsRouter);
+app.use('/api', reportsRouter);
+app.use('/api', healthRouter);
 
 // Serve static reports/screenshots/videos from the reports directory
 const reportsDir = path.resolve(__dirname, '../reports');
@@ -58,9 +74,47 @@ function onPortError(port: number) {
 server.on('error', onPortError(PORT));
 wsHttpServer.on('error', onPortError(WS_PORT));
 
+async function migrateStaleSpecs() {
+  console.log('[Migration] Checking for stale database compiled specs...');
+  try {
+    const approvedWorkflows = await db.prepare(`
+      SELECT w.id, w.blocks, w.compiled_spec_path as code, tc.title as name, tc.id as test_case_id
+      FROM workflows w
+      JOIN test_cases tc ON w.test_case_id = tc.id
+      WHERE w.status = 'approved' AND w.compiled_spec_path IS NOT NULL
+    `).all() as any[];
+
+    let migratedCount = 0;
+    for (const wf of approvedWorkflows) {
+      if (wf.code && !wf.code.includes('executeActionWithHealing(page, {')) {
+        console.log(`[Migration] Stale spec detected for workflow ${wf.id}. Regenerating spec code...`);
+        const blocks = typeof wf.blocks === 'string' ? JSON.parse(wf.blocks) : (wf.blocks || []);
+        const mappedScenario = {
+          id: wf.test_case_id,
+          name: wf.name,
+          steps: blocks.map((b: any) => ({
+            action: b.block_type,
+            target: b.target_selector || '',
+            value: b.value,
+            assertion: b.assertion,
+            description: b.description || ''
+          }))
+        };
+        const updatedCode = await generateSpecCode(mappedScenario as any);
+        await db.prepare('UPDATE workflows SET compiled_spec_path = ? WHERE id = ?').run(updatedCode, wf.id);
+        migratedCount++;
+      }
+    }
+    console.log(`[Migration] Database spec migration completed. Migrated ${migratedCount} stale specs.`);
+  } catch (err: any) {
+    console.error('[Migration] Failed to migrate stale specs:', err.message);
+  }
+}
+
 // Start the API server
 server.listen(PORT, () => {
   console.log(`[Server] Unisys Backend API listening on http://localhost:${PORT}`);
+  migrateStaleSpecs().catch(console.error);
 });
 
 // Start the WebSocket server
@@ -80,3 +134,5 @@ process.on('SIGTERM', shutdown);
 process.on('SIGINT', shutdown);
 
 export { app, server, wsHttpServer };
+
+// trigger restart

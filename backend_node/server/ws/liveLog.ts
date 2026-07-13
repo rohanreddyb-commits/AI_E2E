@@ -108,3 +108,51 @@ export function broadcastScreencastToWebSocket(runId: string, base64Frame: strin
     }
   }
 }
+
+/**
+ * Broadcasts console logs of a run to all connected clients.
+ */
+export function broadcastConsoleToWebSocket(runId: string, message: string): void {
+  const payload = JSON.stringify({
+    runId,
+    type: 'console',
+    log: message,
+  });
+
+  const runClients = clientsByRun.get(runId);
+  if (runClients) {
+    for (const client of runClients) {
+      if (client.readyState === WebSocket.OPEN) {
+        try {
+          client.send(payload);
+        } catch (err) {
+          console.error(`[WS] Error sending console packet to client:`, err);
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Broadcasts network requests of a run to all connected clients.
+ */
+export function broadcastNetworkToWebSocket(runId: string, message: string): void {
+  const payload = JSON.stringify({
+    runId,
+    type: 'network',
+    log: message,
+  });
+
+  const runClients = clientsByRun.get(runId);
+  if (runClients) {
+    for (const client of runClients) {
+      if (client.readyState === WebSocket.OPEN) {
+        try {
+          client.send(payload);
+        } catch (err) {
+          console.error(`[WS] Error sending network packet to client:`, err);
+        }
+      }
+    }
+  }
+}

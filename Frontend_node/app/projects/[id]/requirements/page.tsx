@@ -1,0 +1,127 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import { getRequirements, uploadRequirements, analyzeRequirements } from '@/lib/api';
+import { FileText, Upload, BrainCircuit, Activity } from 'lucide-react';
+
+export default function RequirementsPage() {
+  const { id } = useParams();
+  const router = useRouter();
+  const [reqs, setReqs] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [textContent, setTextContent] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof id !== 'string') return;
+    getRequirements(id)
+      .then(setReqs)
+      .catch(e => console.error('Failed to load reqs', e))
+      .finally(() => setLoading(false));
+  }, [id]);
+
+  const handleSave = async () => {
+    if (!textContent.trim() || typeof id !== 'string') return;
+    setLoading(true);
+    try {
+      await uploadRequirements(id, textContent);
+      const updated = await getRequirements(id);
+      setReqs(updated);
+      setTextContent('');
+    } catch (err: any) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleAnalyze = async () => {
+    if (typeof id !== 'string') return;
+    setAnalyzing(true);
+    try {
+      await analyzeRequirements(id);
+      router.push(`/projects/${id}/analysis`);
+    } catch (err: any) {
+      setError(err.message);
+      setAnalyzing(false);
+    }
+  };
+
+  if (loading && reqs.length === 0) {
+    return <div className="p-8 text-text-secondary flex items-center gap-2"><Activity size={16} className="animate-spin" /> Loading requirements...</div>;
+  }
+
+  return (
+    <div className="flex-1 overflow-y-auto p-8 bg-bg-page">
+      <header className="mb-8 flex justify-between items-end border-b border-border-light pb-4">
+        <div>
+          <h1 className="text-2xl font-bold flex items-center gap-2 text-text-primary">
+            <FileText className="text-text-secondary" /> Requirements
+          </h1>
+          <p className="text-text-secondary mt-1">Provide product requirements to generate the Application Understanding Model.</p>
+        </div>
+        <button 
+          onClick={handleAnalyze}
+          disabled={reqs.length === 0 || analyzing}
+          className="bg-primary-container text-white px-4 py-2 rounded-lg flex items-center gap-2 font-medium disabled:opacity-50 hover:bg-primary transition-colors cursor-pointer"
+        >
+          {analyzing ? <Activity size={16} className="animate-spin" /> : <BrainCircuit size={16} />}
+          {analyzing ? 'Analyzing...' : 'Analyze with AI'}
+        </button>
+      </header>
+
+      {error && <div className="bg-fail-bg text-fail p-4 rounded-lg mb-6">{error}</div>}
+
+      <div className="grid grid-cols-3 gap-8">
+        <div className="col-span-2 space-y-6">
+          <div className="bg-bg-surface border border-border-light rounded-xl p-6">
+            <h3 className="text-lg font-semibold mb-4 text-text-primary">Add Requirements</h3>
+            <textarea
+              className="w-full h-64 p-4 bg-bg-subtle text-text-primary border border-border-default rounded-lg outline-none resize-y mb-4 focus:ring-2 focus:ring-accent"
+              placeholder="Paste user stories, acceptance criteria, or PRDs here..."
+              value={textContent}
+              onChange={e => setTextContent(e.target.value)}
+            />
+            <div className="flex justify-between items-center">
+              <div className="text-sm text-text-tertiary">
+                Or upload files (PDF, DOCX, MD) - <i>Coming Soon</i>
+              </div>
+              <button 
+                onClick={handleSave}
+                disabled={!textContent.trim() || loading}
+                className="bg-accent text-white px-4 py-2 rounded-lg flex items-center gap-2 font-medium disabled:opacity-50 hover:bg-indigo-500 transition-colors cursor-pointer"
+              >
+                <Upload size={16} /> Save Document
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="col-span-1">
+          <div className="bg-bg-surface border border-border-light rounded-xl p-6 h-full">
+            <h3 className="text-lg font-semibold mb-4 text-text-primary">Saved Documents</h3>
+            {reqs.length === 0 ? (
+              <p className="text-sm text-text-tertiary text-center py-8">No documents uploaded yet.</p>
+            ) : (
+              <div className="space-y-3">
+                {reqs.map(r => (
+                  <div key={r.id} className="p-3 bg-bg-subtle border border-border-default rounded-lg flex flex-col gap-1">
+                    <div className="flex items-center gap-2 text-sm font-medium text-text-primary">
+                      <FileText size={14} className="text-accent" /> Document (Text)
+                    </div>
+                    <p className="text-xs text-text-secondary truncate">{r.raw_content}</p>
+                    <div className="text-xs text-text-tertiary mt-2">
+                      {new Date(r.created_at).toLocaleString()}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

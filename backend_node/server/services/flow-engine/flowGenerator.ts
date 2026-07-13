@@ -1,38 +1,13 @@
-import { z } from 'zod';
-import { qwenJson } from '../../llm/qwen.js';
+import { generateCompletion } from '../../utils/ai.js';
 
-const FlowStepGenerationSchema = z.object({
-  block_type: z.enum([
-    'navigate', 'click', 'type', 'verify', 'login', 'screenshot',
-    'upload_file', 'download_file', 'javascript', 'wait', 'api_call',
-    'loop', 'condition', 'variable', 'extract_text', 'store_value',
-    'compare', 'custom_ai'
-  ]),
-  description: z.string(),
-  target_selector: z.string().nullable(),
-  value: z.union([z.string(), z.number()]).transform(val => String(val)).nullable(),
-  assertion: z.union([z.string(), z.number()]).transform(val => String(val)).nullable(),
-});
-
-const GeneratedFlowSchema = z.object({
-  flowName: z.string(),
-  description: z.string(),
-  steps: z.array(FlowStepGenerationSchema),
-});
-
-export type GeneratedFlow = z.infer<typeof GeneratedFlowSchema>;
-
-/**
- * Uses Qwen to construct a step-by-step interactive visual flow from a plan scenario.
- */
 export async function generateVisualFlow(
-  scenario: any,
+  testCase: any,
   url: string,
   discoveryModel: any
-): Promise<GeneratedFlow> {
-  const interactiveSummary = JSON.stringify(discoveryModel.interactiveElements || {}, null, 2);
+) {
+  const interactiveSummary = discoveryModel ? JSON.stringify(discoveryModel.interactiveElements || {}, null, 2) : 'No discovery data';
 
-  const systemPrompt = `You are a visual test architect. Your goal is to map a QA test scenario into a sequence of visual automation steps.
+  const systemPrompt = `You are a visual test architect. Your goal is to map a QA test case into a sequence of visual automation steps.
 Keep the flow linear and match selectors to the target elements provided.
 Use only these block types:
 - 'navigate': To load a web URL. 'target_selector' is null, 'value' is the URL.
@@ -42,6 +17,11 @@ Use only these block types:
 - 'screenshot': Capture screenshot. 'target_selector' is null, 'value' is optional title.
 - 'wait': Pause execution. 'value' is duration in ms.
 - 'custom_ai': Execute a complex semantic instruction (e.g. 'Choose a video thumbnail containing MrBeast').
+
+CRITICAL RULES:
+1. E2E Interaction Correctness: When typing into an input box (like a search bar or text input) using the 'type' block, you MUST explicitly submit the query/form afterwards. Either add a 'click' block on the corresponding submit/search button, or add a 'click' block on the button that triggers the action. Never assume that typing alone executes a search or submits a form.
+2. Selector Quality: Prefer using IDs (e.g. '#search-icon-button') or robust semantic elements over generic class names (e.g. '.search-icon-button' or '.video-title'). If an ID is present in the discovered elements inventory, use it. If not, use semantic attributes.
+3. Form/Search Submission: Any step that types a query into a search field or text input (\`actionType: 'type'\`) must be immediately followed by a submission action before clicking any dynamic results. This must be done either by clicking the corresponding search button or appending a \`.press('Enter')\` action to the locator.
 
 Return ONLY a valid JSON object matching this schema:
 {
@@ -56,19 +36,23 @@ Return ONLY a valid JSON object matching this schema:
       "assertion": "string assertion or null"
     }
   ]
-}
-DO NOT include markdown backticks or commentary in response. Return ONLY raw JSON.`;
+}`;
 
   const userMessage = `URL: ${url}
-Scenario Plan details:
-- Name: ${scenario.name}
-- Preconditions: ${JSON.stringify(scenario.preconditions)}
-- Assertions: ${JSON.stringify(scenario.assertions)}
+Test Case details:
+- Title: ${testCase.title}
+- Description: ${testCase.description}
 
 Discovered elements available:
 ${interactiveSummary}
 
-Please decompose this scenario into visual nodes.`;
+Please decompose this test case into visual nodes.`;
 
-  return await qwenJson(systemPrompt, userMessage, GeneratedFlowSchema);
+  try {
+    const content = await generateCompletion(systemPrompt, userMessage, true);
+    return JSON.parse(content);
+  } catch (error) {
+    console.error('[FlowGenerator] Error generating workflow:', error);
+    throw error;
+  }
 }

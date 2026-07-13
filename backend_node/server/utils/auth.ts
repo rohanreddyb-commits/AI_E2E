@@ -158,3 +158,41 @@ export async function performManualLogin(mcp: Client, creds: Credentials): Promi
 export function buildJwtInitScript(token: string): string {
   return `window.localStorage.setItem('token', '${token}');`;
 }
+
+/**
+ * Perform OIDC login via Resource Owner Password Credentials grant to obtain a token
+ */
+export async function performOidcLogin(issuerUrl: string, clientId: string, clientSecret: string, creds: Credentials): Promise<string> {
+  try {
+    // Basic implementation of Resource Owner Password Credentials Grant using fetch
+    // Real-world scenarios should use an OIDC discovery endpoint, but this suffices for the prototype
+    const tokenUrl = issuerUrl.endsWith('/') ? `${issuerUrl}token` : `${issuerUrl}/token`;
+    
+    const response = await fetch(tokenUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: new URLSearchParams({
+        grant_type: 'password',
+        client_id: clientId,
+        client_secret: clientSecret,
+        username: creds.username || '',
+        password: creds.password || '',
+        scope: 'openid profile email'
+      }).toString()
+    });
+    
+    const data = await response.json();
+    
+    if (!response.ok || !data.access_token) {
+      throw new Error(data.error_description || data.error || 'OIDC provider did not return an access token');
+    }
+    
+    return data.access_token;
+  } catch (err: any) {
+    console.error('OIDC Login failed:', err.message);
+    throw new Error('OIDC Login failed: check issuer, client ID/secret, and credentials');
+  }
+}
+
