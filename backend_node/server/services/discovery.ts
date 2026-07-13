@@ -36,8 +36,22 @@ export function parseAccessibilityTree(snapshot: any): any[] {
  */
 export async function runDiscovery(runId: string, url: string, authConfig: AuthConfig): Promise<any> {
   let initScript: string | undefined;
+  
   if (authConfig.mode === 'jwt' && authConfig.credentials?.token) {
     initScript = buildJwtInitScript(authConfig.credentials.token);
+  } else if (authConfig.mode === 'oidc' && authConfig.credentials) {
+    try {
+      const { performOidcLogin } = await import('../utils/auth.js');
+      const token = await performOidcLogin(
+        authConfig.oidc_issuer || '', 
+        authConfig.oidc_client_id || '', 
+        authConfig.oidc_client_secret || '', 
+        authConfig.credentials
+      );
+      initScript = buildJwtInitScript(token);
+    } catch (e) {
+      console.warn('[Discovery] OIDC Login failed, will attempt discovery without token');
+    }
   }
 
   const mcp = await createMcpSession(authConfig.storageStatePath, initScript);

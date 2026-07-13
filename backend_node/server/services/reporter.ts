@@ -9,12 +9,31 @@ import { BugReport } from '../models/types.js';
 
 dotenv.config();
 
+const flexibleString = z.any().transform((val) => {
+  if (val === null || val === undefined) {
+    return '';
+  }
+  if (typeof val === 'string') {
+    return val;
+  }
+  if (Array.isArray(val)) {
+    return val.map((item, idx) => {
+      const str = typeof item === 'object' && item !== null ? JSON.stringify(item) : String(item);
+      return val.length > 1 ? `${idx + 1}. ${str}` : str;
+    }).join('\n');
+  }
+  if (typeof val === 'object') {
+    return Object.entries(val)
+      .map(([k, v]) => `${k}: ${typeof v === 'object' && v !== null ? JSON.stringify(v) : String(v)}`)
+      .join('\n');
+  }
+  return String(val);
+});
+
 const RcaSchema = z.object({
-  rootCause: z.string(),
-  steps: z.union([z.string(), z.array(z.string())]).transform((val) =>
-    Array.isArray(val) ? val.map((s, i) => `${i + 1}. ${s}`).join('\n') : val
-  ),
-  fix: z.string(),
+  rootCause: flexibleString,
+  steps: flexibleString,
+  fix: flexibleString,
 });
 
 /**
@@ -227,7 +246,6 @@ ${errorMessage}`;
 export async function finalizeRun(runId: string, exitCode: number): Promise<void> {
   const reportsDir = process.env.REPORTS_DIR ?? './reports';
   const runReportsDir = path.resolve(reportsDir, `run-${runId}`);
-  const reportPath = path.join(runReportsDir, 'report.json');
 
   let stats = {
     expected: 0,
@@ -237,58 +255,169 @@ export async function finalizeRun(runId: string, exitCode: number): Promise<void
   };
 
   let testPlanPassed = true;
+  let testCasesList: any[] = [];
 
-  if (fs.existsSync(reportPath)) {
+  if (fs.existsSync(runReportsDir)) {
     try {
-      const rawReport = fs.readFileSync(reportPath, 'utf8');
-      const report = JSON.parse(rawReport);
-      stats = report.stats || stats;
+      const files = fs.readdirSync(runReportsDir);
+      const reportFiles = files.filter(f => f.endsWith('_report.json') || f === 'report.json');
 
-      const suites = report.suites || [];
-      const failedSpecs = new Set<string>();
-      const allSpecs = new Set<string>();
+      for (const reportFile of reportFiles) {
+        const reportPath = path.join(runReportsDir, reportFile);
+        try {
+          const rawReport = fs.readFileSync(reportPath, 'utf8');
+          const report = JSON.parse(rawReport);
+          
+          if (report.stats) {
+            stats.expected += report.stats.expected || 0;
+            stats.skipped += report.stats.skipped || 0;
+            stats.unexpected += report.stats.unexpected || 0;
+            stats.duration += report.stats.duration || 0;
+          }
 
-      // Traverse suite to collect scenario outcomes
-      function checkSuite(suite: any) {
-        if (suite.specs) {
-          for (const spec of suite.specs) {
-            const scenarioId = path.basename(spec.file, '.spec.ts');
-            allSpecs.add(scenarioId);
-            const isFailed = spec.tests?.some((t: any) =>
-              t.results?.some((r: any) => r.status === 'failed' || r.status === 'timedOut')
-            );
-            if (isFailed) {
-              failedSpecs.add(scenarioId);
+          const suites = report.suites || [];
+          const failedSpecs = new Set<string>();
+          const allSpecs = new Set<string>();
+
+          // Traverse suite to collect scenario outcomes and copy videos
+          async function checkSuite(suite: any) {
+            if (suite.specs) {
+              for (const spec of suite.specs) {
+                const scenarioId = path.basename(spec.file, '.spec.ts');
+                allSpecs.add(scenarioId);
+                
+                let status = 'passed';
+                let videoUrl = '';
+                let screenshots: string[] = [];
+                
+                for (const test of spec.tests || []) {
+                  const lastResult = test.results?.[test.results.length - 1];
+                  if (lastResult) {
+                    if (lastResult.status === 'failed' || lastResult.status === 'timedOut') {
+                      status = 'failed';
+                      failedSpecs.add(scenarioId);
+                    } else if (lastResult.status === 'skipped') {
+                      status = 'skipped';
+                    }
+
+                    // Copy video if present
+                    const videoAttachment = lastResult.attachments?.find(
+                      (a: any) => a.name === 'video' || a.contentType?.startsWith('video/')
+                    );
+                    if (videoAttachment && videoAttachment.path) {
+                      try {
+                        const videoSrc = videoAttachment.path;
+                        const videoDest = path.join(runReportsDir, `${scenarioId}.webm`);
+                        if (fs.existsSync(videoSrc)) {
+                          fs.copyFileSync(videoSrc, videoDest);
+                          videoUrl = `/reports/run-${runId}/${scenarioId}.webm`;
+                        }
+                      } catch (copyErr) {
+                        console.error('[Reporter] Failed to copy video for scenario ' + scenarioId, copyErr);
+                      }
+                    }
+
+                    // Extract screenshots
+                    const screenshotAttachments = lastResult.attachments?.filter(
+                      (a: any) => a.name === 'screenshot' || a.contentType?.startsWith('image/')
+                    ) || [];
+                    for (const att of screenshotAttachments) {
+                      if (att.path) {
+                        try {
+                          const rootDir = path.resolve(path.dirname(reportPath), '../../');
+                          const relativePath = path.relative(rootDir, att.path);
+                          screenshots.push(relativePath.replace(/\\/g, '/'));
+                        } catch (err) {
+                          console.error('[Reporter] Failed to process screenshot path:', err);
+                        }
+                      }
+                    }
+                  }
+                }
+
+                testCasesList.push({
+                  testCaseId: scenarioId,
+                  title: spec.title || scenarioId,
+                  status,
+                  videoUrl,
+                  consoleUrl: fs.existsSync(path.join(runReportsDir, `${scenarioId}_console.log`)) ? `/reports/run-${runId}/${scenarioId}_console.log` : '',
+                  networkUrl: fs.existsSync(path.join(runReportsDir, `${scenarioId}_network.log`)) ? `/reports/run-${runId}/${scenarioId}_network.log` : '',
+                });
+
+                // Populate test_case_reports record
+                try {
+                  const runTestCase = await db.prepare(`
+                    SELECT id FROM run_test_cases 
+                    WHERE run_id = ? AND test_case_id = ?
+                  `).get(runId, scenarioId) as any;
+
+                  if (runTestCase) {
+                    const runTestCaseId = runTestCase.id;
+                    const screenshotsJson = JSON.stringify(screenshots);
+                    const logsUrl = fs.existsSync(path.join(runReportsDir, `${scenarioId}_console.log`)) ? `/reports/run-${runId}/${scenarioId}_console.log` : '';
+                    const networkLogsUrl = fs.existsSync(path.join(runReportsDir, `${scenarioId}_network.log`)) ? `/reports/run-${runId}/${scenarioId}_network.log` : '';
+
+                    const existingReport = await db.prepare(`
+                      SELECT id FROM test_case_reports 
+                      WHERE run_test_case_id = ?
+                    `).get(runTestCaseId) as any;
+
+                    if (existingReport) {
+                      await db.prepare(`
+                        UPDATE test_case_reports
+                        SET screenshots = ?, video_path = ?, logs_path = ?, playwright_report_path = ?, network_logs_path = ?
+                        WHERE id = ?
+                      `).run(screenshotsJson, videoUrl, logsUrl, reportPath, networkLogsUrl, existingReport.id);
+                    } else {
+                      const reportId = nanoid();
+                      await db.prepare(`
+                        INSERT INTO test_case_reports (id, run_test_case_id, screenshots, video_path, logs_path, playwright_report_path, network_logs_path)
+                        VALUES (?, ?, ?, ?, ?, ?, ?)
+                      `).run(reportId, runTestCaseId, screenshotsJson, videoUrl, logsUrl, reportPath, networkLogsUrl);
+                    }
+                    console.log(`[Reporter] Populated test_case_reports for testcase "${scenarioId}"`);
+                  }
+                } catch (repErr: any) {
+                  console.error('[Reporter] Failed to populate test_case_reports:', repErr.message);
+                }
+              }
+            }
+            if (suite.suites) {
+              for (const subSuite of suite.suites) {
+                await checkSuite(subSuite);
+              }
             }
           }
-        }
-        if (suite.suites) {
-          for (const subSuite of suite.suites) {
-            checkSuite(subSuite);
+
+          for (const suite of suites) {
+            await checkSuite(suite);
           }
+
+          // Update individual scenario statuses in DB
+          for (const scenarioId of allSpecs) {
+            const status = failedSpecs.has(scenarioId) ? 'failed' : 'completed';
+            try {
+              await db.prepare(`
+                UPDATE run_test_cases
+                SET status = ?, finished_at = CURRENT_TIMESTAMP
+                WHERE run_id = ? AND test_case_id = ?
+              `).run(status, runId, scenarioId);
+              console.log(`[Reporter] Updated run_test_cases status to "${status}" for testcase "${scenarioId}"`);
+            } catch (dbErr: any) {
+              console.error(`[Reporter] Failed to update run_test_cases status:`, dbErr.message);
+            }
+          }
+
+          if (failedSpecs.size > 0 || (report.errors && report.errors.length > 0)) {
+            testPlanPassed = false;
+            await generateBugReport(runId, reportPath);
+          }
+        } catch (e) {
+          console.error(`Failed to process report file ${reportFile} for run ${runId}:`, e);
         }
-      }
-
-      for (const suite of suites) {
-        checkSuite(suite);
-      }
-
-      // Update individual scenario statuses in DB
-      for (const scenarioId of allSpecs) {
-        const status = failedSpecs.has(scenarioId) ? 'failed' : 'completed';
-        await db.prepare(`
-          UPDATE scenarios
-          SET status = ?
-          WHERE id = ? AND run_id = ?
-        `).run(status, scenarioId, runId);
-      }
-
-      if (failedSpecs.size > 0 || (report.errors && report.errors.length > 0)) {
-        testPlanPassed = false;
-        await generateBugReport(runId, reportPath);
       }
     } catch (e) {
-      console.error(`Failed to process report.json for run ${runId}:`, e);
+      console.error(`Failed to process report directory for run ${runId}:`, e);
     }
   }
 
@@ -298,6 +427,7 @@ export async function finalizeRun(runId: string, exitCode: number): Promise<void
     stats,
     exitCode,
     passed: exitCode === 0 && testPlanPassed,
+    testCases: testCasesList
   });
 
   await db.prepare(`
@@ -305,6 +435,94 @@ export async function finalizeRun(runId: string, exitCode: number): Promise<void
     SET status = ?, completed_at = ?, summary_json = ?
     WHERE id = ?
   `).run(status, completedAt, summaryJson, runId);
+
+  // Generate consolidated report
+  try {
+    const bugReports = await db.prepare('SELECT test_name, root_cause, fix FROM bug_reports WHERE run_id = ?').all(runId) as any[];
+    
+    let executiveSummary = `Execution completed. Total tests: ${testCasesList.length}. Passed: ${testCasesList.filter(t => t.status === 'passed').length}, Failed: ${testCasesList.filter(t => t.status === 'failed').length}.`;
+    let aiInsights = "All tests passed successfully. No anomalies detected.";
+    let rootCauseAnalysis = "No failures detected.";
+    let recommendations = "System is stable. Maintain current test coverage.";
+
+    if (bugReports.length > 0) {
+      executiveSummary = `Execution completed with failures. Total tests: ${testCasesList.length}. Passed: ${testCasesList.filter(t => t.status === 'passed').length}, Failed: ${bugReports.length}.`;
+      aiInsights = `Detected ${bugReports.length} test failures. Specific issues were found in: ${bugReports.map(b => b.test_name).join(', ')}.`;
+      rootCauseAnalysis = bugReports.map(b => `Test: ${b.test_name}\nRoot Cause: ${b.root_cause}`).join('\n\n');
+      recommendations = bugReports.map(b => `Test: ${b.test_name}\nSuggested Fix: ${b.fix}`).join('\n\n');
+
+      try {
+        const systemPrompt = `You are an expert QA director. Analyze the following QA test execution run results and failed test bug reports.
+Produce a consolidated executive report in JSON format matching this schema:
+{
+  "executiveSummary": "A high-level summary of the run outcome and overall status.",
+  "aiInsights": "Strategic QA insights, patterns detected, or systemic risks.",
+  "rootCauseAnalysis": "Aggregated root cause analysis of the failure points.",
+  "recommendations": "Actionable engineering recommendations to fix the identified bugs."
+}`;
+        const userMessage = `Test Cases: ${JSON.stringify(testCasesList)}
+Bug Reports: ${JSON.stringify(bugReports)}
+Stats: ${JSON.stringify(stats)}`;
+        
+        const ReportSchema = z.object({
+          executiveSummary: flexibleString,
+          aiInsights: flexibleString,
+          rootCauseAnalysis: flexibleString,
+          recommendations: flexibleString
+        });
+        
+        const rca = await qwenJson(systemPrompt, userMessage, ReportSchema);
+        executiveSummary = rca.executiveSummary;
+        aiInsights = rca.aiInsights;
+        rootCauseAnalysis = rca.rootCauseAnalysis;
+        recommendations = rca.recommendations;
+      } catch (llmErr) {
+        console.error('[Reporter] LLM Consolidated report generation failed, using fallback:', llmErr);
+      }
+    } else if (testCasesList.length > 0) {
+      try {
+        const systemPrompt = `You are an expert QA director. Summarize this successful QA test run in JSON format matching this schema:
+{
+  "executiveSummary": "A high-level summary of the successful run.",
+  "aiInsights": "Strategic QA insights or notes on success.",
+  "rootCauseAnalysis": "Statement confirming no failures occurred.",
+  "recommendations": "Suggested next steps for QA expansion or regression testing."
+}`;
+        const userMessage = `Test Cases: ${JSON.stringify(testCasesList)}
+Stats: ${JSON.stringify(stats)}`;
+
+        const ReportSchema = z.object({
+          executiveSummary: flexibleString,
+          aiInsights: flexibleString,
+          rootCauseAnalysis: flexibleString,
+          recommendations: flexibleString
+        });
+
+        const rca = await qwenJson(systemPrompt, userMessage, ReportSchema);
+        executiveSummary = rca.executiveSummary;
+        aiInsights = rca.aiInsights;
+        rootCauseAnalysis = rca.rootCauseAnalysis;
+        recommendations = rca.recommendations;
+      } catch (llmErr) {
+        console.error('[Reporter] LLM Consolidated report generation failed for success, using fallback:', llmErr);
+      }
+    }
+
+    const reportId = nanoid();
+    const passCount = testCasesList.filter(t => t.status === 'passed').length;
+    const failCount = testCasesList.filter(t => t.status === 'failed').length;
+    const skippedCount = testCasesList.filter(t => t.status === 'skipped').length;
+    const coverageJson = JSON.stringify({ total: testCasesList.length, passed: passCount });
+
+    await db.prepare(`
+      INSERT INTO consolidated_reports (id, run_id, executive_summary, pass_count, fail_count, skipped_count, coverage, ai_insights, root_cause_analysis, recommendations)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(reportId, runId, executiveSummary, passCount, failCount, skippedCount, coverageJson, aiInsights, rootCauseAnalysis, recommendations);
+
+    console.log(`[Reporter] Consolidated report generated with ID ${reportId} for run ${runId}`);
+  } catch (conErr: any) {
+    console.error('[Reporter] Failed to generate consolidated report entry:', conErr.message);
+  }
 
   console.log(`[Reporter] Run ${runId} finalized. Status: ${status}`);
 }

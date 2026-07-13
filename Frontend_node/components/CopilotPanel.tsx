@@ -52,7 +52,7 @@ export function CopilotPanel({ flowId, onFlowUpdate, onNewFlowCreated }: Copilot
   };
 
   return (
-    <div className="flex flex-col h-full bg-white select-none">
+    <div className="flex flex-col h-full bg-bg-surface select-none">
       {/* Messages area */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4 max-h-[calc(100vh-210px)] min-h-[150px]">
         {messages.map((msg, idx) => (
@@ -63,14 +63,14 @@ export function CopilotPanel({ flowId, onFlowUpdate, onNewFlowCreated }: Copilot
             }`}
           >
             <div className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
-              msg.sender === 'user' ? 'bg-[#f4f4f3] text-[#6b6b69]' : 'bg-[#eef2ff] text-[#4f46e5]'
+              msg.sender === 'user' ? 'bg-bg-subtle text-text-secondary' : 'bg-accent-light text-accent'
             }`}>
               {msg.sender === 'user' ? <User className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
             </div>
             <div className={`p-3 rounded-lg text-xs leading-relaxed ${
               msg.sender === 'user' 
-                ? 'bg-[#4f46e5] text-white rounded-tr-none' 
-                : 'bg-[#f4f4f3] text-[#111110] rounded-tl-none border border-[#e8e8e5]'
+                ? 'bg-accent text-white rounded-tr-none' 
+                : 'bg-bg-subtle text-text-primary rounded-tl-none border border-border-light'
             }`}>
               {msg.text}
             </div>
@@ -79,25 +79,25 @@ export function CopilotPanel({ flowId, onFlowUpdate, onNewFlowCreated }: Copilot
 
         {loading && (
           <div className="flex gap-2.5 items-start mr-auto">
-            <div className="w-6 h-6 rounded-full bg-[#eef2ff] text-[#4f46e5] flex items-center justify-center shrink-0">
+            <div className="w-6 h-6 rounded-full bg-accent-light text-accent flex items-center justify-center shrink-0">
               <Bot className="w-3.5 h-3.5" />
             </div>
-            <div className="bg-[#f4f4f3] p-3 rounded-lg text-xs border border-[#e8e8e5] text-[#9b9b98] flex items-center gap-2">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#4f46e5]" />
+            <div className="bg-bg-subtle p-3 rounded-lg text-xs border border-border-light text-text-tertiary flex items-center gap-2">
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-accent" />
               <span>Analyzing elements...</span>
             </div>
           </div>
         )}
 
         {error && (
-          <div className="p-2.5 bg-red-50 border border-red-200 text-red-600 text-[11px] rounded-lg">
+          <div className="p-2.5 bg-fail-bg border border-fail-border text-fail text-[11px] rounded-lg">
             {error}
           </div>
         )}
       </div>
 
       {/* Suggested chips */}
-      <div className="px-4 py-1.5 border-t border-[#e8e8e5] bg-[#f9f9f8] flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+      <div className="px-4 py-1.5 border-t border-border-light bg-bg-page flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
         {[
           'Add screen capture',
           'Validate element error',
@@ -108,7 +108,7 @@ export function CopilotPanel({ flowId, onFlowUpdate, onNewFlowCreated }: Copilot
             key={chip}
             type="button"
             onClick={() => handleChipClick(chip)}
-            className="whitespace-nowrap px-2.5 py-1 border border-[#e8e8e5] bg-white rounded-full text-[10px] text-[#6b6b69] hover:bg-[#4f46e5]/10 hover:text-[#4f46e5] transition-colors"
+            className="whitespace-nowrap px-2.5 py-1 border border-border-light bg-bg-surface rounded-full text-[10px] text-text-secondary hover:bg-accent-light hover:text-accent transition-colors cursor-pointer"
           >
             {chip}
           </button>
@@ -116,18 +116,18 @@ export function CopilotPanel({ flowId, onFlowUpdate, onNewFlowCreated }: Copilot
       </div>
 
       {/* Form area */}
-      <form onSubmit={handleSend} className="p-3 border-t border-[#e8e8e5] flex gap-2 items-center flex-none">
+      <form onSubmit={handleSend} className="p-3 border-t border-border-light flex gap-2 items-center flex-none bg-bg-surface">
         <input
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask copilot to edit nodes..."
-          className="flex-1 bg-[#f4f4f3] border border-[#d4d4d0] rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-[#4f46e5] focus:ring-1 focus:ring-[#4f46e5]"
+          className="flex-1 bg-bg-subtle text-text-primary border border-border-default rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent placeholder-text-tertiary"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="w-8 h-8 rounded-lg bg-[#4f46e5] text-white hover:bg-[#4338ca] transition-all flex items-center justify-center shrink-0 disabled:opacity-50 cursor-pointer"
+          className="w-8 h-8 rounded-lg bg-accent text-white hover:opacity-95 transition-all flex items-center justify-center shrink-0 disabled:opacity-50 cursor-pointer"
         >
           <Send className="w-3.5 h-3.5" />
         </button>

@@ -12,10 +12,49 @@ dotenv.config();
  */
 export function writeSpecFile(runId: string, scenario: TestScenario, generatedCode: string): string {
   const content = `import { test, expect } from '@playwright/test';
+import { executeActionWithHealing } from '../../server/services/healing-engine/index.js';
 
 test.describe('${scenario.name.replace(/'/g, "\\'")}', () => {
   test('${scenario.id}', async ({ page }) => {
-    ${generatedCode.split('\n').join('\n    ')}
+    test.setTimeout(90000); // 90s timeout for self-healing tests
+    const runId = '${runId}';
+
+    // Attach Console log listener
+    page.on('console', msg => {
+      const text = msg.text().trim();
+      if (text) {
+        console.log('CONSOLE_LOG: [' + msg.type() + '] ' + text);
+      }
+    });
+
+    // Attach Network request listener
+    page.on('request', req => {
+      console.log('NETWORK_LOG: request ' + req.method() + ' ' + req.url());
+    });
+
+    // Attach Network response listener
+    page.on('response', res => {
+      console.log('NETWORK_LOG: response ' + res.status() + ' ' + res.url());
+    });
+
+    // Attach CDP screencast stream
+    try {
+      const client = await page.context().newCDPSession(page);
+      await client.send('Page.startScreencast', { format: 'jpeg', quality: 40 });
+      client.on('Page.screencastFrame', ({ data, sessionId }) => {
+        console.log('SCREENCAST_FRAME:' + data);
+        client.send('Page.screencastFrameAck', { sessionId }).catch(() => {});
+      });
+    } catch (cdpErr) {
+      console.error('Failed to start CDP screencast:', cdpErr);
+    }
+
+    try {
+      ${generatedCode.split('\n').join('\n      ')}
+    } catch (err) {
+      console.error('failed step flow_${scenario.id}');
+      throw err;
+    }
   });
 });
 `;
@@ -36,31 +75,68 @@ function compileScenarioToPlaywright(scenario: TestScenario): string {
   const codeLines: string[] = [];
   if (!scenario.steps || !Array.isArray(scenario.steps)) return '';
   
-  for (const step of scenario.steps) {
+  for (let idx = 0; idx < scenario.steps.length; idx++) {
+    const step = scenario.steps[idx];
     if (!step) continue;
-    let locator = `page.locator('${step.target.replace(/'/g, "\\'")}')`;
-    
-    // Parse selector elements or labels
-    if (step.target.startsWith('button') || step.target.startsWith('input') || step.target.startsWith('a[') || step.target.startsWith('.')) {
-      locator = `page.locator('${step.target.replace(/'/g, "\\'")}')`;
-    } else if (step.target.startsWith('"') || step.target.startsWith("'") || /^[a-zA-Z0-9\s]+$/.test(step.target)) {
-      const cleanVal = step.target.replace(/['"]/g, '');
-      locator = `page.getByText('${cleanVal.replace(/'/g, "\\'")}')`;
-    }
     
     if (step.action === 'navigate') {
       const urlVal = step.value || step.target;
       codeLines.push(`await page.goto('${urlVal.replace(/'/g, "\\'")}');`);
+      codeLines.push(`
+      // Dismiss cookie/consent dialogs automatically
+      try {
+        await page.waitForTimeout(2000);
+        const consentSelectors = [
+          'button:has-text("Accept")',
+          'button:has-text("Agree")',
+          'button:has-text("Accept all")',
+          'button:has-text("I agree")',
+          'button:has-text("Allow all")',
+          'button:has-text("Reject all")',
+          '[aria-label*="Accept"]',
+          '[aria-label*="Agree"]',
+          '#agree-button',
+          'button.yt-spec-button-shape-next--filled'
+        ];
+        for (const sel of consentSelectors) {
+          const btn = page.locator(sel);
+          if (await btn.count() > 0 && await btn.first().isVisible()) {
+            console.log('Dismissing consent screen using: ' + sel);
+            await btn.first().click();
+            await page.waitForTimeout(1000);
+            break;
+          }
+        }
+      } catch (_) {}
+      `);
     } else if (step.action === 'click') {
-      codeLines.push(`await ${locator}.click();`);
-    } else if (step.action === 'type') {
-      codeLines.push(`await ${locator}.fill('${(step.value || '').replace(/'/g, "\\'")}');`);
-    } else if (step.action === 'verify') {
-      if (step.assertion) {
-        codeLines.push(`await expect(${locator}).toHaveText('${step.assertion.replace(/'/g, "\\'")}');`);
-      } else {
-        codeLines.push(`await expect(${locator}).toBeVisible();`);
+      let expectedOutcomeStr = 'undefined';
+      for (let j = idx + 1; j < scenario.steps.length; j++) {
+        const nextStep = scenario.steps[j];
+        if (nextStep && nextStep.action === 'verify') {
+          expectedOutcomeStr = `{ type: 'element_visible', value: '${nextStep.target.replace(/'/g, "\\'")}' }`;
+          break;
+        }
+        if (nextStep && (nextStep.action === 'click' || nextStep.action === 'type' || nextStep.action === 'navigate' || nextStep.action === 'wait' || nextStep.action === 'screenshot' || nextStep.action === 'custom_ai')) {
+          break;
+        }
       }
+      codeLines.push(`await executeActionWithHealing(page, { runId, testCaseId: '${scenario.id}', stepIndex: ${idx}, actionType: 'click', originalSelector: '${step.target.replace(/'/g, "\\'")}', value: '', stepDescription: '${(step.description || '').replace(/'/g, "\\'")}', expectedOutcome: ${expectedOutcomeStr} });`);
+    } else if (step.action === 'type') {
+      let expectedOutcomeStr = 'undefined';
+      for (let j = idx + 1; j < scenario.steps.length; j++) {
+        const nextStep = scenario.steps[j];
+        if (nextStep && nextStep.action === 'verify') {
+          expectedOutcomeStr = `{ type: 'element_visible', value: '${nextStep.target.replace(/'/g, "\\'")}' }`;
+          break;
+        }
+        if (nextStep && (nextStep.action === 'click' || nextStep.action === 'type' || nextStep.action === 'navigate' || nextStep.action === 'wait' || nextStep.action === 'screenshot' || nextStep.action === 'custom_ai')) {
+          break;
+        }
+      }
+      codeLines.push(`await executeActionWithHealing(page, { runId, testCaseId: '${scenario.id}', stepIndex: ${idx}, actionType: 'type', originalSelector: '${step.target.replace(/'/g, "\\'")}', value: '${(step.value || '').replace(/'/g, "\\'")}', stepDescription: '${(step.description || '').replace(/'/g, "\\'")}', expectedOutcome: ${expectedOutcomeStr} });`);
+    } else if (step.action === 'verify') {
+      codeLines.push(`await executeActionWithHealing(page, { runId, testCaseId: '${scenario.id}', stepIndex: ${idx}, actionType: 'verify', originalSelector: '${step.target.replace(/'/g, "\\'")}', value: '${(step.assertion || 'visible').replace(/'/g, "\\'")}', stepDescription: '${(step.description || '').replace(/'/g, "\\'")}' });`);
     } else {
       codeLines.push(`// Custom action: ${step.action} on ${step.target}`);
     }

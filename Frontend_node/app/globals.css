@@ -5,52 +5,52 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Design System Color Tokens (Light Mode Primary) */
-  --bg-page:        #f9f9f8;
-  --bg-surface:     #ffffff;
-  --bg-subtle:      #f4f4f3;
-  --bg-hover:       #efefed;
+  /* Design System Color Tokens (Dark Mode Primary) */
+  --bg-page:        #08080a; /* Deep obsidian background */
+  --bg-surface:     #111115; /* Slate dark panel surface */
+  --bg-subtle:      #181820; /* Card background/contrasting panels */
+  --bg-hover:       #22222e; /* Interactive hover dark states */
   
-  --border-light:   #e8e8e5;
-  --border-default: #d4d4d0;
-  --border-strong:  #b0b0aa;
+  --border-light:   rgba(255, 255, 255, 0.06); /* Translucent dividers */
+  --border-default: rgba(255, 255, 255, 0.12); /* Default subtle lines */
+  --border-strong:  rgba(255, 255, 255, 0.25); /* Focus outline borders */
 
-  --text-primary:   #111110;
-  --text-secondary: #6b6b69;
-  --text-tertiary:  #9b9b98;
-  --text-disabled:  #c8c8c4;
+  --text-primary:   #f4f4f7; /* Crisp white headers and primary text */
+  --text-secondary: #a1a1aa; /* Muted cool gray descriptions */
+  --text-tertiary:  #71717a; /* Muted details */
+  --text-disabled:  #3f3f46; /* Inactive/disabled states */
 
-  --accent:         #4f46e5;
-  --accent-light:   #eef2ff;
-  --accent-border:  #c7d2fe;
-  --accent-text:    #4338ca;
+  --accent:         #6366f1; /* Neon indigo accent */
+  --accent-light:   rgba(99, 102, 241, 0.1);
+  --accent-border:  rgba(99, 102, 241, 0.3);
+  --accent-text:    #818cf8;
 
-  --primary:           #3525cd;
+  --primary:           #6366f1; /* Glowing indigo */
   --primary-container: #4f46e5;
   --on-primary:        #ffffff;
-  --on-surface:        #1b1b24;
-  --on-surface-variant:#464555;
+  --on-surface:        #fafafa;
+  --on-surface-variant:#a1a1aa;
   --on-primary-container: #dad7ff;
 
-  --pass:           #16a34a;
-  --pass-bg:        #f0fdf4;
-  --pass-border:    #bbf7d0;
+  --pass:           #10b981;
+  --pass-bg:        rgba(16, 185, 129, 0.1);
+  --pass-border:    rgba(16, 185, 129, 0.2);
 
-  --warn:           #d97706;
-  --warn-bg:        #fffbeb;
-  --warn-border:    #fde68a;
+  --warn:           #f59e0b;
+  --warn-bg:        rgba(245, 158, 11, 0.1);
+  --warn-border:    rgba(245, 158, 11, 0.2);
 
-  --fail:           #dc2626;
-  --fail-bg:        #fef2f2;
-  --fail-border:    #fecaca;
+  --fail:           #ef4444;
+  --fail-bg:        rgba(239, 68, 68, 0.1);
+  --fail-border:    rgba(239, 68, 68, 0.2);
 
-  --running:        #2563eb;
-  --running-bg:     #eff6ff;
-  --running-border: #bfdbfe;
+  --running:        #06b6d4;
+  --running-bg:     rgba(6, 182, 212, 0.1);
+  --running-border: rgba(6, 182, 212, 0.2);
 
-  --info:           #0891b2;
-  --info-bg:        #ecfeff;
-  --info-border:    #a5f3fc;
+  --info:           #3b82f6;
+  --info-bg:        rgba(59, 130, 246, 0.1);
+  --info-border:    rgba(59, 130, 246, 0.2);
 
   /* Legacy layout variable mappings for shadcn compatibility */
   --bg-base:        var(--bg-page);
@@ -59,24 +59,24 @@
   --border-subtle:  var(--border-light);
 
   /* Border Radii */
-  --radius-sm:  4px;
-  --radius-md:  8px;
-  --radius-lg:  12px;
-  --radius-xl:  16px;
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  14px;
+  --radius-xl:  18px;
   --radius-full: 9999px;
 
-  --background:        #f9f9f8;
-  --foreground:        #111110;
-  --card:              #ffffff;
-  --card-foreground:   #111110;
-  --popover:           #ffffff;
-  --popover-foreground: #111110;
-  --muted:             #f4f4f3;
-  --muted-foreground:  #6b6b69;
-  --border:            #e8e8e5;
-  --input:             #d4d4d0;
-  --ring:              #4f46e5;
-  --radius:            0.5rem;
+  --background:        #08080a;
+  --foreground:        #f4f4f7;
+  --card:              #111115;
+  --card-foreground:   #f4f4f7;
+  --popover:           #111115;
+  --popover-foreground: #f4f4f7;
+  --muted:             #1a1a22;
+  --muted-foreground:  #a1a1aa;
+  --border:            rgba(255, 255, 255, 0.08);
+  --input:             rgba(255, 255, 255, 0.1);
+  --ring:              #6366f1;
+  --radius:            0.75rem;
 }
 
 @theme {
@@ -129,6 +129,34 @@
   --color-info: var(--info);
   --color-info-bg: var(--info-bg);
   --color-info-border: var(--info-border);
+
+  /* Custom Status Colors for UI elements mapping */
+  --color-status-pass-text: var(--pass);
+  --color-status-pass-bg: var(--pass-bg);
+  --color-status-pass-border: var(--pass-border);
+
+  --color-status-warn-text: var(--warn);
+  --color-status-warn-bg: var(--warn-bg);
+  --color-status-warn-border: var(--warn-border);
+
+  --color-status-fail-text: var(--fail);
+  --color-status-fail-bg: var(--fail-bg);
+  --color-status-fail-border: var(--fail-border);
+
+  --color-status-running-text: var(--running);
+  --color-status-running-bg: var(--running-bg);
+  --color-status-running-border: var(--running-border);
+
+  /* Glowy purple variables */
+  --color-accent-purple: #8b5cf6;
+  --color-accent-purple-bg: rgba(139, 92, 246, 0.1);
+  --color-accent-purple-border: rgba(139, 92, 246, 0.2);
+  --color-accent-purple-text: #a78bfa;
+  --color-accent-purple-strong: #7c3aed;
+
+  /* Custom green/emerald success colors */
+  --color-success: var(--pass);
+  --color-success-bg: var(--pass-bg);
 
   /* Legacy component colors compatibility */
   --color-surface-base: var(--bg-base);

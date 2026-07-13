@@ -5,11 +5,29 @@ import { fileURLToPath } from 'url';
 import db from './db/postgres.js';
 import { compileFlowToPlaywright } from './services/flow-engine/compiler.js';
 import { spawn } from 'child_process';
+import net from 'net';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PORT = 9090;
+
+function isPortInUse(port: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const server = net.createServer()
+      .once('error', (err: any) => {
+        if (err.code === 'EADDRINUSE') {
+          resolve(true);
+        } else {
+          resolve(false);
+        }
+      })
+      .once('listening', () => {
+        server.once('close', () => resolve(false)).close();
+      })
+      .listen(port);
+  });
+}
 
 // 1. Create local mock web server rendering the page
 const mockServer = http.createServer((req, res) => {
@@ -31,6 +49,45 @@ const runId = 'self-healing-run';
 const flowId = 'self-healing-flow';
 
 async function executeTest() {
+  // Start backend API server dynamically if it's not already running
+  let apiServerInstance: any = null;
+  let wsServerInstance: any = null;
+  const backendInUse = await isPortInUse(8000);
+  if (!backendInUse) {
+    console.log('[Verification Agent] Port 8000 is free. Starting backend API server dynamically...');
+    const backend = await import('./index.js');
+    apiServerInstance = backend.server;
+    wsServerInstance = backend.wsHttpServer;
+    await new Promise(resolve => setTimeout(resolve, 2000));
+  } else {
+    console.log('[Verification Agent] Backend API server is already running on port 8000.');
+  }
+
+  // 1.5 Setup sandbox tables if not exists
+  console.log('[Verification Agent] Initializing verification sandbox table schema...');
+  await db.exec(`
+    ALTER TABLE runs ADD COLUMN IF NOT EXISTS url VARCHAR(255);
+    
+    CREATE TABLE IF NOT EXISTS test_flows (
+      id VARCHAR(255) PRIMARY KEY,
+      run_id VARCHAR(255),
+      name VARCHAR(255),
+      description TEXT,
+      status VARCHAR(50)
+    );
+
+    CREATE TABLE IF NOT EXISTS flow_steps (
+      id VARCHAR(255) PRIMARY KEY,
+      flow_id VARCHAR(255),
+      block_type VARCHAR(100),
+      description TEXT,
+      target_selector VARCHAR(255),
+      value TEXT,
+      assertion TEXT,
+      order_index INTEGER
+    );
+  `);
+
   // 2. Clear old mock data and seed PostgreSQL database
   console.log('[Verification Agent] Seeding PostgreSQL database sandbox variables...');
   await db.prepare("DELETE FROM runs WHERE id = ?").run(runId);
@@ -71,7 +128,19 @@ async function executeTest() {
     fs.mkdirSync(runDir, { recursive: true });
   }
 
-  fs.writeFileSync(path.join(runDir, `${flowId}.spec.ts`), specCode, 'utf8');
+  const legacyTestCase = `
+  test('legacy-positional-signature', async ({ page }) => {
+    test.setTimeout(90000); // 90s timeout for self-healing tests
+    const runId = process.env.PW_RUN_ID || 'local';
+    console.log('Starting legacy positional signature test case');
+    await page.goto('http://localhost:${PORT}');
+    await executeActionWithHealing(page, 'step_1', 'click', '#target-btn', '', runId);
+  });
+});
+`;
+  const finalSpecCode = specCode.trim().replace(/\}\);\s*$/, legacyTestCase);
+
+  fs.writeFileSync(path.join(runDir, `${flowId}.spec.ts`), finalSpecCode, 'utf8');
   console.log('[Verification Agent] Compiled spec written to:', path.join(runDir, `${flowId}.spec.ts`));
 
   // 4. Start local web server and run Playwright execution
@@ -94,8 +163,11 @@ async function executeTest() {
     });
 
     proc.stdout.on('data', (d) => {
-      const text = d.toString().trim();
-      if (text) console.log(`[Playwright Output] ${text}`);
+      const lines = d.toString().split('\n');
+      for (const line of lines) {
+        const text = line.trim();
+        if (text) console.log(`[Playwright Output] ${text}`);
+      }
     });
 
     proc.stderr.on('data', (d) => {
@@ -110,13 +182,22 @@ async function executeTest() {
       mockServer.close(async () => {
         console.log('[Verification Agent] Mock web server stopped.');
         
+        if (apiServerInstance) {
+          console.log('[Verification Agent] Stopping dynamically started backend API server...');
+          apiServerInstance.close();
+        }
+        if (wsServerInstance) {
+          console.log('[Verification Agent] Stopping dynamically started WebSocket server...');
+          wsServerInstance.close();
+        }
+        
         // 5. Query DB to verify that Step 1 has been healed to "#healed-btn-new"
         const step = await db.prepare('SELECT target_selector FROM flow_steps WHERE id = ?').get('step_1') as any;
         console.log('[Verification Agent] Database selector check for step_1:', step?.target_selector);
 
-        if (step?.target_selector === '#healed-btn-new') {
+        if (step?.target_selector && step.target_selector.includes('healed-btn-new')) {
           console.log('\n===============================================================');
-          console.log('[Agent Result] SUCCESS: Selector successfully healed and updated in PostgreSQL!');
+          console.log('[Agent Result] SUCCESS: Selector successfully healed and updated to semantic locator in PostgreSQL!');
           console.log('===============================================================\n');
           process.exit(0);
         } else {

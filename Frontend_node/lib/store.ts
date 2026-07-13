@@ -1,66 +1,99 @@
 import { create } from 'zustand';
-import { TestScenario, LogEvent, RunStatus } from './types';
+import { LogEvent, TestScenario } from './types';
 import { VisualFlow, PlanResponse, DiscoverStatusResponse } from './api';
 
-interface RunState {
+interface ProjectState {
+  projectId: string | null;
+  projectUrl: string | null;
+  projectName: string | null;
+
+  // Run execution context
   runId: string | null;
-  runUrl: string | null;
-  status: RunStatus;
-  scenarios: TestScenario[];
-  logs: LogEvent[];
-  testStatuses: Record<string, 'pass' | 'warn' | 'fail' | 'running' | 'idle'>;
-  
-  // New visual planning state variables
+  status: string;
+  scenarios: any[];
+
+  // Requirements & Analysis
   discoveryModel: DiscoverStatusResponse['discoveryModel'] | null;
+  analysisResults: any | null; // modules, actors, rules etc.
+  
+  // Planning
   qaPlan: PlanResponse | null;
+  testCases: any[]; // New structure for TCs
+  
+  // Execution
   flows: VisualFlow[];
   currentFlow: VisualFlow | null;
+  logs: LogEvent[];
+  testStatuses: Record<string, 'pass' | 'warn' | 'fail' | 'running' | 'idle'>;
   stepStatuses: Record<string, 'pass' | 'fail' | 'running' | 'idle'>;
   screencastFrame: string | null;
 
+  setProjectId: (projectId: string | null) => void;
+  setProjectUrl: (url: string | null) => void;
+  setProjectName: (name: string | null) => void;
+
   setRunId: (runId: string | null) => void;
   setRunUrl: (url: string | null) => void;
-  setStatus: (status: RunStatus) => void;
-  setScenarios: (scenarios: TestScenario[]) => void;
+  setStatus: (status: string) => void;
+  setScenarios: (scenarios: any[]) => void;
+
+  setDiscoveryModel: (model: DiscoverStatusResponse['discoveryModel']) => void;
+  setAnalysisResults: (results: any) => void;
+  setQaPlan: (plan: PlanResponse) => void;
+  setTestCases: (cases: any[]) => void;
+  
+  setFlows: (flows: VisualFlow[]) => void;
+  setCurrentFlow: (flow: VisualFlow | null) => void;
+  
   addLog: (log: LogEvent) => void;
   clearLogs: () => void;
   updateTestStatus: (testId: string, status: 'pass' | 'warn' | 'fail' | 'running' | 'idle') => void;
   updateStepStatus: (stepId: string, status: 'pass' | 'fail' | 'running' | 'idle') => void;
   setScreencastFrame: (frame: string | null) => void;
-  
-  setDiscoveryModel: (model: DiscoverStatusResponse['discoveryModel']) => void;
-  setQaPlan: (plan: PlanResponse) => void;
-  setFlows: (flows: VisualFlow[]) => void;
-  setCurrentFlow: (flow: VisualFlow | null) => void;
+
   resetStore: () => void;
 }
 
-export const useRunStore = create<RunState>((set) => ({
+export const useProjectStore = create<ProjectState>((set) => ({
+  projectId: null,
+  projectUrl: null,
+  projectName: null,
+
   runId: null,
-  runUrl: null,
   status: 'idle',
   scenarios: [],
-  logs: [],
-  testStatuses: {},
-  
+
   discoveryModel: null,
+  analysisResults: null,
+  
   qaPlan: null,
+  testCases: [],
+  
   flows: [],
   currentFlow: null,
+  logs: [],
+  testStatuses: {},
   stepStatuses: {},
   screencastFrame: null,
 
+  setProjectId: (projectId) => set({ projectId }),
+  setProjectUrl: (projectUrl) => set({ projectUrl }),
+  setProjectName: (projectName) => set({ projectName }),
+
   setRunId: (runId) => set({ runId }),
-  setRunUrl: (runUrl) => set({ runUrl }),
+  setRunUrl: (url) => set({ projectUrl: url }),
   setStatus: (status) => set({ status }),
+  setScenarios: (scenarios) => set({ scenarios }),
+
+  setDiscoveryModel: (discoveryModel) => set({ discoveryModel }),
+  setAnalysisResults: (analysisResults) => set({ analysisResults }),
+  setQaPlan: (qaPlan) => set({ qaPlan }),
+  setTestCases: (testCases) => set({ testCases }),
+
+  setFlows: (flows) => set({ flows }),
+  setCurrentFlow: (currentFlow) => set({ currentFlow }),
+
   setScreencastFrame: (screencastFrame) => set({ screencastFrame }),
-  setScenarios: (scenarios) => {
-    const initialStatuses: Record<string, 'pass' | 'warn' | 'fail' | 'running' | 'idle'> = {};
-    scenarios.forEach((s) => {
-      initialStatuses[s.id] = 'idle';
-    });
-    set({ scenarios, testStatuses: initialStatuses });
-  },
   addLog: (log) => set((state) => {
     const nextLogs = [...state.logs, log];
     const nextStatuses = { ...state.testStatuses };
@@ -90,23 +123,24 @@ export const useRunStore = create<RunState>((set) => ({
     }
   })),
 
-  setDiscoveryModel: (discoveryModel) => set({ discoveryModel }),
-  setQaPlan: (qaPlan) => set({ qaPlan }),
-  setFlows: (flows) => set({ flows }),
-  setCurrentFlow: (currentFlow) => set({ currentFlow }),
-
   resetStore: () => set({
+    projectId: null,
+    projectUrl: null,
+    projectName: null,
     runId: null,
-    runUrl: null,
     status: 'idle',
     scenarios: [],
-    logs: [],
-    testStatuses: {},
     discoveryModel: null,
+    analysisResults: null,
     qaPlan: null,
+    testCases: [],
     flows: [],
     currentFlow: null,
+    logs: [],
+    testStatuses: {},
     stepStatuses: {},
     screencastFrame: null,
   })
 }));
+
+export const useRunStore = useProjectStore;

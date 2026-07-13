@@ -1,0 +1,116 @@
+================================================================================
+ARCHITECTURE ANALYSIS: FRONTEND_NODE & BACKEND_NODE
+================================================================================
+
+This document provides a detailed, precise, and clean structural analysis of the 
+two core components of the Unisys Agentic E2E Testing platform: `Frontend_node` 
+and `backend_node`.
+
+--------------------------------------------------------------------------------
+1. FRONTEND_NODE (Next.js Client Application)
+--------------------------------------------------------------------------------
+The frontend is a modern, responsive web application built with Next.js 16.2 
+using the App Router. It serves as the user interface for interacting with the 
+agentic testing platform, viewing project runs, and observing dashboards.
+
+[ CORE TECHNOLOGIES & STACK ]
+- Framework: Next.js 16.2.9 & React 19
+- Styling: Tailwind CSS v4, Shadcn, Base UI (@base-ui/react)
+- State Management & Data Fetching: Zustand (global state), SWR (data fetching)
+- Icons & Utilities: Lucide React, clsx, tailwind-merge, Zod (schema validation)
+- Language: TypeScript
+
+[ DIRECTORY STRUCTURE & HANDLING ]
+- /app
+  Handles the core routing and page layouts using Next.js App Router.
+  * /dashboard: The main dashboard interface showing testing metrics and status.
+  * /projects: Project management and test run views.
+  * layout.tsx & page.tsx: Root layout and entry pages.
+  * globals.css: Global styles incorporating Tailwind directives.
+
+- /components
+  Handles reusable UI elements. Driven heavily by Shadcn components (buttons, 
+  dialogs, tables, etc.) and custom visual components for displaying test results, 
+  graphs, and agentic workflows.
+
+- /hooks
+  Handles custom React hooks for encapsulating complex state logic, such as 
+  connecting to WebSocket streams for real-time test execution updates.
+
+- /lib
+  Handles utility functions, schema definitions, styling helpers (cn), and shared 
+  logic used across components and pages.
+
+- /public
+  Handles static assets like favicon.ico, images, and brand assets.
+
+--------------------------------------------------------------------------------
+2. BACKEND_NODE (Express API & Agentic Execution Engine)
+--------------------------------------------------------------------------------
+The backend is a robust Node.js service running Express 5 and TypeScript via 
+`tsx`. It acts as the core "Agentic Engine" that analyzes requirements, writes 
+test plans, executes Playwright tests, and performs self-healing.
+
+[ CORE TECHNOLOGIES & STACK ]
+- Framework: Express 5, Node.js (tsx for fast TypeScript execution)
+- Database: PostgreSQL (pg)
+- Real-time Comm: WebSockets (ws)
+- Browser Automation: Playwright (@playwright/test)
+- AI & ML Integration: 
+  * OpenAI API (for core agentic decision making)
+  * ONNX Runtime Node (for local machine learning inference)
+  * Model Context Protocol (@modelcontextprotocol/sdk, @playwright/mcp)
+- Validation: Zod
+
+[ DIRECTORY STRUCTURE & HANDLING ]
+- /server/controllers
+  Handles incoming HTTP requests, orchestrating logic for test runs, project 
+  creation, and dashboard metrics.
+
+- /server/db
+  Handles PostgreSQL connection pooling, schema definitions, and raw database 
+  queries.
+
+- /server/routes
+  Handles Express route definitions, mapping HTTP verbs (GET, POST) and endpoints 
+  to specific controller functions.
+
+- /server/services (CORE AGENTIC ENGINE)
+  Handles the heavy lifting of the E2E testing logic.
+  * discovery.ts: Handles exploration and element mapping of target web applications.
+  * planGenerator.ts / requirementAnalyzer.ts: Analyzes user prompts/requirements 
+    and generates structured test plans using LLMs.
+  * specWriter.ts: Translates plans into executable Playwright test scripts.
+  * executor.ts: Executes generated Playwright scripts.
+  * healing-engine.ts: A massive, complex service (39k+ bytes) that intercepts 
+    Playwright failures, analyzes DOM context using Geometric Clustered Scoring, 
+    and dynamically fixes selectors/actions during execution.
+  * reporter.ts: Consolidates test results, gathers AI summaries, and generates 
+    comprehensive JSON reports.
+  * mcpClient.ts: Handles communication with MCP-compatible external tools.
+
+- /server/ws
+  Handles WebSocket connections to stream real-time logs, AI reasoning, and 
+  execution statuses to the frontend dashboard.
+
+- /server/llm & /server/ml
+  Handles specific integrations for local machine learning model evaluation and 
+  OpenAI prompt templates/interfaces.
+
+- /playwright-report, /reports, /test-results, /generated-tests
+  Handle the output artifacts from Playwright executions, including traces, 
+  videos, HTML reports, and the dynamically generated TypeScript test files.
+
+================================================================================
+SUMMARY OF INTERACTION
+================================================================================
+1. The user interacts with the Next.js `Frontend_node` to define testing 
+   requirements for a project.
+2. The frontend sends these requirements to the Express `backend_node`.
+3. The backend uses its `/server/services` (AI + Playwright) to analyze the site, 
+   write tests, and execute them.
+4. During execution, the backend streams live progress back to the frontend via 
+   WebSockets (`/server/ws`).
+5. If a test breaks, the `healing-engine.ts` attempts to fix it mid-flight.
+6. Finally, results and consolidated RCA reports are saved to PostgreSQL and sent 
+   to the frontend for review.
