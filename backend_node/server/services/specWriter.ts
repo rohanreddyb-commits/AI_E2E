@@ -121,7 +121,8 @@ function compileScenarioToPlaywright(scenario: TestScenario): string {
           break;
         }
       }
-      codeLines.push(`await executeActionWithHealing(page, { runId, testCaseId: '${scenario.id}', stepIndex: ${idx}, actionType: 'click', originalSelector: '${step.target.replace(/'/g, "\\'")}', value: '', stepDescription: '${(step.description || '').replace(/'/g, "\\'")}', expectedOutcome: ${expectedOutcomeStr} });`);
+      const semanticIntent = step.semanticIntent ? `'${step.semanticIntent.replace(/'/g, "\\'")}'` : "''";
+      codeLines.push(`await executeActionWithHealing(page, { runId, testCaseId: '${scenario.id}', stepIndex: ${idx}, actionType: 'click', originalSelector: '${step.target.replace(/'/g, "\\'")}', value: '', stepDescription: '${(step.description || '').replace(/'/g, "\\'")}', semanticIntent: ${semanticIntent}, expectedOutcome: ${expectedOutcomeStr} });`);
     } else if (step.action === 'type') {
       let expectedOutcomeStr = 'undefined';
       for (let j = idx + 1; j < scenario.steps.length; j++) {
@@ -134,9 +135,11 @@ function compileScenarioToPlaywright(scenario: TestScenario): string {
           break;
         }
       }
-      codeLines.push(`await executeActionWithHealing(page, { runId, testCaseId: '${scenario.id}', stepIndex: ${idx}, actionType: 'type', originalSelector: '${step.target.replace(/'/g, "\\'")}', value: '${(step.value || '').replace(/'/g, "\\'")}', stepDescription: '${(step.description || '').replace(/'/g, "\\'")}', expectedOutcome: ${expectedOutcomeStr} });`);
+      const semanticIntent = step.semanticIntent ? `'${step.semanticIntent.replace(/'/g, "\\'")}'` : "''";
+      codeLines.push(`await executeActionWithHealing(page, { runId, testCaseId: '${scenario.id}', stepIndex: ${idx}, actionType: 'type', originalSelector: '${step.target.replace(/'/g, "\\'")}', value: '${(step.value || '').replace(/'/g, "\\'")}', stepDescription: '${(step.description || '').replace(/'/g, "\\'")}', semanticIntent: ${semanticIntent}, expectedOutcome: ${expectedOutcomeStr} });`);
     } else if (step.action === 'verify') {
-      codeLines.push(`await executeActionWithHealing(page, { runId, testCaseId: '${scenario.id}', stepIndex: ${idx}, actionType: 'verify', originalSelector: '${step.target.replace(/'/g, "\\'")}', value: '${(step.assertion || 'visible').replace(/'/g, "\\'")}', stepDescription: '${(step.description || '').replace(/'/g, "\\'")}' });`);
+      const semanticIntent = step.semanticIntent ? `'${step.semanticIntent.replace(/'/g, "\\'")}'` : "''";
+      codeLines.push(`await executeActionWithHealing(page, { runId, testCaseId: '${scenario.id}', stepIndex: ${idx}, actionType: 'verify', originalSelector: '${step.target.replace(/'/g, "\\'")}', value: '${(step.assertion || 'visible').replace(/'/g, "\\'")}', stepDescription: '${(step.description || '').replace(/'/g, "\\'")}', semanticIntent: ${semanticIntent} });`);
     } else {
       codeLines.push(`// Custom action: ${step.action} on ${step.target}`);
     }
@@ -150,4 +153,5 @@ function compileScenarioToPlaywright(scenario: TestScenario): string {
 export async function generateSpecCode(scenario: TestScenario): Promise<string> {
   return compileScenarioToPlaywright(scenario);
 }
+
 
