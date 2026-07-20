@@ -1,4 +1,7 @@
 import { HealingResult, HealingContext } from '../core/types';
+import { healLog, healWarn } from '../core/logger';
+
+const RECORD_CALLBACK_TIMEOUT_MS = 3000;
 
 export class LearningEngine {
   /**
@@ -25,28 +28,35 @@ export class LearningEngine {
       error: result.error
     };
 
-    console.log(`[LearningEngine] Recorded Healing Attempt:`, JSON.stringify(logEntry, null, 2));
+    healLog('Learning', context.metadata, 'Recorded Healing Attempt:', logEntry);
 
     // Send to backend API to update the database
     if (result.success && result.selectedCandidate && context.metadata.runId !== 'local') {
       try {
         const port = process.env.PORT || 8000;
-        await fetch(`http://localhost:${port}/api/run/${context.metadata.runId}/heal/verify`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            stepId: context.metadata.stepId,
-            testCaseId: context.metadata.testCaseId,
-            originalSelector: context.failedSelector,
-            healedSelector: result.selectedCandidate.element.cssPath || result.selectedCandidate.element.xpath,
-            success: true,
-            explanation: `LLM identified new selector: ${result.selectedCandidate.element.tag}`,
-            confidenceScore: result.selectedCandidate.confidence,
-            healingMethod: 'llm_semantic'
-          })
-        });
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), RECORD_CALLBACK_TIMEOUT_MS);
+        try {
+          await fetch(`http://localhost:${port}/api/run/${context.metadata.runId}/heal/verify`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              stepId: context.metadata.stepId,
+              testCaseId: context.metadata.testCaseId,
+              originalSelector: context.failedSelector,
+              healedSelector: result.selectedCandidate.element.cssPath || result.selectedCandidate.element.xpath,
+              success: true,
+              explanation: `LLM identified new selector: ${result.selectedCandidate.element.tag}`,
+              confidenceScore: result.selectedCandidate.confidence,
+              healingMethod: 'llm_semantic'
+            })
+          });
+        } finally {
+          clearTimeout(timeout);
+        }
       } catch (err: any) {
-        console.error('[LearningEngine] Failed to notify backend:', err.message);
+        healWarn('Learning', context.metadata, `Failed to notify backend: ${err.message}`);
       }
     }
 
@@ -58,6 +68,6 @@ export class LearningEngine {
   private async updateWeights(context: HealingContext, result: HealingResult): Promise<void> {
     // Abstract logic to adjust ranking weights or cache successful mappings
     // This allows the system to bypass LLM calls for identical future failures.
-    console.log(`[LearningEngine] Updating memory weights for successful target: ${result.selectedCandidate?.element.tag}`);
+    healLog('Learning', context.metadata, `Updating memory weights for successful target: ${result.selectedCandidate?.element.tag}`);
   }
 }

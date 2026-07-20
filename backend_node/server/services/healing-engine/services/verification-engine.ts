@@ -2,6 +2,7 @@ import type { Page } from 'playwright';
 import { DOMEngine } from '../core/dom-engine';
 import { HealingResult, HealingCandidate, SemanticSnapshot, HealingContext } from '../core/types';
 import { generateCompletion } from '../../../utils/ai';
+import { healLog, healWarn } from '../core/logger';
 
 export class VerificationEngine {
   private domEngine: DOMEngine;
@@ -101,7 +102,7 @@ Return a JSON object with: { "success": true/false, "reason": "brief explanation
         const userMessage = `Context: ${context.metadata.businessStory || context.metadata.stepId}`;
         
         try {
-            console.log('[VerificationEngine] Calling LLM to verify action outcome...');
+            healLog('Verify', context.metadata, 'Calling LLM to verify action outcome...');
             const responseText = await generateCompletion(systemPrompt, userMessage, true);
             const parsed = JSON.parse(responseText);
             if (parsed.success) {
@@ -109,7 +110,7 @@ Return a JSON object with: { "success": true/false, "reason": "brief explanation
                 verifiedMethod = 'LLM_VERIFIED';
             }
         } catch (err: any) {
-             console.warn('[VerificationEngine] LLM verification failed:', err.message);
+             healWarn('Verify', context.metadata, `LLM verification failed: ${err.message}`);
         }
       }
 
@@ -169,7 +170,7 @@ Does this element text conceptually match what we are likely trying to verify?
 Return a JSON object with: { "success": true/false, "reason": "brief explanation" }`;
         
         try {
-          console.log('[VerificationEngine] Calling LLM to verify assertion...');
+          healLog('Verify', context.metadata, 'Calling LLM to verify assertion...');
           const responseText = await generateCompletion(systemPrompt, "Evaluate the element text.", true);
           const parsed = JSON.parse(responseText);
           
@@ -181,7 +182,7 @@ Return a JSON object with: { "success": true/false, "reason": "brief explanation
             verifiedMethod = 'LLM_REJECTED_ASSERTION';
           }
         } catch (err: any) {
-           console.warn('[VerificationEngine] LLM verification failed, falling back to heuristics:', err.message);
+           healWarn('Verify', context.metadata, `LLM verification failed, falling back to heuristics: ${err.message}`);
            
            const productIndicators = ['wireless', 'headphone', 'speaker', 'earbud', 'audio'];
            const hasProductText = productIndicators.some(indicator => 
@@ -222,7 +223,7 @@ ${JSON.stringify(allElements.elements.map((el, i) => ({ index: i, text: el.text,
 Which element index best matches what we want to verify? Return a JSON object with: { "found": true/false, "index": 0 } (if found is true)`;
         
         try {
-           console.log('[VerificationEngine] Calling LLM to find better verification element...');
+           healLog('Verify', context.metadata, 'Calling LLM to find better verification element...');
            const responseTextSearch = await generateCompletion(systemPromptSearch, "Find the best element.", true);
            const parsedSearch = JSON.parse(responseTextSearch);
            
@@ -232,7 +233,7 @@ Which element index best matches what we want to verify? Return a JSON object wi
               candidate.element = allElements.elements[parsedSearch.index];
            }
         } catch(err: any) {
-           console.warn('[VerificationEngine] LLM search failed:', err.message);
+           healWarn('Verify', context.metadata, `LLM search failed: ${err.message}`);
         }
       }
       

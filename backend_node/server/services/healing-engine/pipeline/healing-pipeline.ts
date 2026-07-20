@@ -1,26 +1,36 @@
-import type { Page } from 'playwright';
+import type { Page, Locator } from 'playwright';
 import { ExecutionMetadata, HealingContext, HealingResult, ActionType } from '../core/types';
 import { IntentEngine } from '../core/intent-engine';
 import { DOMEngine } from '../core/dom-engine';
-import { RankingEngine } from '../core/ranking-engine';
 import { VerificationEngine } from '../services/verification-engine';
 import { LearningEngine } from '../services/learning-engine';
+import { HealingCircuitBreaker } from '../core/circuit-breaker';
+import { healLog, healWarn } from '../core/logger';
+
+type ActionExecutor = (locator: Locator, value?: string) => Promise<void>;
+
+const ACTION_EXECUTORS: Partial<Record<ActionType, ActionExecutor>> = {
+  CLICK: (locator) => locator.click({ timeout: 5000 }),
+  INPUT: (locator, value) => locator.fill(value || '', { timeout: 5000 }),
+  HOVER: (locator) => locator.hover({ timeout: 5000 }),
+  SELECT: async (locator, value) => { await locator.selectOption(value || '', { timeout: 5000 }); }
+};
 
 export class HealingPipeline {
   private intentEngine: IntentEngine;
   private domEngine: DOMEngine;
-  private rankingEngine: RankingEngine;
   private verificationEngine: VerificationEngine;
   private learningEngine: LearningEngine;
-  private healedSelectors: Set<string> = new Set(); // 🆕 Track healed selectors
+  private circuitBreaker: HealingCircuitBreaker;
+  private healedSelectors: Set<string> = new Set(); // Track healed selectors to avoid re-heal loops
   private consecutiveLooseMutations: number = 0;
 
   constructor() {
     this.intentEngine = new IntentEngine();
     this.domEngine = new DOMEngine();
-    this.rankingEngine = new RankingEngine();
     this.verificationEngine = new VerificationEngine();
     this.learningEngine = new LearningEngine();
+    this.circuitBreaker = new HealingCircuitBreaker();
   }
 
   public async heal(
@@ -30,10 +40,23 @@ export class HealingPipeline {
     action: string,
     actionValue?: string
   ): Promise<HealingResult> {
-    // 🆕 Check if we've already healed this selector in this run
+    const healingStartTime = Date.now();
+    const GLOBAL_TIMEOUT_MS = 30000;
+
+    // Circuit breaker: fail fast on a degenerate run without touching the DOM or any LLM.
+    const tripReason = this.circuitBreaker.checkOpen(metadata.runId);
+    if (tripReason) {
+      return {
+        success: false,
+        executionTimeMs: Date.now() - healingStartTime,
+        error: `circuit_open: ${tripReason}`
+      };
+    }
+
+    // Check if we've already healed this selector in this run
     const selectorKey = `${failedSelector}-${action}`;
     if (this.healedSelectors.has(selectorKey)) {
-      console.log(`[HealingPipeline] ⚠️ Selector ${failedSelector} already healed. Skipping to avoid loop.`);
+      healLog('Pipeline', metadata, `⚠️ Selector ${failedSelector} already healed. Skipping to avoid loop.`);
       return {
         success: false,
         executionTimeMs: 0,
@@ -41,10 +64,8 @@ export class HealingPipeline {
       };
     }
 
-    console.log(`[HealingPipeline] 🚀 Initiating healing for selector: ${failedSelector}`);
-    const healingStartTime = Date.now();
-    const GLOBAL_TIMEOUT_MS = 30000;
-    
+    healLog('Pipeline', metadata, `🚀 Initiating healing for selector: ${failedSelector}`);
+
     // Stage 1: Stabilization
     try {
       await page.waitForLoadState('networkidle', { timeout: 2000 });
@@ -62,34 +83,34 @@ export class HealingPipeline {
     try {
       // Stage 2: Understand Business Intent
       context.intent = await this.intentEngine.determineIntent(metadata, failedSelector, action, actionValue);
-      console.log(`[HealingPipeline] Inferred Intent: ${JSON.stringify(context.intent)}`);
+      healLog('Intent', metadata, `Inferred Intent: ${JSON.stringify(context.intent)}`);
 
       // Stage 3: Capture Semantic Snapshot
       context.snapshot = await this.domEngine.captureSnapshot(page, context.intent.targetType);
-      console.log(`[HealingPipeline] Captured ${context.snapshot.elements.length} interactive elements`);
+      healLog('DOM', metadata, `Captured ${context.snapshot.elements.length} interactive elements`);
 
       if (context.snapshot.elements.length === 0) {
         throw new Error('No interactive elements found on page.');
       }
 
-      // 🆕 Stage 3.5: Check Historical Cache Fallback
+      // Stage 3.5: Check Historical Cache Fallback
       let historicalSelector: string | null = null;
       try {
         const { default: db } = await import('../../../db/postgres');
         const run = await db.prepare('SELECT project_id FROM runs WHERE id = ?').get(metadata.runId) as any;
         if (run && run.project_id) {
           const cached = await db.prepare(`
-            SELECT healed_selector FROM healed_selectors_history 
+            SELECT healed_selector FROM healed_selectors_history
             WHERE project_id = ? AND original_selector = ? AND success_count > fail_count
             ORDER BY (success_count - fail_count) DESC, updated_at DESC
           `).get(run.project_id, failedSelector) as any;
           if (cached && cached.healed_selector) {
             historicalSelector = cached.healed_selector;
-            console.log(`[HealingPipeline] 🎯 Cache hit! Found historical selector: ${historicalSelector}`);
+            healLog('Cache', metadata, `🎯 Cache hit! Found historical selector: ${historicalSelector}`);
           }
         }
       } catch (cacheErr) {
-        console.warn(`[HealingPipeline] Could not check cache: ${cacheErr}`);
+        healWarn('Cache', metadata, `Could not check cache: ${cacheErr}`);
       }
 
       // We'll collect candidates to try: first the cache (if any), then LLM.
@@ -121,15 +142,15 @@ Based on the intent and the available elements, determine the top 3 best element
 Respond ONLY with a raw JSON array of 3 strings. Do not think step-by-step. Do not include verbose descriptions or commentary. Output maximum efficiency.
 ["xpath1", "xpath2", "xpath3"]`;
 
-        console.log(`[HealingPipeline] Calling LLM to dynamically generate healing selector candidates...`);
+        healLog('LLM', metadata, `Calling LLM to dynamically generate healing selector candidates...`);
         try {
           const { generateCompletion } = await import('../../../utils/ai');
           const responseText = await generateCompletion(systemPrompt, 'Generate the best xpath selector candidates.', true);
-          
+
           // Defensive JSON parsing to strip markdown
           let rawJson = responseText.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
           const parsed = JSON.parse(rawJson);
-          
+
           if (Array.isArray(parsed)) {
             parsed.forEach((item: any) => {
               if (typeof item === 'string') {
@@ -147,21 +168,22 @@ Respond ONLY with a raw JSON array of 3 strings. Do not think step-by-step. Do n
             selectorsToTry.push(parsed.suggestedXpath);
           }
         } catch (llmErr: any) {
-          console.warn(`[HealingPipeline] LLM generation failed or timed out: ${llmErr.message}`);
+          healWarn('LLM', metadata, `LLM generation failed or timed out: ${llmErr.message}`);
         }
       }
 
       if (selectorsToTry.length === 0) {
         // Fallback: If everything fails, try URL mutation matching fallback
-        console.log(`[HealingPipeline] No selectors found, falling back to URL mutation verification.`);
+        healLog('Pipeline', metadata, `No selectors found, falling back to URL mutation verification.`);
         const verificationResult = await this.verificationEngine.verifyAction(page, { element: {} as any, confidence: 1, scores: {} }, context);
         if (verificationResult.success) {
-           return verificationResult;
+          this.recordOutcome(metadata, context, verificationResult, healingStartTime);
+          return verificationResult;
         }
         throw new Error('LLM failed to generate a valid selector and no cache found.');
       }
 
-      console.log(`[HealingPipeline] Running parallel pre-flight checks for ${selectorsToTry.length} candidates...`);
+      healLog('Verify', metadata, `Running parallel pre-flight checks for ${selectorsToTry.length} candidates...`);
       const preFlightResults = await Promise.all(
         selectorsToTry.map(async (xpath) => {
           try {
@@ -173,7 +195,7 @@ Respond ONLY with a raw JSON array of 3 strings. Do not think step-by-step. Do n
         })
       );
       const validSelectors = preFlightResults.filter(r => r.passes).map(r => r.xpath);
-      console.log(`[HealingPipeline] ${validSelectors.length}/${selectorsToTry.length} candidates passed pre-flight check.`);
+      healLog('Verify', metadata, `${validSelectors.length}/${selectorsToTry.length} candidates passed pre-flight check.`);
 
       for (const xpath of validSelectors) {
         // Global timeout check
@@ -183,85 +205,81 @@ Respond ONLY with a raw JSON array of 3 strings. Do not think step-by-step. Do n
         }
 
         // Strict Verification Validation: discarding irrelevant domains
-        const candidateElement = context.snapshot.elements.find((el: any) => el.xpath === xpath) 
+        const candidateElement = context.snapshot.elements.find((el: any) => el.xpath === xpath)
           || { xpath: xpath, tag: 'unknown', text: 'Generated/Cached', innerText: '', cssPath: '' };
 
         if (context.intent.targetType) {
-            const intentLower = context.intent.targetType.toLowerCase();
-            const textLower = (candidateElement.innerText || candidateElement.text || '').toLowerCase();
-            
-            const unrelatedRegex = /fitness|language|sports|travel/i;
-            if (intentLower.includes('electronic') && unrelatedRegex.test(textLower)) {
-                console.log(`[HealingPipeline] 🚫 Candidate rejected by strict intent regex (Intent: ${intentLower}, Text: ${textLower})`);
-                continue;
-            }
+          const intentLower = context.intent.targetType.toLowerCase();
+          const textLower = (candidateElement.innerText || candidateElement.text || '').toLowerCase();
+
+          const unrelatedRegex = /fitness|language|sports|travel/i;
+          if (intentLower.includes('electronic') && unrelatedRegex.test(textLower)) {
+            healLog('Verify', metadata, `🚫 Candidate rejected by strict intent regex (Intent: ${intentLower}, Text: ${textLower})`);
+            continue;
+          }
         }
-          
+
         const candidate: any = {
-            element: candidateElement,
-            confidence: 0.95,
-            scores: { roleMatch: 1 } // Bypass heuristic scores
+          element: candidateElement,
+          confidence: 0.95,
+          scores: { roleMatch: 1 } // Bypass heuristic scores
         };
 
         try {
           const locator = page.locator(`xpath=${xpath}`).first();
-          
-          if (context.intent.action === 'VERIFY') {
-              const exists = await locator.count() > 0;
-              const isVisible = await locator.isVisible().catch(() => false);
-              
-              if (exists && isVisible) {
-                  const verificationResult = await this.verificationEngine.verifyAction(page, candidate, context);
-                  if (verificationResult.success) {
-                      this.healedSelectors.add(selectorKey);
-                      await this.learningEngine.recordAttempt(context, verificationResult);
-                      return verificationResult;
-                  }
-              }
-          } else {
-              // Execute Action
-              if (context.intent.action === 'CLICK') {
-                await locator.click({ timeout: 5000 });
-              } else if (context.intent.action === 'INPUT') {
-                await locator.fill(actionValue || '', { timeout: 5000 });
-              } else if (context.intent.action === 'HOVER') {
-                await locator.hover({ timeout: 5000 });
-              } else if (context.intent.action === 'SELECT') {
-                await locator.selectOption(actionValue || '', { timeout: 5000 });
-              }
 
+          if (context.intent.action === 'VERIFY') {
+            const exists = await locator.count() > 0;
+            const isVisible = await locator.isVisible().catch(() => false);
+
+            if (exists && isVisible) {
               const verificationResult = await this.verificationEngine.verifyAction(page, candidate, context);
               if (verificationResult.success) {
-                if (verificationResult.verifiedMethod?.includes('URL_MUTATION')) {
-                  this.consecutiveLooseMutations++;
-                  if (this.consecutiveLooseMutations >= 3) {
-                    const { StateDerailmentException } = await import('../core/types');
-                    throw new StateDerailmentException('State derailed: 3 consecutive loose URL mutations detected.');
-                  }
-                } else {
-                  this.consecutiveLooseMutations = 0;
-                }
-                console.log(`[HealingPipeline] Healing SUCCESS via ${verificationResult.verifiedMethod}`);
                 this.healedSelectors.add(selectorKey);
-                await this.learningEngine.recordAttempt(context, verificationResult);
+                this.recordOutcome(metadata, context, verificationResult, healingStartTime);
                 return verificationResult;
-              } else {
-                console.log(`[HealingPipeline] Verification FAILED for selector ${xpath}.`);
               }
+            }
+          } else {
+            // Execute Action via the strategy map
+            const executor = ACTION_EXECUTORS[context.intent.action];
+            if (executor) {
+              await executor(locator, actionValue);
+            }
+
+            const verificationResult = await this.verificationEngine.verifyAction(page, candidate, context);
+            if (verificationResult.success) {
+              if (verificationResult.verifiedMethod?.includes('URL_MUTATION')) {
+                this.consecutiveLooseMutations++;
+                if (this.consecutiveLooseMutations >= 3) {
+                  const { StateDerailmentException } = await import('../core/types');
+                  throw new StateDerailmentException('State derailed: 3 consecutive loose URL mutations detected.');
+                }
+              } else {
+                this.consecutiveLooseMutations = 0;
+              }
+              healLog('Success', metadata, `Healing SUCCESS via ${verificationResult.verifiedMethod}`);
+              this.healedSelectors.add(selectorKey);
+              this.recordOutcome(metadata, context, verificationResult, healingStartTime);
+              return verificationResult;
+            } else {
+              healLog('Verify', metadata, `Verification FAILED for selector ${xpath}.`);
+            }
           }
         } catch (execError: any) {
-          console.log(`[HealingPipeline] Execution error for selector ${xpath}: ${execError.message}`);
-          
+          healLog('Failure', metadata, `Execution error for selector ${xpath}: ${execError.message}`);
+
           const errMsg = execError.message.toLowerCase();
           if (errMsg.includes('not an <input>') || errMsg.includes('not visible') || errMsg.includes('role') || errMsg.includes('intercepted') || errMsg.includes('not checkable')) {
-            console.log(`[HealingPipeline] Hard Guard triggered: Structural mismatch detected. Fast failing candidate.`);
+            healLog('Verify', metadata, `Hard Guard triggered: Structural mismatch detected. Fast failing candidate.`);
             continue; // Skip fallback verify
           }
 
           // Fallback to basic URL mutation verify if element execution failed but maybe it triggered a navigation anyway?
-          const fallbackVerify = await this.verificationEngine.verifyAction(page, candidate, context).catch(() => ({ success: false }));
+          const fallbackVerify = await this.verificationEngine.verifyAction(page, candidate, context).catch(() => ({ success: false } as HealingResult));
           if (fallbackVerify.success) {
-            console.log(`[HealingPipeline] Execution failed but URL mutation verified success anyway!`);
+            healLog('Success', metadata, `Execution failed but URL mutation verified success anyway!`);
+            this.recordOutcome(metadata, context, fallbackVerify, healingStartTime);
             return fallbackVerify;
           }
         }
@@ -272,15 +290,23 @@ Respond ONLY with a raw JSON array of 3 strings. Do not think step-by-step. Do n
     } catch (pipelineError: any) {
       const finalResult: HealingResult = {
         success: false,
-        executionTimeMs: 0,
+        executionTimeMs: Date.now() - healingStartTime,
         error: pipelineError.message
       };
-      await this.learningEngine.recordAttempt(context, finalResult);
+      this.recordOutcome(metadata, context, finalResult, healingStartTime);
       return finalResult;
     }
   }
 
-  // 🆕 Reset the healed selectors cache (call between test runs)
+  private recordOutcome(metadata: ExecutionMetadata, context: HealingContext, result: HealingResult, healingStartTime: number): void {
+    this.circuitBreaker.recordAttempt(result.success, Date.now() - healingStartTime);
+    // Fire-and-forget; a learning-engine failure must never fail the healing attempt itself.
+    this.learningEngine.recordAttempt(context, result).catch((err) => {
+      healWarn('Learning', metadata, `recordAttempt failed: ${err.message}`);
+    });
+  }
+
+  // Reset the healed selectors cache (call between test runs, if a pipeline instance is ever reused)
   public resetHealingCache(): void {
     this.healedSelectors.clear();
     this.consecutiveLooseMutations = 0;
