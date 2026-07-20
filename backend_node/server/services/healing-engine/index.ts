@@ -1,5 +1,20 @@
-import { HealingPipeline } from './pipeline/healing-pipeline';
+import type { HealingPipeline as HealingPipelineType } from './pipeline/healing-pipeline';
 import { ExecutionMetadata } from './core/types';
+import { healLog, healWarn, healError } from './core/logger';
+
+// One Playwright spec file = one child process (see executor.ts), so a module-level
+// singleton is naturally scoped to a single run/test session. Reusing it across every
+// executeActionWithHealing() call in that process lets the loop-guard and state-derailment
+// counters inside HealingPipeline actually persist across steps, as they were designed to.
+let pipelineInstance: HealingPipelineType | null = null;
+async function getPipeline(): Promise<HealingPipelineType> {
+  if (!pipelineInstance) {
+    const { HealingPipeline } = await import('./pipeline/healing-pipeline');
+    pipelineInstance = new HealingPipeline();
+  }
+  // Non-null: the block above always assigns it before this line is reached.
+  return pipelineInstance!;
+}
 
 export async function executeActionWithHealing(
   page: any,
@@ -19,6 +34,7 @@ export async function executeActionWithHealing(
   let value = '';
   let stepDescription = '';
   let executionHistory: any[] = [];
+  let semanticIntent: string | undefined = undefined;
 
   if (optionsOrId && typeof optionsOrId === 'object') {
     runId = optionsOrId.runId;
@@ -30,6 +46,7 @@ export async function executeActionWithHealing(
     value = optionsOrId.value || '';
     stepDescription = optionsOrId.stepDescription || '';
     executionHistory = optionsOrId.executionHistory || [];
+    semanticIntent = optionsOrId.semanticIntent;
   } else if (typeof optionsOrId === 'string') {
     if (typeof arg2 === 'number') {
       testCaseId = optionsOrId;
@@ -45,46 +62,52 @@ export async function executeActionWithHealing(
       value = arg4 || '';
       runId = arg5 || 'local';
     }
+    // semanticIntent remains undefined in this branch
   }
+
+  const logCtx = { runId, stepId: stepId || String(stepIndex ?? '') };
 
   try {
     const locator = page.locator(originalSelector).first();
     await locator.waitFor({ state: 'visible', timeout: 5000 });
-    
+
     if (actionType === 'click') {
       await locator.click({ timeout: 5000 });
     } else if (actionType === 'type') {
       await locator.fill(value, { timeout: 5000 });
     }
-    console.log(`[Healing:Success] Original action succeeded on ${originalSelector}`);
+    healLog('Success', logCtx, `Original action succeeded on ${originalSelector}`);
     return;
   } catch (error: any) {
-    console.error(`[Healing:Trigger] Action failed on ${originalSelector}. Escalating to Pure AI Self-Healing Engine...`);
-    
+    healError('Trigger', logCtx, `Action failed on ${originalSelector}. Escalating to Pure AI Self-Healing Engine...`);
+
     try {
-      const { HealingPipeline } = await import('./pipeline/healing-pipeline');
-      const pipeline = new HealingPipeline();
+      const pipeline = await getPipeline();
       const metadata: ExecutionMetadata = {
         projectId: 'unisys',
         runId: runId || 'local',
         testCaseId: testCaseId || 'unknown',
         stepId: stepId || String(stepIndex || 'unknown'),
         previousSteps: executionHistory || [],
-        businessStory: stepDescription || 'Fallback recovery'
+        businessStory: stepDescription || 'Fallback recovery',
+        semanticIntent: semanticIntent
       };
-      
+
       const healingResult = await pipeline.heal(page, metadata, originalSelector, actionType, value);
-      
+
       if (healingResult.success) {
-        console.log('[Healing:Recovery] Generic Healing Pipeline succeeded!');
+        healLog('Success', logCtx, 'Generic Healing Pipeline succeeded!');
         return;
       } else {
         throw new Error(`AI Healing Failed: ${healingResult.error || 'No viable candidates found'}`);
       }
     } catch (pipelineError: any) {
       if (pipelineError.name === 'HealingTimeoutException' || (pipelineError.message && pipelineError.message.includes('HealingTimeoutException'))) {
-        console.warn(`[Healing:Abort] ⚠️ Global time budget exhausted (30s). Aborting to prevent Playwright hang.`);
-        return; // Fail gracefully
+        // Previously this returned gracefully, silently marking the step as passed even though
+        // nothing was verified. That masked real regressions as "healing timed out, moved on."
+        // A time-budget-exhausted healing attempt is a genuine failure and must fail the step.
+        healError('Abort', logCtx, `⚠️ Global time budget exhausted (30s).`);
+        throw new Error(`Healing aborted: time budget exceeded for selector ${originalSelector}`);
       }
       throw pipelineError;
     }

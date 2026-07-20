@@ -1,5 +1,6 @@
 import { BusinessIntent, ExecutionMetadata, ActionType } from './types';
 import { generateCompletion } from '../../../utils/ai';
+import { healLog, healWarn } from './logger';
 
 export class IntentEngine {
   /**
@@ -31,13 +32,13 @@ Failed Selector: ${failedSelector}
 Test Context / Step Description: ${metadata.stepId}
 Overall Business Story: ${metadata.businessStory || 'none'}`;
 
-      console.log('[IntentEngine] Calling LLM to infer intent...');
+      healLog('Intent', metadata, 'Calling LLM to infer intent...');
       const responseText = await generateCompletion(systemPrompt, userMessage, true);
       const parsed = JSON.parse(responseText);
       if (parsed.targetType) targetType = parsed.targetType;
       if (parsed.expectedOutcome) expectedOutcome = parsed.expectedOutcome;
     } catch (err: any) {
-      console.warn('[IntentEngine] LLM intent inference failed, falling back to heuristics:', err.message);
+      healWarn('Intent', metadata, `LLM intent inference failed, falling back to heuristics: ${err.message}`);
       targetType = this.inferTargetTypeFromContext(failedSelector, metadata);
     }
     
