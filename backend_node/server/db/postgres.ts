@@ -93,6 +93,37 @@ async function initSchema() {
       ALTER TABLE runs ADD COLUMN IF NOT EXISTS summary_json TEXT;
     `).catch(() => {});
 
+    // Older deployments created `projects` with only (id, name, url, created_at) before
+    // description/application_url/etc. were added to the schema below. CREATE TABLE IF NOT
+    // EXISTS is a no-op against an existing table, so patch it forward here instead.
+    await db.exec(`
+      ALTER TABLE projects ADD COLUMN IF NOT EXISTS description TEXT;
+      ALTER TABLE projects ADD COLUMN IF NOT EXISTS application_url VARCHAR(500);
+      ALTER TABLE projects ADD COLUMN IF NOT EXISTS environment VARCHAR(50);
+      ALTER TABLE projects ADD COLUMN IF NOT EXISTS browsers JSONB;
+      ALTER TABLE projects ADD COLUMN IF NOT EXISTS viewport JSONB;
+      ALTER TABLE projects ADD COLUMN IF NOT EXISTS tags JSONB;
+      ALTER TABLE projects ADD COLUMN IF NOT EXISTS owner VARCHAR(255);
+      ALTER TABLE projects ADD COLUMN IF NOT EXISTS team VARCHAR(255);
+      ALTER TABLE projects ADD COLUMN IF NOT EXISTS repository VARCHAR(500);
+      ALTER TABLE projects ADD COLUMN IF NOT EXISTS notes TEXT;
+      ALTER TABLE projects ADD COLUMN IF NOT EXISTS discovery_model_json TEXT;
+      ALTER TABLE projects ADD COLUMN IF NOT EXISTS updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP;
+    `).catch(() => {});
+
+    // Backfill application_url from the legacy `url` column where it exists, so pre-existing
+    // rows keep working with code that now reads application_url. Also drop the legacy
+    // column's NOT NULL constraint, since current inserts only populate application_url.
+    await db.exec(`
+      DO $$
+      BEGIN
+        IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='projects' AND column_name='url') THEN
+          UPDATE projects SET application_url = url WHERE application_url IS NULL AND url IS NOT NULL;
+          ALTER TABLE projects ALTER COLUMN url DROP NOT NULL;
+        END IF;
+      END $$;
+    `).catch(() => {});
+
     await db.exec(`
       -- Clean up old tables if we want a fresh start, or we can just leave this as IF NOT EXISTS
       -- But the spec says "Migrations run cleanly against an empty DB", so we use IF NOT EXISTS.
