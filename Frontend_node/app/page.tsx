@@ -61,7 +61,7 @@ export default function LandingPage() {
     },
     {
       title: "4. Self-Healing Execution",
-      desc: "Execute your test suite. If an element locator fails due to UI changes, our dual-tier engine invokes local similarity metrics and NVIDIA live LLM fallback to heal the step and resume execution.",
+      desc: "Execute your test suite. If an element locator fails due to UI changes, our dual-tier engine invokes local similarity metrics and a live LLM fallback to heal the step and resume execution.",
       icon: PlayCircle,
       badge: "Automated Runner",
       preview: (

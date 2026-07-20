@@ -12,7 +12,7 @@ To bridge the gap between software requirements and executable test coverage by 
 - Web Framework: Express 5
 - Database: PostgreSQL (pg)
 - Browser Automation: Playwright MCP (@playwright/mcp)
-- LLM Integration: Ollama (Qwen 2.5) via OpenAI-compatible API with NVIDIA fallback
+- LLM Integration: Ollama (Qwen3 4B) via OpenAI-compatible API
 - ML Risk Scoring: ONNX Runtime Node (RandomForest model)
 - Real-time Streaming: WebSockets (ws)
 - Security: Helmet, CORS, express-rate-limit
@@ -127,14 +127,14 @@ PostgreSQL database with the following key tables:
 ### Configuration
 - **Environment variables**: Managed via `.env` file with `.env.example` template
 - **Database configuration**: PostgreSQL connection parameters
-- **LLM configuration**: NVIDIA API keys, Ollama host and model settings
+- **LLM configuration**: Ollama host and model settings
 - **Service ports**: HTTP (8000) and WebSocket (8001) ports configurable
 - **Feature flags**: Environment-based toggles for experimental features
 
 ### Dependency Injection
 - **Service instantiation**: Services instantiated as singletons where appropriate
 - **Database connection**: Shared PostgresBridge instance throughout application
-- **LLM client**: Shared AI utility for NVIDIA/Ollama fallback logic
+- **LLM client**: Shared AI utility wrapping the local Ollama model
 - **Healing pipeline**: Singleton healing engine instance reused across healings
 
 ### Error Handling
