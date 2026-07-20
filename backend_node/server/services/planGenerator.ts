@@ -67,7 +67,9 @@ const StepSchema = z.object({
   target_selector: z.string().nullable().optional(),
   value: z.string().nullable().optional(),
   assertion: z.string().nullable().optional(),
-  fallback_selectors: z.array(z.string()).optional()
+  fallback_selectors: z.array(z.string()).optional(),
+  // NEW: semanticIntent field
+  semanticIntent: z.string().optional()
 });
 
 const FlowSchema = z.object({
@@ -102,6 +104,9 @@ export async function generateVisualFlow(
           generateFallbackSelectors(step.target_selector)
       }));
       
+      // NEW: Add semantic intent to each step
+      validated.steps = addSemanticIntentToSteps(validated.steps, discoveryModel);
+      
       console.log(`[FlowGenerator] Successfully generated flow with ${validated.steps.length} steps`);
       return validated;
       
@@ -119,7 +124,10 @@ export async function generateVisualFlow(
   
   // All retries failed - use fallback
   console.warn('[FlowGenerator] All retries failed, using fallback flow');
-  return generateFallbackFlow(testCase, url);
+  const fallbackFlow = generateFallbackFlow(testCase, url);
+  // Add semantic intent to fallback flow steps
+  fallbackFlow.steps = addSemanticIntentToSteps(fallbackFlow.steps, discoveryModel);
+  return fallbackFlow;
 }
 
 function generateFallbackSelectors(primarySelector?: string | null): string[] {
@@ -198,6 +206,122 @@ function generateFallbackFlow(testCase: any, url: string) {
   };
 }
 
+/**
+ * Adds semanticIntent to each step based on step details and discovery model.
+ * @param steps Array of step objects
+ * @param discoveryModel The discovery model containing element information
+ * @returns Steps with semanticIntent added
+ */
+function addSemanticIntentToSteps(steps: any[], discoveryModel: any): any[] {
+  // If no discovery model, we cannot generate meaningful semantic intent
+  if (!discoveryModel || !discoveryModel.elements) {
+    return steps.map(step => ({
+      ...step,
+      semanticIntent: step.semanticIntent || `${step.block_type} action` // fallback
+    }));
+  }
+
+  // Create a map of elements by selector for quick lookup
+  const elementMap = new Map<string, any>();
+  discoveryModel.elements.forEach((el: any) => {
+    // Store by multiple selector types for lookup
+    if (el.id) {
+      elementMap.set(`#${el.id}`, el);
+    }
+    if (el.testId) {
+      elementMap.set(`[data-testid="${el.testId}"]`, el);
+      elementMap.set(`[data-test="${el.testId}"]`, el);
+    }
+    // We could add more selectors, but for simplicity, we'll use the ones above
+  });
+
+  return steps.map(step => {
+    // If semanticIntent already exists (e.g., from LLM), keep it
+    if (step.semanticIntent) {
+      return step;
+    }
+
+    // Only add semanticIntent to actionable steps
+    if (!['click', 'type', 'verify'].includes(step.block_type)) {
+      return {
+        ...step,
+        semanticIntent: `${step.block_type} action` // generic fallback
+      };
+    }
+
+    // Try to find the element in the discovery model
+    const targetSelector = step.target_selector;
+    let element: any = null;
+    if (targetSelector) {
+      // Try exact match first
+      element = elementMap.get(targetSelector);
+      
+      // If not found, try to find by partial match (simplified)
+      if (!element) {
+        for (const [selector, el] of elementMap.entries()) {
+          if (targetSelector.includes(selector) || selector.includes(targetSelector)) {
+            element = el;
+            break;
+          }
+        }
+      }
+    }
+
+    let semanticIntent = '';
+    if (element) {
+      // Build semantic intent based on element properties
+      const parts: string[] = [];
+      
+      // Add role or tag
+      if (element.role) {
+        parts.push(element.role);
+      } else if (element.tag) {
+        parts.push(element.tag);
+      }
+      
+      // Add text, label, placeholder, etc.
+      if (element.text && element.text.trim() !== '') {
+        parts.push(`with text "${element.text.trim()}"`);
+      } else if (element.placeholder) {
+        parts.push(`with placeholder "${element.placeholder}"`);
+      } else if (element.ariaLabel) {
+        parts.push(`with aria-label "${element.ariaLabel}"`);
+      } else if (element.label) {
+        parts.push(`with label "${element.label}"`);
+      }
+      
+      if (parts.length > 0) {
+        semanticIntent = parts.join(' ');
+      } else {
+        semanticIntent = `${element.tag || 'element'}`;
+      }
+    } else {
+      // Fallback: try to infer from step description or target selector
+      if (step.description) {
+        // Use description if it seems relevant
+        const desc = step.description.toLowerCase();
+        if (desc.includes('click') || desc.includes('press') || desc.includes('tap')) {
+          // Extract potential element name from description
+          // This is very simplistic
+          semanticIntent = `element from description: "${step.description}"`;
+        } else {
+          semanticIntent = step.description;
+        }
+      } else if (targetSelector) {
+        semanticIntent = `element matching selector "${targetSelector}"`;
+      } else {
+        semanticIntent = `${step.block_type} action`;
+      }
+    }
+
+    return {
+      ...step,
+      semanticIntent
+    };
+  });
+}
+
 function sleep(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
+

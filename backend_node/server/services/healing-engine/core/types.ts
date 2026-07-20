@@ -59,6 +59,8 @@ export interface ExecutionMetadata {
   stepId: string;
   previousSteps: string[];
   businessStory: string;
+  // NEW: semantic intent for the step
+  semanticIntent?: string;
 }
 
 export interface HealingContext {
@@ -97,3 +99,4 @@ export interface HealingResult {
   executionTimeMs: number;
   error?: string;
 }
+
