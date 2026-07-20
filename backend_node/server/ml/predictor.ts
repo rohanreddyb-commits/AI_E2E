@@ -4,17 +4,31 @@ import { fileURLToPath } from 'url';
 import { ElementFeatures, RiskPrediction } from '../models/types.js';
 
 let session: ort.InferenceSession | null = null;
+let modelLoadAttempted = false;
+let modelAvailable = false;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 /**
- * Loads the ONNX model session.
+ * Loads the ONNX model session. If no trained model is present (e.g. a fresh checkout
+ * without server/ml/model/risk_model.onnx committed/generated), risk scoring falls back
+ * to a deterministic heuristic instead of hard-failing discovery.
  */
 export async function loadModel(): Promise<void> {
-  if (session) return;
+  if (modelLoadAttempted) return;
+  modelLoadAttempted = true;
   const onnxPath = path.resolve(__dirname, './model/risk_model.onnx');
-  session = await ort.InferenceSession.create(onnxPath);
+  try {
+    session = await ort.InferenceSession.create(onnxPath);
+    modelAvailable = true;
+  } catch (err: any) {
+    console.warn(
+      `[Predictor] No ONNX risk model found at ${onnxPath} (${err.message}). ` +
+      `Falling back to heuristic risk scoring until a trained model is provided.`
+    );
+    modelAvailable = false;
+  }
 }
 
 /**
@@ -42,6 +56,27 @@ function softmax(arr: number[]): number[] {
 }
 
 /**
+ * Heuristic fallback used when no trained ONNX model is available: interactive elements
+ * (buttons, links, inputs, etc. - features[9] from featureExtractor.ts) are scored as
+ * higher risk of breaking a test than static/decorative elements.
+ */
+function heuristicPredict(elements: ElementFeatures[]): RiskPrediction[] {
+  return elements.map((el) => {
+    const isInteractive = el.features[9] === 1;
+    const riskScore = isInteractive ? 0.5 : 0.2;
+    const priority: 'high' | 'medium' | 'low' = isInteractive ? 'medium' : 'low';
+    return {
+      id: el.id,
+      tagName: el.tagName,
+      role: el.role,
+      text: el.text,
+      riskScore,
+      priority,
+    };
+  });
+}
+
+/**
  * Performs risk inference on elements and returns predictions.
  */
 export async function predictRisk(elements: ElementFeatures[]): Promise<RiskPrediction[]> {
@@ -49,12 +84,16 @@ export async function predictRisk(elements: ElementFeatures[]): Promise<RiskPred
     return [];
   }
 
-  if (!session) {
+  if (!modelLoadAttempted) {
     await loadModel();
   }
 
+  if (!modelAvailable || !session) {
+    return heuristicPredict(elements);
+  }
+
   const inputTensor = new ort.Tensor('float32', flattenFeatures(elements), [elements.length, 10]);
-  const results = await session!.run({ input: inputTensor });
+  const results = await session.run({ input: inputTensor });
 
   const probsTensor = results.probabilities;
   const predictions: RiskPrediction[] = [];
