@@ -232,6 +232,17 @@ async function initSchema() {
         network_logs_path TEXT
       );
 
+      CREATE TABLE IF NOT EXISTS bug_reports (
+        id TEXT PRIMARY KEY,
+        run_id TEXT REFERENCES runs(id) ON DELETE CASCADE,
+        test_name TEXT,
+        root_cause TEXT,
+        steps TEXT,
+        fix TEXT,
+        screenshot_path TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+
       CREATE TABLE IF NOT EXISTS consolidated_reports (
         id TEXT PRIMARY KEY,
         run_id TEXT REFERENCES runs(id) ON DELETE CASCADE,

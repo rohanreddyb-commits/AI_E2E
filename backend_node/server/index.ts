@@ -41,8 +41,32 @@ app.use('/api', reportsRouter);
 app.use('/api', healthRouter);
 
 // Serve static reports/screenshots/videos from the reports directory
+// with proper CORS + Content-Type headers for video streaming/playback
 const reportsDir = path.resolve(__dirname, '../reports');
-app.use('/reports', express.static(reportsDir));
+app.use('/reports', (req: express.Request, res: express.Response, next: express.NextFunction) => {
+  // Explicitly allow the frontend origin so the browser can load media
+  const allowedOrigin = process.env.FRONTEND_URL || 'http://localhost:3000';
+  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Access-Control-Allow-Headers', 'Range, Content-Type');
+  res.setHeader('Access-Control-Expose-Headers', 'Content-Range, Content-Length, Accept-Ranges');
+  // Allow byte-range requests so the HTML5 <video> element can seek/stream
+  res.setHeader('Accept-Ranges', 'bytes');
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(200);
+  }
+  next();
+}, express.static(reportsDir, {
+  setHeaders(res, filePath) {
+    if (filePath.endsWith('.webm')) {
+      res.setHeader('Content-Type', 'video/webm');
+    } else if (filePath.endsWith('.mp4')) {
+      res.setHeader('Content-Type', 'video/mp4');
+    } else if (filePath.endsWith('.png') || filePath.endsWith('.jpg')) {
+      res.setHeader('Content-Type', filePath.endsWith('.png') ? 'image/png' : 'image/jpeg');
+    }
+  }
+}));
 
 // Global Express error handler
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {

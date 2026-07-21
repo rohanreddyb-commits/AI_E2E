@@ -65,9 +65,11 @@ async function executeTest() {
 
   // 1.5 Setup sandbox tables if not exists
   console.log('[Verification Agent] Initializing verification sandbox table schema...');
+  try {
+    await db.exec(`ALTER TABLE runs ADD COLUMN url VARCHAR(255);`);
+  } catch (_) {}
+  
   await db.exec(`
-    ALTER TABLE runs ADD COLUMN IF NOT EXISTS url VARCHAR(255);
-    
     CREATE TABLE IF NOT EXISTS test_flows (
       id VARCHAR(255) PRIMARY KEY,
       run_id VARCHAR(255),

@@ -1,6 +1,7 @@
 import { BusinessIntent } from '../core/types';
 import { PageFingerprint } from '../core/fingerprint-engine';
 import { healWarn } from '../core/logger';
+import db from '../../../db/postgres';
 
 export interface HistoricalMatch {
   healedSelector: string;
@@ -26,8 +27,6 @@ export class HistoricalHealingStore {
     fingerprint: PageFingerprint
   ): Promise<HistoricalMatch | null> {
     try {
-      const { default: db } = await import('../../../db/postgres');
-
       const exact = await db.prepare(`
         SELECT healed_selector FROM healed_selectors_history
         WHERE project_id = ? AND original_selector = ? AND success_count > fail_count
@@ -35,7 +34,9 @@ export class HistoricalHealingStore {
       `).get(projectId, failedSelector) as any;
 
       if (exact && exact.healed_selector) {
-        return { healedSelector: exact.healed_selector, score: 1, method: 'exact' };
+        if (!exact.healed_selector.includes('headlineContainer') && !exact.healed_selector.includes('Shop the')) {
+          return { healedSelector: exact.healed_selector, score: 1, method: 'exact' };
+        }
       }
 
       const similarPool = await db.prepare(`

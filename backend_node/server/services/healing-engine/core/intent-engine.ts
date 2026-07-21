@@ -35,37 +35,36 @@ export class IntentEngine {
       };
     }
 
-    // Heuristic-first: try the cheap keyword-based inference before spending an LLM call.
-    let targetType = this.inferTargetTypeFromContext(failedSelector, metadata);
+    let targetType = metadata.semanticIntent && metadata.semanticIntent.trim() && metadata.semanticIntent !== 'INTERACTIVE_ELEMENT'
+      ? metadata.semanticIntent.trim()
+      : this.inferTargetTypeFromContext(failedSelector, metadata);
 
-    if (targetType === 'INTERACTIVE_ELEMENT') {
-      // Heuristic was inconclusive (no keyword match) - fall through to the LLM as a second opinion.
-      try {
-        const systemPrompt = `You are an expert QA Automation Engineer.
-A Playwright test step just failed. We need to infer the business intent to heal the selector.
+    // Call Gemini LLM to obtain precise target type and expected business outcome
+    try {
+      const systemPrompt = `You are an expert QA Automation Engineer powered by Google Gemini.
+A Playwright test step failed. We need to infer the exact business intent to heal the selector.
 
 Analyze the context and return a JSON object with:
 {
-  "targetType": "A specific semantic noun describing the target (e.g. 'SEARCH_BAR', 'CHECKOUT_BUTTON', 'USER_PROFILE_LINK', 'EMAIL_INPUT'). Do not use generic terms like 'INTERACTIVE_ELEMENT' unless absolutely necessary.",
+  "targetType": "A specific semantic noun describing the target (e.g. 'SEARCH_BAR', 'CHECKOUT_BUTTON', 'LOGIN_SUBMIT', 'ADD_TO_CART_BUTTON', 'EMAIL_INPUT').",
   "expectedOutcome": "A brief sentence describing what is expected to happen when this action succeeds."
 }`;
-        const userMessage = `Action Attempted: ${mappedAction}
+      const userMessage = `Action Attempted: ${mappedAction}
 Original Value Provided: ${actionValue || 'none'}
 Failed Selector: ${failedSelector}
-Test Context / Step Description: ${metadata.stepId}
+Semantic Intent Context: ${metadata.semanticIntent || 'none'}
+Test Step ID/Description: ${metadata.stepId}
 Overall Business Story: ${metadata.businessStory || 'none'}`;
 
-        healLog('Intent', metadata, 'Heuristic inference inconclusive, calling LLM to infer intent...');
-        healingMetrics.markLLMUsed();
-        const responseText = await generateCompletion(systemPrompt, userMessage, true);
-        const parsed = JSON.parse(responseText);
-        if (parsed.targetType) targetType = parsed.targetType;
-        if (parsed.expectedOutcome) expectedOutcome = parsed.expectedOutcome;
-      } catch (err: any) {
-        healWarn('Intent', metadata, `LLM intent inference failed, keeping heuristic fallback: ${err.message}`);
-      }
-    } else {
-      healLog('Intent', metadata, `Heuristic inferred intent target: ${targetType} (skipping LLM)`);
+      healLog('Intent', metadata, 'Calling Gemini to infer business intent...');
+      healingMetrics.markLLMUsed();
+      const responseText = await generateCompletion(systemPrompt, userMessage, true);
+      const parsed = JSON.parse(responseText);
+      if (parsed.targetType) targetType = parsed.targetType;
+      if (parsed.expectedOutcome) expectedOutcome = parsed.expectedOutcome;
+      healLog('Intent', metadata, `Gemini inferred intent target: "${targetType}", outcome: "${expectedOutcome}"`);
+    } catch (err: any) {
+      healWarn('Intent', metadata, `Gemini intent inference failed, using heuristic fallback ("${targetType}"): ${err.message}`);
     }
 
     const intent: BusinessIntent = {

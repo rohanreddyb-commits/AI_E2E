@@ -6,7 +6,8 @@ import { z } from 'zod';
 // Rate limiting configuration
 export const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // 100 requests per window
+  max: process.env.NODE_ENV === 'production' ? 1000 : 10000,
+  skip: (req) => process.env.NODE_ENV !== 'production', // Disable rate limiting in local development / testing
   message: {
     error: 'Too many requests, please try again later.',
     retryAfter: 900 // seconds
@@ -17,7 +18,8 @@ export const apiLimiter = rateLimit({
 
 export const healLimiter = rateLimit({
   windowMs: 60 * 60 * 1000, // 1 hour
-  max: 50, // 50 healing requests per hour
+  max: process.env.NODE_ENV === 'production' ? 100 : 1000,
+  skip: (req) => process.env.NODE_ENV !== 'production',
   message: {
     error: 'Healing request limit exceeded. Please try again later.'
   }

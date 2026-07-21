@@ -120,9 +120,9 @@ export class VerificationEngine {
         verifiedMethod = 'ACTION_COMPLETED_NO_ERROR';
       }
 
-      // 5. LLM Verification - last resort, only when heuristics above were inconclusive.
+      // 5. LLM Verification - Google Gemini verification of outcome
       if (!success && context.intent) {
-        const systemPrompt = `You are an expert QA Automation Engineer. We need to verify if an action step passed.
+        const systemPrompt = `You are an expert QA Automation Engineer powered by Google Gemini. We need to verify if an action step passed.
 The user's business intent was to perform: ${intentAction} on ${context.intent.targetType}.
 Expected Outcome: ${context.intent.expectedOutcome}
 Current URL: ${currentUrl}
@@ -134,7 +134,7 @@ Return a JSON object with: { "success": true/false, "reason": "brief explanation
         const userMessage = `Context: ${context.metadata.businessStory || context.metadata.stepId}`;
 
         try {
-            healLog('Verify', context.metadata, 'Heuristics inconclusive, calling LLM to verify action outcome...');
+            healLog('Verify', context.metadata, 'Calling Gemini to verify action outcome...');
             healingMetrics.markLLMUsed();
             const responseText = await generateCompletion(systemPrompt, userMessage, true);
             const parsed = JSON.parse(responseText);
@@ -143,7 +143,7 @@ Return a JSON object with: { "success": true/false, "reason": "brief explanation
                 verifiedMethod = 'LLM_VERIFIED';
             }
         } catch (err: any) {
-             healWarn('Verify', context.metadata, `LLM verification failed: ${err.message}`);
+             healWarn('Verify', context.metadata, `Gemini verification failed: ${err.message}`);
         }
       }
 
@@ -404,17 +404,26 @@ Which element index best matches what we want to verify? Return a JSON object wi
   /**
    * 🆕 Rapid pre-flight check to fail-fast if a candidate is invalid.
    */
-  public async preFlightCheck(page: Page, xpath: string): Promise<boolean> {
+  public async preFlightCheck(page: Page, selector: string): Promise<boolean> {
     try {
-      const locator = page.locator(`xpath=${xpath}`).first();
+      if (!page || page.isClosed()) return false;
+      const locator = this.getLocator(page, selector);
       // Fast timeout 1500ms
       await locator.waitFor({ state: 'attached', timeout: 1500 });
-      const isVisible = await locator.isVisible();
-      const isEnabled = await locator.isEnabled();
+      const isVisible = await locator.isVisible().catch(() => false);
+      const isEnabled = await locator.isEnabled().catch(() => false);
       return isVisible && isEnabled;
     } catch (e) {
       return false; // Fast fail
     }
+  }
+
+  public getLocator(page: any, selector: string) {
+    const trimmed = (selector || '').trim();
+    if (trimmed.startsWith('/') || trimmed.startsWith('id(') || trimmed.startsWith('//') || trimmed.startsWith('(')) {
+      return page.locator(`xpath=${trimmed}`).first();
+    }
+    return page.locator(trimmed).first();
   }
 }
 

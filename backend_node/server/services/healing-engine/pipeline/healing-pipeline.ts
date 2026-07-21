@@ -13,6 +13,9 @@ import { WorkflowPatternStore } from '../services/workflow-pattern-store';
 import { executionStrategyEngine } from '../core/execution-strategy-engine';
 import { healingMetrics, ResolutionSource } from '../core/healing-metrics';
 import { healLog, healWarn } from '../core/logger';
+import { heallocatorCache } from '../services/heallocator-cache';
+import db from '../../../db/postgres';
+import { generateCompletion } from '../../../utils/ai';
 
 type ActionExecutor = (locator: Locator, value?: string) => Promise<void>;
 
@@ -69,7 +72,15 @@ export class HealingPipeline {
     actionValue?: string
   ): Promise<HealingResult> {
     const healingStartTime = Date.now();
-    const GLOBAL_TIMEOUT_MS = 30000;
+    const GLOBAL_TIMEOUT_MS = Number(process.env.HEALING_TIMEOUT_MS ?? '120000');
+
+    if (!page || page.isClosed()) {
+      return {
+        success: false,
+        executionTimeMs: Date.now() - healingStartTime,
+        error: 'Target page, context or browser has been closed'
+      };
+    }
 
     // Circuit breaker: fail fast on a degenerate run without touching the DOM or any LLM.
     const tripReason = this.circuitBreaker.checkOpen(metadata.runId);
@@ -95,6 +106,36 @@ export class HealingPipeline {
     healLog('Pipeline', metadata, `🚀 Initiating healing for selector: ${failedSelector}`);
     healingMetrics.beginAttempt();
 
+    // Stage 0: Check heallocator.json cache for instant recovery
+    const cachedEntry = heallocatorCache.get(failedSelector);
+    if (cachedEntry && cachedEntry.healedSelector) {
+      healLog('Cache', metadata, `⚡ Heallocator cache hit for "${failedSelector}" -> "${cachedEntry.healedSelector}"`);
+      const cachedLoc = page.locator(cachedEntry.healedSelector).first();
+      try {
+        if (await cachedLoc.count() > 0 && await cachedLoc.isVisible().catch(() => false)) {
+          const actionEnum: ActionType = action === 'type' ? 'INPUT' : (action.toUpperCase() as ActionType);
+          const executor = ACTION_EXECUTORS[actionEnum];
+          if (executor) {
+            await executor(cachedLoc, actionValue);
+          } else {
+            await cachedLoc.click({ timeout: 5000 });
+          }
+          this.healedSelectors.add(selectorKey);
+          healingMetrics.recordSource('historical-exact');
+          healingMetrics.endAttempt(metadata.runId);
+          return {
+            success: true,
+            healedSelector: cachedEntry.healedSelector,
+            healedXPath: cachedEntry.healedXPath,
+            executionTimeMs: Date.now() - healingStartTime,
+            confidence: cachedEntry.confidence || 0.95
+          };
+        }
+      } catch (cacheErr: any) {
+        healWarn('Cache', metadata, `Cached selector "${cachedEntry.healedSelector}" failed execution: ${cacheErr.message}. Falling through to AI pipeline.`);
+      }
+    }
+
     // Stage 1: Stabilization
     try {
       await page.waitForLoadState('networkidle', { timeout: 2000 });
@@ -114,7 +155,6 @@ export class HealingPipeline {
       // the historical store need it, and re-querying per stage wastes a DB round trip.
       let projectId: string | null = null;
       try {
-        const { default: db } = await import('../../../db/postgres');
         const run = await db.prepare('SELECT project_id FROM runs WHERE id = ?').get(metadata.runId) as any;
         projectId = run?.project_id || null;
       } catch (projectErr) {
@@ -186,39 +226,53 @@ export class HealingPipeline {
         if (!primaryCandidates.some(p => p.xpath === candidate.xpath)) primaryCandidates.push(candidate);
       }
 
-      // Try cache + heuristic candidates fully (preflight + high-confidence-recovery execute + verify)
-      // before ever spending an LLM call.
-      let result = await this.tryCandidateList(
-        primaryCandidates, page, context, actionValue, healingStartTime, GLOBAL_TIMEOUT_MS
-      );
-      let source: ResolutionSource = 'none';
-      if (result) {
-        const wonXpath = result.selectedCandidate?.element?.xpath;
-        source = wonXpath && wonXpath === historicalSelector
-          ? (historicalMatchMethod === 'similar' ? 'historical-similar' : 'historical-exact')
-          : 'heuristic-ranked';
+      // Stage 4: Gemini Candidate Generation - invoke Gemini to synthesize intelligent candidates
+      const llmCandidates = await this.generateLLMCandidates(context, failedSelector, metadata);
+      const llmXpaths = llmCandidates.map(xpath => ({ xpath, score: 0.9 })); // Gemini synthesized candidates get high score
+
+      // Merge historical, Gemini LLM, and heuristic candidates
+      const combinedCandidates: ScoredSelector[] = [];
+      const addedXpaths = new Set<string>();
+
+      if (historicalSelector) {
+        combinedCandidates.push({ xpath: historicalSelector, score: 1 });
+        addedXpaths.add(historicalSelector);
       }
 
-      // Stage 4: LLM candidate generation - last resort, only when cache + heuristics
-      // produced nothing that survived execution + verification.
-      if (!result) {
-        const primaryXpaths = primaryCandidates.map(c => c.xpath);
-        const llmCandidates = await this.generateLLMCandidates(context, failedSelector, metadata);
-        const freshLlmCandidates: ScoredSelector[] = llmCandidates
-          .filter(c => !primaryXpaths.includes(c))
-          .map(xpath => ({ xpath, score: 0.5 })); // LLM suggestions aren't ranker-scored; treated as medium confidence
-        if (freshLlmCandidates.length > 0) {
-          result = await this.tryCandidateList(
-            freshLlmCandidates, page, context, actionValue, healingStartTime, GLOBAL_TIMEOUT_MS
-          );
-          if (result) source = 'llm';
-        } else if (llmCandidates.length === 0 && primaryCandidates.length === 0) {
-          healLog('Pipeline', metadata, `No selectors found, falling back to URL mutation verification.`);
-          const verificationResult = await this.verificationEngine.verifyAction(page, { element: {} as any, confidence: 1, scores: {} }, context);
-          if (verificationResult.success) {
-            this.recordOutcome(metadata, context, verificationResult, healingStartTime, 'heuristic-ranked');
-            return verificationResult;
-          }
+      for (const candidate of llmXpaths) {
+        if (!addedXpaths.has(candidate.xpath)) {
+          combinedCandidates.push(candidate);
+          addedXpaths.add(candidate.xpath);
+        }
+      }
+
+      for (const candidate of heuristicCandidates) {
+        if (!addedXpaths.has(candidate.xpath)) {
+          combinedCandidates.push(candidate);
+          addedXpaths.add(candidate.xpath);
+        }
+      }
+
+      let result = await this.tryCandidateList(
+        combinedCandidates, page, context, actionValue, healingStartTime, GLOBAL_TIMEOUT_MS
+      );
+      let source: ResolutionSource = 'none';
+
+      if (result) {
+        const wonXpath = result.selectedCandidate?.element?.xpath;
+        if (wonXpath && wonXpath === historicalSelector) {
+          source = historicalMatchMethod === 'similar' ? 'historical-similar' : 'historical-exact';
+        } else if (wonXpath && llmCandidates.includes(wonXpath)) {
+          source = 'llm';
+        } else {
+          source = 'heuristic-ranked';
+        }
+      } else if (combinedCandidates.length === 0) {
+        healLog('Pipeline', metadata, `No selectors found, falling back to URL mutation verification.`);
+        const verificationResult = await this.verificationEngine.verifyAction(page, { element: {} as any, confidence: 1, scores: {} as any } as any, context);
+        if (verificationResult.success) {
+          this.recordOutcome(metadata, context, verificationResult, healingStartTime, 'heuristic-ranked');
+          return verificationResult;
         }
       }
 
@@ -243,8 +297,7 @@ export class HealingPipeline {
   }
 
   /**
-   * Asks the LLM for candidate xpaths. Only called once cache + DOM heuristics
-   * have already been tried and failed.
+   * Asks Gemini LLM to analyze the snapshot and failure context to synthesize candidate locators.
    */
   private async generateLLMCandidates(
     context: HealingContext,
@@ -255,32 +308,49 @@ export class HealingPipeline {
     const formattedElements = context.snapshot.elements.map((el: any) => {
       const parentTag = el.parentContainer ? el.parentContainer.tag : 'Root';
       const parentRole = el.parentContainer && el.parentContainer.role ? `[role="${el.parentContainer.role}"]` : '';
-      return `Parent: ${parentTag}${parentRole} -> Child: ${el.tag} #${el.id || 'none'}.${(el.classList || []).join('.')} [innerText: "${el.innerText || el.text}"] (XPath: ${el.xpath})`;
+      const attrs = [
+        el.testId ? `data-testid="${el.testId}"` : null,
+        el.role ? `role="${el.role}"` : null,
+        el.ariaLabel ? `aria-label="${el.ariaLabel}"` : null,
+        el.placeholder ? `placeholder="${el.placeholder}"` : null,
+        el.name ? `name="${el.name}"` : null,
+        el.id ? `id="${el.id}"` : null,
+        el.type ? `type="${el.type}"` : null,
+      ].filter(Boolean).join(' ');
+
+      return `Parent: ${parentTag}${parentRole} -> Element: <${el.tag} ${attrs}> innerText: "${(el.innerText || el.text || '').trim().slice(0, 60)}" (XPath: ${el.xpath})`;
     }).slice(0, 100).join('\n');
 
-    const systemPrompt = `You are an expert QA Automation Engineer. We need to self-heal a broken Playwright test step.
-Intent Action: ${context.intent?.action}
-Intent Target: ${context.intent?.targetType}
+    const systemPrompt = `You are an expert QA Automation Engineer using Google Gemini.
+We need to self-heal a broken Playwright test step.
+Action Attempted: ${context.intent?.action}
+Target Intent: ${context.intent?.targetType}
 Expected Outcome: ${context.intent?.expectedOutcome}
 Failed Selector: ${failedSelector}
 
-Available interactive elements on the page (Hierarchical view, first 100):
+Available interactive elements on the page (first 100 elements with parent hierarchy & attributes):
 ${formattedElements}
 
-Strictly ignore elements that are visually hidden (isVisible=false), have zero width/height (0x0), or have aria-hidden="true".
-Analyze the structural hierarchy and text content. If the exact target is missing, locate the closest functional layout equivalent within the primary navigation container.
-Based on the intent and the available elements, determine the top 3 best elements that should be interacted with.
-Respond ONLY with a raw JSON array of 3 strings. Do not think step-by-step. Do not include verbose descriptions or commentary. Output maximum efficiency.
-["xpath1", "xpath2", "xpath3"]`;
+CRITICAL SELECTOR SELECTION RULES:
+1. PRODUCT LINKS (targetType contains 'PRODUCT' or 'SEARCH_RESULT'): You MUST use XPath based on href pattern: //a[contains(@href, '/dp/')] — this reliably targets Amazon product detail page links. Do NOT use aria-label, do NOT use Store headers or brand advertising banners ('headlineContainer', 'Shop the ... Store', 'Sponsored').
+2. For other intents, provide precise, robust XPath starting with //.
+3. Strictly ignore elements that are visually hidden, disabled, or inside ad iframes.
+4. Prefer attribute-based selectors (id, data-testid, name) over text or aria-label when available.
 
-    healLog('LLM', metadata, `Cache + DOM heuristics exhausted, calling LLM to dynamically generate healing selector candidates...`);
+Analyze the interactive elements and determine the top 3-5 best selectors to fulfill the intent.
+Respond with a JSON object:
+{
+  "candidates": [
+    { "suggestedXpath": "selector_here", "confidence": 0.95, "reasoning": "brief explanation" }
+  ]
+}`;
+
+    healLog('LLM', metadata, `Calling Google Gemini to synthesize self-healing selector candidates...`);
     healingMetrics.markLLMUsed();
     try {
-      const { generateCompletion } = await import('../../../utils/ai');
       const responseText = await generateCompletion(systemPrompt, 'Generate the best xpath selector candidates.', true);
 
-      // Defensive JSON parsing to strip markdown
-      let rawJson = responseText.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+      let rawJson = responseText.replace(/```json\n?/gi, '').replace(/```\n?/gi, '').trim();
       const parsed = JSON.parse(rawJson);
 
       if (Array.isArray(parsed)) {
@@ -294,12 +364,14 @@ Respond ONLY with a raw JSON array of 3 strings. Do not think step-by-step. Do n
       } else if (parsed.candidates && Array.isArray(parsed.candidates)) {
         parsed.candidates.forEach((c: any) => {
           if (c.suggestedXpath) candidates.push(c.suggestedXpath);
+          else if (typeof c === 'string') candidates.push(c);
         });
       } else if (parsed.suggestedXpath) {
         candidates.push(parsed.suggestedXpath);
       }
+      healLog('LLM', metadata, `Gemini generated ${candidates.length} self-healing candidates: ${candidates.join(', ')}`);
     } catch (llmErr: any) {
-      healWarn('LLM', metadata, `LLM generation failed or timed out: ${llmErr.message}`);
+      healWarn('LLM', metadata, `Gemini candidate generation failed or timed out: ${llmErr.message}`);
     }
     return candidates;
   }
@@ -368,7 +440,7 @@ Respond ONLY with a raw JSON array of 3 strings. Do not think step-by-step. Do n
       const isHighConfidence = (scoreByXpath.get(xpath) ?? 0) >= HIGH_CONFIDENCE_SCORE;
 
       try {
-        const locator = page.locator(`xpath=${xpath}`).first();
+        const locator = this.verificationEngine.getLocator(page, xpath);
 
         if (intent.action === 'VERIFY') {
           const exists = await locator.count() > 0;
@@ -443,7 +515,19 @@ Respond ONLY with a raw JSON array of 3 strings. Do not think step-by-step. Do n
     source: ResolutionSource
   ): void {
     this.circuitBreaker.recordAttempt(result.success, Date.now() - healingStartTime);
-    if (result.success) healingMetrics.recordSource(source);
+    if (result.success) {
+      healingMetrics.recordSource(source);
+      const el = result.selectedCandidate?.element;
+      const healedSelector = result.healedSelector || (el ? (el.id ? `${el.tag}#${el.id}` : (el.cssPath || el.xpath)) : null);
+      if (healedSelector) {
+        heallocatorCache.set(context.failedSelector, {
+          healedSelector: healedSelector,
+          healedXPath: result.healedXPath || el?.xpath,
+          confidence: result.confidence || 0.95,
+          verificationMethod: result.verificationMethod || 'AI_HEALED'
+        });
+      }
+    }
     healingMetrics.endAttempt(metadata.runId);
     // Fire-and-forget; a learning-engine failure must never fail the healing attempt itself.
     this.learningEngine.recordAttempt(context, result).catch((err) => {

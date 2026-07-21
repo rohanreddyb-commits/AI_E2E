@@ -13,27 +13,13 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 const OLLAMA_HOST = process.env.OLLAMA_HOST ?? 'http://localhost:11434';
 const OLLAMA_MODEL = process.env.OLLAMA_MODEL ?? 'llama3.2:3b';
 
+import { generateCompletion } from '../utils/ai.js';
+
 /**
- * Sends a generate request to the local Ollama model.
+ * Sends a generate request to Gemini (if API key present) or local Ollama model.
  */
 export async function qwenGenerate(systemPrompt: string, userMessage: string): Promise<string> {
-  const res = await fetch(`${OLLAMA_HOST}/api/generate`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model: OLLAMA_MODEL,
-      system: systemPrompt,
-      prompt: userMessage,
-      stream: false,
-    }),
-  });
-
-  if (!res.ok) {
-    throw new Error(`Ollama error: ${res.status} ${res.statusText}`);
-  }
-
-  const data = (await res.json()) as { response: string };
-  return data.response;
+  return await generateCompletion(systemPrompt, userMessage, false);
 }
 
 /**

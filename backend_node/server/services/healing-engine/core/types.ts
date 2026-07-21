@@ -27,6 +27,7 @@ export interface ElementSnapshot {
   role: string | null;
   ariaLabel: string | null;
   text: string;
+  innerText?: string;
   placeholder: string | null;
   name: string | null;
   value: string | null;
@@ -94,11 +95,22 @@ export interface HealingCandidate {
   expectedOutcome: string;
 }
 
+export interface GeminiCandidate {
+  suggestedSelector: string;
+  selectorType: 'xpath' | 'css' | 'testId' | 'role' | 'text';
+  confidence: number;
+  reasoning: string;
+}
+
 export interface HealingResult {
   success: boolean;
   selectedCandidate?: HealingCandidate;
   verifiedMethod?: string;
   executionTimeMs: number;
   error?: string;
+  healedSelector?: string;
+  healedXPath?: string;
+  confidence?: number;
+  verificationMethod?: string;
 }
 

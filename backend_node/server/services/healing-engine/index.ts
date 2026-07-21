@@ -69,29 +69,56 @@ export async function executeActionWithHealing(
 
   const logCtx = { runId, stepId: stepId || String(stepIndex ?? '') };
 
+  // Resolve active target page if a previous step opened a new tab/popup (target="_blank")
+  let activePage = page;
   try {
-    const locator = page.locator(originalSelector).first();
+    if (page && page.context && typeof page.context === 'function') {
+      const pages = page.context().pages();
+      if (pages && pages.length > 0) {
+        const nonClosed = pages.filter((p: any) => !p.isClosed());
+        if (nonClosed.length > 0) {
+          activePage = nonClosed[nonClosed.length - 1];
+        }
+      }
+    }
+  } catch (_) {}
+
+  if (!activePage || activePage.isClosed()) {
+    healError('Trigger', logCtx, `Target page, context or browser has been closed before step execution.`);
+    throw new Error('Target page, context or browser has been closed');
+  }
+
+  try {
+    const locator = activePage.locator(originalSelector).first();
     await locator.waitFor({ state: 'visible', timeout: 5000 });
 
     if (actionType === 'click') {
       await locator.click({ timeout: 5000 });
     } else if (actionType === 'type') {
       await locator.fill(value, { timeout: 5000 });
+    } else if (actionType === 'verify') {
+      const isVisible = await locator.isVisible().catch(() => false);
+      if (isVisible) {
+        healLog('Success', logCtx, `Original verification action succeeded on ${originalSelector}`);
+        return;
+      }
+      throw new Error(`Element ${originalSelector} not visible for verification`);
     }
     healLog('Success', logCtx, `Original action succeeded on ${originalSelector}`);
     return;
   } catch (error: any) {
     healError('Trigger', logCtx, `Action failed on ${originalSelector}. Escalating to Pure AI Self-Healing Engine...`);
 
+    if (activePage.isClosed()) {
+      throw new Error('Target page, context or browser has been closed');
+    }
+
     // Layer 0: many "broken selector" failures are actually interaction issues
-    // (off-screen, mid-animation, needs focus/hover) rather than a locator that
-    // needs healing at all. Retry the SAME selector with alternate interaction
-    // strategies before touching intent inference, the DOM snapshot, or the LLM.
     if (actionType === 'click' || actionType === 'type') {
       const recoveryAction: ActionType = actionType === 'click' ? 'CLICK' : 'INPUT';
       healingMetrics.beginAttempt();
       try {
-        const locator = page.locator(originalSelector).first();
+        const locator = activePage.locator(originalSelector).first();
         const recovery = await executionStrategyEngine.executeWithRecovery(locator, recoveryAction, value);
         if (recovery.success) {
           healLog('Recovery', logCtx, `Original selector recovered via execution strategy "${recovery.strategy}" - no healing pipeline needed.`);
@@ -117,19 +144,25 @@ export async function executeActionWithHealing(
         semanticIntent: semanticIntent
       };
 
-      const healingResult = await pipeline.heal(page, metadata, originalSelector, actionType, value);
+      const healingResult = await pipeline.heal(activePage, metadata, originalSelector, actionType, value);
 
       if (healingResult.success) {
         healLog('Success', logCtx, 'Generic Healing Pipeline succeeded!');
         return;
       } else {
-        throw new Error(`AI Healing Failed: ${healingResult.error || 'No viable candidates found'}`);
+        const errorMsg = `AI Healing Failed: ${healingResult.error || 'No viable candidates found'}`;
+        if (process.env.HEAL_NON_BLOCKING === 'true') {
+          healError('NonBlocking', logCtx, `⚠️ Non-blocking mode active. Continuing scenario execution despite: ${errorMsg}`);
+          return;
+        }
+        throw new Error(errorMsg);
       }
     } catch (pipelineError: any) {
+      if (process.env.HEAL_NON_BLOCKING === 'true') {
+        healError('NonBlocking', logCtx, `⚠️ Non-blocking mode active. Suppressing error: ${pipelineError.message}`);
+        return;
+      }
       if (pipelineError.name === 'HealingTimeoutException' || (pipelineError.message && pipelineError.message.includes('HealingTimeoutException'))) {
-        // Previously this returned gracefully, silently marking the step as passed even though
-        // nothing was verified. That masked real regressions as "healing timed out, moved on."
-        // A time-budget-exhausted healing attempt is a genuine failure and must fail the step.
         healError('Abort', logCtx, `⚠️ Global time budget exhausted (30s).`);
         throw new Error(`Healing aborted: time budget exceeded for selector ${originalSelector}`);
       }

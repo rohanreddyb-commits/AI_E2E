@@ -291,7 +291,7 @@ export default function RunExecutionPage() {
                 <>
                   {activeVideoUrl ? (
                     <video 
-                      src={`${API_BASE_URL}${activeVideoUrl}`}
+                      src={activeVideoUrl || undefined}
                       controls 
                       autoPlay 
                       key={activeVideoUrl}
@@ -491,7 +491,7 @@ export default function RunExecutionPage() {
                                     <PlayCircle size={12} /> Play
                                   </button>
                                   <a 
-                                    href={`${API_BASE_URL}/api/runs/${runId}/videos/${tc.videoUrl?.split('/').pop()}/download`}
+                                    href={tc.videoUrl || '#'}
                                     download={`${tc.testCaseId}.webm`}
                                     className="px-3 py-1.5 bg-[#27272a] hover:bg-[#3f3f46] text-gray-300 rounded-lg text-[10px] font-semibold flex items-center gap-1 transition-colors"
                                   >

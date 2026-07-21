@@ -1,5 +1,6 @@
 import { HealingResult, HealingContext } from '../core/types';
 import { healLog, healWarn } from '../core/logger';
+import db from '../../../db/postgres';
 
 const RECORD_CALLBACK_TIMEOUT_MS = 3000;
 
@@ -86,7 +87,6 @@ export class LearningEngine {
     if (!context.fingerprint) return;
 
     try {
-      const { default: db } = await import('../../../db/postgres');
       const run = await db.prepare('SELECT project_id FROM runs WHERE id = ?').get(context.metadata.runId) as any;
       const projectId = run?.project_id;
       if (!projectId) return;
