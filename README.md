@@ -79,7 +79,7 @@ The **Unisys Agentic E2E Testing Platform** is a full-stack autonomous testing s
 | Web Framework | Express 5 |
 | Database | PostgreSQL (pg) |
 | Browser Automation | Playwright MCP (@playwright/mcp) |
-| LLM Integration | Ollama (Qwen 2.5) via OpenAI-compatible API |
+| LLM Integration | Ollama (Llama 3.2 3B) via OpenAI-compatible API |
 | ML Risk Scoring | ONNX Runtime Node (RandomForest model) |
 | Real-time Streaming | WebSockets (ws) |
 | Security | Helmet, CORS, express-rate-limit |
@@ -187,7 +187,7 @@ unisys_/
 
 - **Node.js** v20+
 - **PostgreSQL** v14+
-- **Ollama** with Qwen model: `ollama pull qwen2.5:latest`
+- **Ollama** with Llama model: `ollama pull llama3.2:3b`
 - **Playwright browsers** (installed automatically)
 
 ---
@@ -261,7 +261,7 @@ The frontend starts on **http://localhost:3000**.
 | `PGPASSWORD` | `postgres` | PostgreSQL password |
 | `PGDATABASE` | `unisys_db` | PostgreSQL database name |
 | `OLLAMA_HOST` | `http://localhost:11434` | Ollama LLM server URL |
-| `OLLAMA_MODEL` | `qwen2.5:latest` | Ollama model name |
+| `OLLAMA_MODEL` | `llama3.2:3b` | Ollama model name |
 | `REPORTS_DIR` | `./reports` | Directory for test reports |
 | `GENERATED_TESTS_DIR` | `./generated-tests` | Directory for generated specs |
 | `AUTH_STATE_DIR` | `./auth-states` | Browser auth states directory |

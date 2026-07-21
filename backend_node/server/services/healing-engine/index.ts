@@ -1,5 +1,7 @@
 import type { HealingPipeline as HealingPipelineType } from './pipeline/healing-pipeline';
-import { ExecutionMetadata } from './core/types';
+import { ExecutionMetadata, ActionType } from './core/types';
+import { executionStrategyEngine } from './core/execution-strategy-engine';
+import { healingMetrics } from './core/healing-metrics';
 import { healLog, healWarn, healError } from './core/logger';
 
 // One Playwright spec file = one child process (see executor.ts), so a module-level
@@ -80,6 +82,28 @@ export async function executeActionWithHealing(
     return;
   } catch (error: any) {
     healError('Trigger', logCtx, `Action failed on ${originalSelector}. Escalating to Pure AI Self-Healing Engine...`);
+
+    // Layer 0: many "broken selector" failures are actually interaction issues
+    // (off-screen, mid-animation, needs focus/hover) rather than a locator that
+    // needs healing at all. Retry the SAME selector with alternate interaction
+    // strategies before touching intent inference, the DOM snapshot, or the LLM.
+    if (actionType === 'click' || actionType === 'type') {
+      const recoveryAction: ActionType = actionType === 'click' ? 'CLICK' : 'INPUT';
+      healingMetrics.beginAttempt();
+      try {
+        const locator = page.locator(originalSelector).first();
+        const recovery = await executionStrategyEngine.executeWithRecovery(locator, recoveryAction, value);
+        if (recovery.success) {
+          healLog('Recovery', logCtx, `Original selector recovered via execution strategy "${recovery.strategy}" - no healing pipeline needed.`);
+          healingMetrics.recordSource('execution-recovery');
+          healingMetrics.endAttempt(runId || 'local');
+          return;
+        }
+      } catch (recoveryErr: any) {
+        healWarn('Recovery', logCtx, `Execution-strategy recovery failed, escalating to healing pipeline: ${recoveryErr.message}`);
+      }
+      healingMetrics.endAttempt(runId || 'local');
+    }
 
     try {
       const pipeline = await getPipeline();

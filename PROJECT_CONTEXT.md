@@ -12,7 +12,7 @@ To bridge the gap between software requirements and executable test coverage by 
 - Web Framework: Express 5
 - Database: PostgreSQL (pg)
 - Browser Automation: Playwright MCP (@playwright/mcp)
-- LLM Integration: Ollama (Qwen3 4B) via OpenAI-compatible API
+- LLM Integration: Ollama (Llama 3.2 3B) via OpenAI-compatible API
 - ML Risk Scoring: ONNX Runtime Node (RandomForest model)
 - Real-time Streaming: WebSockets (ws)
 - Security: Helmet, CORS, express-rate-limit

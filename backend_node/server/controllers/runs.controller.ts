@@ -321,7 +321,10 @@ router.post('/run/:runId/heal/verify', async (req, res) => {
     explanation,
     confidenceScore,
     url,
-    healingMethod
+    healingMethod,
+    fingerprintHash,
+    intentTargetType,
+    workflowIntent
   } = req.body;
 
   try {
@@ -367,15 +370,18 @@ router.post('/run/:runId/heal/verify', async (req, res) => {
 
         if (existing) {
           await db.prepare(`
-            UPDATE healed_selectors_history 
-            SET success_count = success_count + 1, updated_at = CURRENT_TIMESTAMP 
+            UPDATE healed_selectors_history
+            SET success_count = success_count + 1, updated_at = CURRENT_TIMESTAMP,
+                fingerprint_hash = COALESCE(?, fingerprint_hash),
+                intent_target_type = COALESCE(?, intent_target_type),
+                workflow_intent = COALESCE(?, workflow_intent)
             WHERE id = ?
-          `).run(existing.id);
+          `).run(fingerprintHash || null, intentTargetType || null, workflowIntent || null, existing.id);
         } else {
           await db.prepare(`
-            INSERT INTO healed_selectors_history (id, project_id, original_selector, healed_selector, page_url, step_description, action_type, confidence_score, explanation, success_count, fail_count)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 0)
-          `).run(id, projectId, originalSelector, healedSelector, url, explanation, healingMethod, confidenceScore, explanation);
+            INSERT INTO healed_selectors_history (id, project_id, original_selector, healed_selector, page_url, step_description, action_type, confidence_score, explanation, success_count, fail_count, fingerprint_hash, intent_target_type, workflow_intent)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 0, ?, ?, ?)
+          `).run(id, projectId, originalSelector, healedSelector, url, explanation, healingMethod, confidenceScore, explanation, fingerprintHash || null, intentTargetType || null, workflowIntent || null);
         }
       }
 

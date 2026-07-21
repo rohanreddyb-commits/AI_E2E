@@ -89,7 +89,7 @@ A. LLM Client (server/llm/qwen.ts)
 Communicates with the local Ollama LLM endpoint.
 Exports:
 - qwenGenerate(systemPrompt: string, userMessage: string): Promise<string>
-  Queries Ollama. Uses the model specified in the OLLAMA_MODEL env (default: qwen2.5:latest).
+  Queries Ollama. Uses the model specified in the OLLAMA_MODEL env (default: llama3.2:3b).
 - qwenJson<T>(systemPrompt: string, userMessage: string, schema: z.ZodType<T>): Promise<T>
   Queries Ollama, strips markdown backtick wrappers using cleanJsonResponse(), and validates the result against the provided Zod schema.
 
