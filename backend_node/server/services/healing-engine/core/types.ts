@@ -69,6 +69,8 @@ export interface HealingContext {
   errorMessage: string;
   snapshot: SemanticSnapshot;
   intent?: BusinessIntent;
+  fingerprint?: import('./fingerprint-engine').PageFingerprint;
+  workflowIntent?: import('./workflow-context').WorkflowIntent;
 }
 
 export interface RankingScores {

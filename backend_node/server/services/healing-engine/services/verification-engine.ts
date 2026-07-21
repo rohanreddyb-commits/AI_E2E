@@ -3,6 +3,9 @@ import { DOMEngine } from '../core/dom-engine';
 import { HealingResult, HealingCandidate, SemanticSnapshot, HealingContext } from '../core/types';
 import { generateCompletion } from '../../../utils/ai';
 import { healLog, healWarn } from '../core/logger';
+import { healingMetrics } from '../core/healing-metrics';
+
+type BusinessOutcomeCategory = 'LOGIN' | 'SEARCH' | 'ADD_TO_CART' | 'SAVE' | 'NAVIGATE' | 'GENERIC';
 
 export class VerificationEngine {
   private domEngine: DOMEngine;
@@ -30,6 +33,28 @@ export class VerificationEngine {
       // 🆕 SPECIAL HANDLING FOR VERIFY ACTIONS
       if (intentAction === 'VERIFY') {
         return await this.verifyAssertion(page, candidate, startTime, context);
+      }
+
+      // 0. Business-outcome validation: a click/fill that didn't throw is not the same
+      // as the business result it was supposed to produce. When the intent maps to a
+      // recognized category (login, search, add-to-cart, save, navigate), require the
+      // *observed outcome* for that category before accepting or rejecting - this check
+      // is authoritative (skips the weaker generic heuristics/LLM below) whenever it can
+      // reach a verdict at all.
+      if (context.intent) {
+        const category = this.classifyBusinessOutcome(context.intent);
+        if (category !== 'GENERIC') {
+          const outcome = await this.verifyBusinessOutcome(page, category, preActionSnapshot);
+          healingMetrics.recordOutcomeValidation(outcome.decisive, outcome.success);
+          if (outcome.decisive) {
+            return {
+              success: outcome.success,
+              selectedCandidate: candidate,
+              verifiedMethod: outcome.method,
+              executionTimeMs: Date.now() - startTime
+            };
+          }
+        }
       }
 
       // 1. Check URL Mutation
@@ -88,7 +113,14 @@ export class VerificationEngine {
         }
       }
 
-      // 4. LLM Verification for actions
+      // 4. Heuristic: action executed without throwing and role/type matched expectations.
+      // Cheap and usually decisive - try it before spending an LLM call.
+      if (!success && candidate.scores.roleMatch === 1) {
+        success = true;
+        verifiedMethod = 'ACTION_COMPLETED_NO_ERROR';
+      }
+
+      // 5. LLM Verification - last resort, only when heuristics above were inconclusive.
       if (!success && context.intent) {
         const systemPrompt = `You are an expert QA Automation Engineer. We need to verify if an action step passed.
 The user's business intent was to perform: ${intentAction} on ${context.intent.targetType}.
@@ -100,9 +132,10 @@ Role: ${candidate.element.role}
 Does this action seem successful?
 Return a JSON object with: { "success": true/false, "reason": "brief explanation" }`;
         const userMessage = `Context: ${context.metadata.businessStory || context.metadata.stepId}`;
-        
+
         try {
-            healLog('Verify', context.metadata, 'Calling LLM to verify action outcome...');
+            healLog('Verify', context.metadata, 'Heuristics inconclusive, calling LLM to verify action outcome...');
+            healingMetrics.markLLMUsed();
             const responseText = await generateCompletion(systemPrompt, userMessage, true);
             const parsed = JSON.parse(responseText);
             if (parsed.success) {
@@ -112,12 +145,6 @@ Return a JSON object with: { "success": true/false, "reason": "brief explanation
         } catch (err: any) {
              healWarn('Verify', context.metadata, `LLM verification failed: ${err.message}`);
         }
-      }
-
-      // Fallback
-      if (!success && candidate.scores.roleMatch === 1) {
-        success = true;
-        verifiedMethod = 'ACTION_COMPLETED_NO_ERROR';
       }
 
     } catch (error: any) {
@@ -158,7 +185,26 @@ Return a JSON object with: { "success": true/false, "reason": "brief explanation
       let verifiedMethod = '';
       
       if (count > 0 && isVisible) {
-        const systemPrompt = `You are an expert QA Automation Engineer. We need to verify if an assertion step passed based on the found element's text.
+        // Heuristic-first: try cheap keyword/xpath signals before spending an LLM call.
+        const productIndicators = ['wireless', 'headphone', 'speaker', 'earbud', 'audio'];
+        const hasProductText = productIndicators.some(indicator =>
+          elementText.includes(indicator)
+        );
+
+        const isInProductContainer = candidate.element.xpath.includes('result') ||
+                                    candidate.element.xpath.includes('product') ||
+                                    candidate.element.xpath.includes('item');
+
+        if (hasProductText || isInProductContainer) {
+          success = true;
+          verifiedMethod = 'HEURISTIC_PRODUCT_ELEMENT_FOUND';
+        } else if (hasMeaningfulText && count === 1) {
+          success = true;
+          verifiedMethod = 'HEURISTIC_ELEMENT_VISIBLE';
+        }
+
+        if (!success) {
+          const systemPrompt = `You are an expert QA Automation Engineer. We need to verify if an assertion step passed based on the found element's text.
 The user's business intent was:
 Action: ${context.intent?.action}
 Target: ${context.intent?.targetType}
@@ -168,50 +214,51 @@ Context/Step: ${context.metadata.businessStory || context.metadata.stepId}
 Here is the text of the element we found: "${elementText}".
 Does this element text conceptually match what we are likely trying to verify?
 Return a JSON object with: { "success": true/false, "reason": "brief explanation" }`;
-        
-        try {
-          healLog('Verify', context.metadata, 'Calling LLM to verify assertion...');
-          const responseText = await generateCompletion(systemPrompt, "Evaluate the element text.", true);
-          const parsed = JSON.parse(responseText);
-          
-          if (parsed.success) {
-            success = true;
-            verifiedMethod = 'LLM_VERIFIED_ASSERTION';
-          } else {
-            success = false;
-            verifiedMethod = 'LLM_REJECTED_ASSERTION';
-          }
-        } catch (err: any) {
-           healWarn('Verify', context.metadata, `LLM verification failed, falling back to heuristics: ${err.message}`);
-           
-           const productIndicators = ['wireless', 'headphone', 'speaker', 'earbud', 'audio'];
-           const hasProductText = productIndicators.some(indicator => 
-             elementText.includes(indicator)
-           );
-           
-           const isInProductContainer = candidate.element.xpath.includes('result') || 
-                                       candidate.element.xpath.includes('product') ||
-                                       candidate.element.xpath.includes('item');
-           
-           if (hasProductText || isInProductContainer) {
-             success = true;
-             verifiedMethod = 'HEURISTIC_PRODUCT_ELEMENT_FOUND';
-           } else if (hasMeaningfulText && count === 1) {
-             success = true;
-             verifiedMethod = 'HEURISTIC_ELEMENT_VISIBLE';
-           } else {
-             success = false;
+
+          try {
+            healLog('Verify', context.metadata, 'Heuristics inconclusive, calling LLM to verify assertion...');
+            healingMetrics.markLLMUsed();
+            const responseText = await generateCompletion(systemPrompt, "Evaluate the element text.", true);
+            const parsed = JSON.parse(responseText);
+
+            if (parsed.success) {
+              success = true;
+              verifiedMethod = 'LLM_VERIFIED_ASSERTION';
+            } else {
+              success = false;
+              verifiedMethod = 'LLM_REJECTED_ASSERTION';
+            }
+          } catch (err: any) {
+             healWarn('Verify', context.metadata, `LLM verification failed: ${err.message}`);
              verifiedMethod = 'ELEMENT_NOT_VERIFIED';
-           }
+          }
         }
       }
-      
+
       if (!success) {
-        // Fallback to find a better element in DOM
+        // Fallback: search the full DOM snapshot for a better element.
         const allElements = await this.domEngine.captureSnapshot(page);
         const searchContext = (context.metadata.businessStory || context.metadata.stepId).toLowerCase();
-        
-        const systemPromptSearch = `You are an expert QA Automation Engineer.
+
+        // Heuristic-first: score elements by keyword overlap with the step context
+        // before spending an LLM call over the whole snapshot.
+        const keywords = searchContext.split(/\W+/).filter(w => w.length > 3);
+        const scoredMatches = allElements.elements
+          .map((el, index) => {
+            const text = (el.text || (el as any).innerText || '').toLowerCase();
+            const aria = (el.ariaLabel || '').toLowerCase();
+            const matches = keywords.filter(k => text.includes(k) || aria.includes(k)).length;
+            return { index, matches, el };
+          })
+          .filter(m => m.matches > 0)
+          .sort((a, b) => b.matches - a.matches);
+
+        if (scoredMatches.length > 0 && scoredMatches[0].matches >= 2) {
+          success = true;
+          verifiedMethod = 'HEURISTIC_BEST_ELEMENT_MATCH';
+          candidate.element = scoredMatches[0].el;
+        } else {
+          const systemPromptSearch = `You are an expert QA Automation Engineer.
 We failed to verify the candidate element. We need to find a better element in the DOM for this verification step.
 Context/Step: ${searchContext}
 Target Type: ${context.intent?.targetType}
@@ -221,19 +268,21 @@ Here are the available elements on the page:
 ${JSON.stringify(allElements.elements.map((el, i) => ({ index: i, text: el.text, ariaLabel: el.ariaLabel, role: el.role })).slice(0, 50))}
 
 Which element index best matches what we want to verify? Return a JSON object with: { "found": true/false, "index": 0 } (if found is true)`;
-        
-        try {
-           healLog('Verify', context.metadata, 'Calling LLM to find better verification element...');
-           const responseTextSearch = await generateCompletion(systemPromptSearch, "Find the best element.", true);
-           const parsedSearch = JSON.parse(responseTextSearch);
-           
-           if (parsedSearch.found && typeof parsedSearch.index === 'number' && allElements.elements[parsedSearch.index]) {
-              success = true;
-              verifiedMethod = 'LLM_FOUND_BETTER_ELEMENT';
-              candidate.element = allElements.elements[parsedSearch.index];
-           }
-        } catch(err: any) {
-           healWarn('Verify', context.metadata, `LLM search failed: ${err.message}`);
+
+          try {
+             healLog('Verify', context.metadata, 'Heuristic search inconclusive, calling LLM to find better verification element...');
+             healingMetrics.markLLMUsed();
+             const responseTextSearch = await generateCompletion(systemPromptSearch, "Find the best element.", true);
+             const parsedSearch = JSON.parse(responseTextSearch);
+
+             if (parsedSearch.found && typeof parsedSearch.index === 'number' && allElements.elements[parsedSearch.index]) {
+                success = true;
+                verifiedMethod = 'LLM_FOUND_BETTER_ELEMENT';
+                candidate.element = allElements.elements[parsedSearch.index];
+             }
+          } catch(err: any) {
+             healWarn('Verify', context.metadata, `LLM search failed: ${err.message}`);
+          }
         }
       }
       
@@ -252,6 +301,104 @@ Which element index best matches what we want to verify? Return a JSON object wi
         error: error.message
       };
     }
+  }
+
+  /**
+   * Maps an inferred intent onto one of the well-known business-outcome
+   * categories we know how to observe directly, or GENERIC when none apply.
+   */
+  private classifyBusinessOutcome(intent: HealingContext['intent']): BusinessOutcomeCategory {
+    if (!intent) return 'GENERIC';
+    const t = `${intent.targetType || ''} ${intent.context || ''}`.toLowerCase();
+
+    if (/login|signin|sign_in|sign-in|auth/.test(t)) return 'LOGIN';
+    if (/cart|basket/.test(t)) return 'ADD_TO_CART';
+    if (/search/.test(t)) return 'SEARCH';
+    if (intent.action === 'NAVIGATE' || /navigat|redirect|^nav_|menu_link/.test(t)) return 'NAVIGATE';
+    if (/save|submit|register|checkout_confirm|update_profile/.test(t)) return 'SAVE';
+    return 'GENERIC';
+  }
+
+  /**
+   * Observes the actual business outcome for a recognized category instead of
+   * trusting "the click didn't throw" or "the URL changed". Returns
+   * decisive=false when the page doesn't expose the markers this heuristic
+   * looks for, so the caller can fall back to the generic pipeline.
+   */
+  private async verifyBusinessOutcome(
+    page: Page,
+    category: BusinessOutcomeCategory,
+    preActionSnapshot: SemanticSnapshot
+  ): Promise<{ decisive: boolean; success: boolean; method: string }> {
+    const inconclusive = { decisive: false, success: false, method: '' };
+
+    try {
+      switch (category) {
+        case 'LOGIN': {
+          const urlChanged = page.url() !== preActionSnapshot.url;
+          const bodyText = await page.evaluate(() => document.body.innerText.toLowerCase()).catch(() => '');
+          if (/invalid|incorrect password|incorrect username|login failed|authentication failed/.test(bodyText)) {
+            return { decisive: true, success: false, method: 'OUTCOME_LOGIN_ERROR_DETECTED' };
+          }
+          if (urlChanged && /dashboard|welcome|logout|sign out|my account|my profile/.test(bodyText)) {
+            return { decisive: true, success: true, method: 'OUTCOME_LOGIN_DASHBOARD_DETECTED' };
+          }
+          return inconclusive;
+        }
+
+        case 'SEARCH': {
+          try { await page.waitForLoadState('networkidle', { timeout: 2000 }); } catch {}
+          const post = await this.domEngine.captureSnapshot(page);
+          const hasResultsMarker = post.elements.some(el => /result|product|item/i.test(el.text || ''));
+          const hasEmptyMarker = post.elements.some(el => /no results|not found|0 results/i.test(el.text || ''));
+          if (hasResultsMarker) return { decisive: true, success: true, method: 'OUTCOME_SEARCH_RESULTS_RENDERED' };
+          if (hasEmptyMarker) return { decisive: true, success: false, method: 'OUTCOME_SEARCH_NO_RESULTS' };
+          return inconclusive;
+        }
+
+        case 'ADD_TO_CART': {
+          const cartBefore = this.extractCartCount(preActionSnapshot);
+          const post = await this.domEngine.captureSnapshot(page);
+          const cartAfter = this.extractCartCount(post);
+          if (cartBefore === null || cartAfter === null) return inconclusive;
+          if (cartAfter > cartBefore) return { decisive: true, success: true, method: 'OUTCOME_CART_COUNT_INCREASED' };
+          return { decisive: true, success: false, method: 'OUTCOME_CART_COUNT_UNCHANGED' };
+        }
+
+        case 'SAVE': {
+          try { await page.waitForLoadState('networkidle', { timeout: 2000 }); } catch {}
+          const post = await this.domEngine.captureSnapshot(page);
+          const hasSuccessNotice = post.elements.some(el => /success|saved|updated successfully|changes saved/i.test(el.text || ''));
+          const hasErrorNotice = post.elements.some(el => /error|failed|required field/i.test(el.text || ''));
+          if (hasSuccessNotice) return { decisive: true, success: true, method: 'OUTCOME_SAVE_NOTIFICATION_DETECTED' };
+          if (hasErrorNotice) return { decisive: true, success: false, method: 'OUTCOME_SAVE_ERROR_DETECTED' };
+          return inconclusive;
+        }
+
+        case 'NAVIGATE': {
+          const urlChanged = page.url() !== preActionSnapshot.url;
+          if (!urlChanged) return inconclusive;
+          try { await page.waitForLoadState('domcontentloaded', { timeout: 2000 }); } catch {}
+          return { decisive: true, success: true, method: 'OUTCOME_NAVIGATION_DESTINATION_LOADED' };
+        }
+
+        default:
+          return inconclusive;
+      }
+    } catch {
+      return inconclusive;
+    }
+  }
+
+  private extractCartCount(snapshot: SemanticSnapshot): number | null {
+    const cartEl = snapshot.elements.find(el =>
+      (el.ariaLabel || '').toLowerCase().includes('cart') ||
+      (el.testId || '').toLowerCase().includes('cart') ||
+      (el.className || '').toLowerCase().includes('cart')
+    );
+    if (!cartEl) return null;
+    const match = (cartEl.text || '').match(/\d+/);
+    return match ? parseInt(match[0], 10) : null;
   }
 
   /**

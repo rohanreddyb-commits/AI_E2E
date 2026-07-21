@@ -11,7 +11,9 @@ export type HealingStage =
   | 'Cache'
   | 'LLM'
   | 'Verify'
+  | 'Recovery'
   | 'Learning'
+  | 'Metrics'
   | 'Success'
   | 'Failure'
   | 'Abort';
