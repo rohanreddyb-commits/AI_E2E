@@ -1,14 +1,10 @@
 import http from 'http';
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import db from './db/sqlite.js';
 import { compileFlowToPlaywright } from './services/flow-engine/compiler.js';
 import { spawn } from 'child_process';
 import net from 'net';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const PORT = 9090;
 

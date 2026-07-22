@@ -1,7 +1,7 @@
 import express from 'express';
 import http from 'http';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'fs';
 import dotenv from 'dotenv';
 import cors from 'cors';
 
@@ -18,9 +18,6 @@ import db from './db/sqlite.js'; // Ensure database connection initializes and r
 import { generateSpecCode } from './services/specWriter.js';
 
 dotenv.config();
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = Number(process.env.PORT ?? 8000);

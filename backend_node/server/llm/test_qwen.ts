@@ -1,9 +1,7 @@
 import { qwenGenerate } from './qwen.js';
 import dotenv from 'dotenv';
 import path from 'path';
-import { fileURLToPath } from 'url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 console.log("OLLAMA_HOST:", process.env.OLLAMA_HOST || 'default: http://localhost:11434');

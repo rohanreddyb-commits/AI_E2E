@@ -90,7 +90,7 @@ async function runTests() {
       return false;
     };
 
-    let logCaptured = false;
+    let logCaptured: boolean = false;
     // Mock the learning engine to verify it gets called even on timeout exception
     LearningEngine.prototype.recordAttempt = async function(context, result) {
       if (result.error && result.error.includes('Healing time budget exceeded')) {
@@ -110,7 +110,7 @@ async function runTests() {
     console.log(`✅ SCENARIO 2 PASSED: Intercepted delay, enforced 15s budget, aborted loop cleanly (Time: ${elapsed2}ms)`);
 
     // Validate Scenario 3: Learning Engine persistence
-    assert(logCaptured === true, 'LearningEngine.recordAttempt was not called with the timeout failure payload.');
+    assert(Boolean(logCaptured), 'LearningEngine.recordAttempt was not called with the timeout failure payload.');
     console.log(`✅ SCENARIO 3 PASSED: System safely persisted failed execution payload to DB schema via LearningEngine.\n`);
 
     console.log('🎉 ALL INTEGRATION TESTS PASSED SUCCESSFULLY! The Healing Engine is robust.');

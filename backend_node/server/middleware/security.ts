@@ -59,7 +59,7 @@ export function validateRequest(schema: z.ZodSchema) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({
           error: 'Invalid request',
-          details: (error.errors || error.issues || []).map((e: any) => ({
+          details: ((error as any).errors || error.issues || []).map((e: any) => ({
             field: e.path ? e.path.join('.') : 'unknown',
             message: e.message
           }))

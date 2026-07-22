@@ -11,7 +11,7 @@ import { healLog, healWarn, healError } from './core/logger';
 let pipelineInstance: HealingPipelineType | null = null;
 async function getPipeline(): Promise<HealingPipelineType> {
   if (!pipelineInstance) {
-    const { HealingPipeline } = await import('./pipeline/healing-pipeline');
+    const { HealingPipeline } = await import('./pipeline/healing-pipeline.js');
     pipelineInstance = new HealingPipeline();
   }
   // Non-null: the block above always assigns it before this line is reached.

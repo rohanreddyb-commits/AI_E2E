@@ -1,5 +1,5 @@
 import type { Page, Locator } from 'playwright';
-import { ExecutionMetadata, HealingContext, HealingResult, ActionType } from '../core/types';
+import { ExecutionMetadata, HealingContext, HealingResult, ActionType, HealingTimeoutException, StateDerailmentException } from '../core/types.js';
 import { IntentEngine } from '../core/intent-engine';
 import { DOMEngine } from '../core/dom-engine';
 import { VerificationEngine } from '../services/verification-engine';
@@ -198,7 +198,7 @@ export class HealingPipeline {
         workflowMemoryMatch ? { targetType: workflowMemoryMatch.targetTypeHint, confidence: workflowMemoryMatch.confidence } : undefined
       );
       healLog('Intent', metadata, `Inferred Intent: ${JSON.stringify(context.intent)}`);
-      context.scratchpad.notes.push({
+      context.scratchpad?.notes.push({
         stage: 'INTENT_ANALYSIS',
         timestamp: new Date().toISOString(),
         note: `Inferred intent target: ${context.intent.targetType}`,
@@ -446,7 +446,6 @@ Respond with a JSON object:
     for (const xpath of validSelectors) {
       // Global timeout check
       if (Date.now() - healingStartTime > GLOBAL_TIMEOUT_MS) {
-        const { HealingTimeoutException } = await import('../core/types');
         throw new HealingTimeoutException(`Healing time budget exceeded (${GLOBAL_TIMEOUT_MS}ms). Aborting fallback loop.`);
       }
 
@@ -508,7 +507,6 @@ Respond with a JSON object:
             if (verificationResult.verifiedMethod?.includes('URL_MUTATION')) {
               this.consecutiveLooseMutations++;
               if (this.consecutiveLooseMutations >= 3) {
-                const { StateDerailmentException } = await import('../core/types');
                 throw new StateDerailmentException('State derailed: 3 consecutive loose URL mutations detected.');
               }
             } else {
