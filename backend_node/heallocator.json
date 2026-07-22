@@ -1,23 +1,15 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-07-21T07:58:32.742Z",
-  "totalCachedSelectors": 2,
+  "updatedAt": "2026-07-21T16:51:11.864Z",
+  "totalCachedSelectors": 1,
   "selectors": {
     "div[data-component-type='s-search-result'] h2 a": {
       "originalSelector": "div[data-component-type='s-search-result'] h2 a",
-      "healedSelector": "div#anonCarousel3 > ol > li > div > div > div > div:nth-of-type(2) > div > div:nth-of-type(2) > a",
-      "healedXPath": "id(\"anonCarousel3\")/OL[1]/LI[1]/DIV[1]/DIV[1]/DIV[1]/DIV[2]/DIV[1]/DIV[2]/A[1]",
+      "healedSelector": "//a[@href and contains(@href, '/dp/')]",
+      "healedXPath": "//a[@href and contains(@href, '/dp/')]",
       "confidence": 0.95,
       "verificationMethod": "AI_HEALED",
-      "updatedAt": "2026-07-21T07:58:32.683Z"
-    },
-    "input#add-to-cart-button": {
-      "originalSelector": "input#add-to-cart-button",
-      "healedSelector": "a#nav-cart",
-      "healedXPath": "id(\"nav-cart\")",
-      "confidence": 0.95,
-      "verificationMethod": "AI_HEALED",
-      "updatedAt": "2026-07-21T07:41:25.715Z"
+      "updatedAt": "2026-07-21T16:51:11.864Z"
     }
   }
 }

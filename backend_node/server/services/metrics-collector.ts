@@ -1,4 +1,4 @@
-import db from '../db/postgres.js';
+import db from '../db/sqlite.js';
 
 interface MetricData {
   attempts: number;

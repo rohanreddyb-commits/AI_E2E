@@ -14,7 +14,7 @@ import reportsRouter from './controllers/reports.controller.js';
 import { healthRouter } from './routes/health.js';
 import { securityMiddleware } from './middleware/security.js';
 import { setupWsServer } from './ws/liveLog.js';
-import db from './db/postgres.js'; // Ensure database connection initializes and runs migrations
+import db from './db/sqlite.js'; // Ensure database connection initializes and runs migrations
 import { generateSpecCode } from './services/specWriter.js';
 
 dotenv.config();
@@ -67,6 +67,30 @@ app.use('/reports', (req: express.Request, res: express.Response, next: express.
     }
   }
 }));
+
+// Endpoint for downloading recorded execution video files with attachment headers
+app.get('/api/reports/download-video', (req: express.Request, res: express.Response) => {
+  const rawPath = (req.query.path as string || '').replace(/^\/reports\//, '').replace(/^\/+/, '');
+  if (!rawPath) {
+    return res.status(400).json({ error: 'Missing video path parameter' });
+  }
+
+  const reportsDir = path.resolve(__dirname, '../reports');
+  const fullPath = path.resolve(reportsDir, rawPath);
+
+  // Security check: ensure path is inside reportsDir and file exists
+  if (!fullPath.startsWith(reportsDir) || !fs.existsSync(fullPath)) {
+    return res.status(404).json({ error: 'Video file not found' });
+  }
+
+  const filename = path.basename(fullPath);
+  res.setHeader('Content-Type', 'video/webm');
+  res.download(fullPath, filename, (err) => {
+    if (err && !res.headersSent) {
+      res.status(500).json({ error: 'Failed to stream video file' });
+    }
+  });
+});
 
 // Global Express error handler
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {

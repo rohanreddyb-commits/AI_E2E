@@ -10,7 +10,7 @@ import {
   broadcastNetworkToWebSocket
 } from '../ws/liveLog.js';
 import { finalizeRun } from './reporter.js';
-import db from '../db/postgres.js';
+import db from '../db/sqlite.js';
 import { RetryManager } from './retry-manager.js';
 
 export const activeProcesses = new Map<string, ChildProcess>();

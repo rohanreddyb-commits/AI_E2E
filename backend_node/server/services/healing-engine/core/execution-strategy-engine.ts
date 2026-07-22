@@ -42,13 +42,13 @@ export class ExecutionStrategyEngine {
   private strategiesFor(action: ActionType): ExecutionStrategy[] {
     switch (action) {
       case 'INPUT':
-        return ['STANDARD', 'FOCUS_THEN_FILL', 'RETRY_AFTER_WAIT'];
+        return ['SCROLL_THEN_CLICK', 'STANDARD', 'FOCUS_THEN_FILL', 'RETRY_AFTER_WAIT'];
       case 'SELECT':
-        return ['STANDARD', 'RETRY_AFTER_WAIT'];
+        return ['SCROLL_THEN_CLICK', 'STANDARD', 'RETRY_AFTER_WAIT'];
       case 'HOVER':
-        return ['STANDARD', 'SCROLL_THEN_CLICK', 'RETRY_AFTER_WAIT'];
+        return ['SCROLL_THEN_CLICK', 'STANDARD', 'RETRY_AFTER_WAIT'];
       default: // CLICK and anything clickable
-        return ['STANDARD', 'SCROLL_THEN_CLICK', 'HOVER_THEN_CLICK', 'FORCE_CLICK', 'RETRY_AFTER_WAIT'];
+        return ['SCROLL_THEN_CLICK', 'STANDARD', 'HOVER_THEN_CLICK', 'FORCE_CLICK', 'RETRY_AFTER_WAIT'];
     }
   }
 

@@ -1,6 +1,6 @@
 import { healWarn } from '../core/logger';
 import { WorkflowIntent } from '../core/workflow-context';
-import db from '../../../db/postgres';
+import db from '../../../db/sqlite';
 
 export interface WorkflowMemoryMatch {
   workflowIntent: WorkflowIntent;

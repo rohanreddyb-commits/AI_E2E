@@ -8,6 +8,9 @@ export interface HealedLocatorEntry {
   confidence: number;
   verificationMethod?: string;
   updatedAt: string;
+  originalTag?: string;
+  healedTag?: string;
+  actionType?: string;
 }
 
 export class HeallocatorCache {
@@ -34,15 +37,41 @@ export class HeallocatorCache {
     }
   }
 
-  public get(originalSelector: string): HealedLocatorEntry | null {
+  public get(originalSelector: string, intentContext?: { action?: string; targetType?: string }): HealedLocatorEntry | null {
     if (!originalSelector) return null;
     const entry = this.cache[originalSelector] || null;
-    if (entry && entry.healedSelector && (entry.healedSelector.includes('headlineContainer') || entry.healedSelector.includes('Shop the'))) {
-      delete this.cache[originalSelector];
-      this.saveCache();
+    if (!entry || !entry.healedSelector) return null;
+
+    // Reject known problematic or junk selectors
+    if (entry.healedSelector.includes('headlineContainer') || entry.healedSelector.includes('Shop the')) {
+      this.evict(originalSelector);
       return null;
     }
+
+    // STRICT HEALING CACHE VALIDATION (Semantic Type Alignment Check)
+    if (intentContext) {
+      const isOriginalActionable = /button|btn|submit|input|add-to-cart|add_to_cart/i.test(originalSelector) ||
+        (intentContext.action && ['CLICK', 'INPUT', 'SELECT'].includes(intentContext.action) && intentContext.action !== 'NAVIGATE');
+      const isCachedLink = /^a[#.\[]/i.test(entry.healedSelector.trim()) ||
+        /\b(nav-cart|nav-logo|header-link|nav-link)\b/i.test(entry.healedSelector);
+
+      if (isOriginalActionable && isCachedLink && intentContext.action !== 'NAVIGATE') {
+        console.warn(`[HeallocatorCache] 🚫 Evicting cached selector "${entry.healedSelector}" for "${originalSelector}": Semantic type mismatch (action trigger mapped to navigation link 'A').`);
+        this.evict(originalSelector);
+        return null;
+      }
+    }
+
     return entry;
+  }
+
+  public evict(originalSelector: string): void {
+    if (!originalSelector) return;
+    if (this.cache[originalSelector]) {
+      delete this.cache[originalSelector];
+      this.saveCache();
+      console.log(`[HeallocatorCache] Evicted entry for selector: "${originalSelector}"`);
+    }
   }
 
   public set(originalSelector: string, entry: Omit<HealedLocatorEntry, 'originalSelector' | 'updatedAt'>): void {
@@ -73,3 +102,4 @@ export class HeallocatorCache {
 }
 
 export const heallocatorCache = new HeallocatorCache();
+

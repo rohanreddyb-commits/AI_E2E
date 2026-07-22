@@ -156,3 +156,27 @@ export function broadcastNetworkToWebSocket(runId: string, message: string): voi
     }
   }
 }
+
+/**
+ * Broadcasts live scratchpad state updates of a run to all connected clients.
+ */
+export function broadcastScratchpadToWebSocket(runId: string, scratchpad: any): void {
+  const payload = JSON.stringify({
+    runId,
+    type: 'scratchpad',
+    scratchpad,
+  });
+
+  const runClients = clientsByRun.get(runId);
+  if (runClients) {
+    for (const client of runClients) {
+      if (client.readyState === WebSocket.OPEN) {
+        try {
+          client.send(payload);
+        } catch (err) {
+          console.error(`[WS] Error sending scratchpad packet to client:`, err);
+        }
+      }
+    }
+  }
+}

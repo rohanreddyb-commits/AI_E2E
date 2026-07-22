@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import fs from 'fs';
 import path from 'path';
-import db from '../db/postgres.js';
+import db from '../db/sqlite.js';
 
 const router = Router();
 

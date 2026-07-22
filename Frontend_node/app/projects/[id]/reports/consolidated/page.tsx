@@ -19,9 +19,14 @@ export default function ConsolidatedReportsPage() {
       .finally(() => setLoading(false));
   }, [id]);
 
+  const isPassedStatus = (status?: string) => ['passed', 'completed', 'success'].includes((status || '').toLowerCase());
+
   if (loading) {
     return <div className="p-8 flex items-center gap-2"><Activity className="animate-spin text-text-secondary" /> Loading reports...</div>;
   }
+
+  const passedCount = reports.filter(r => isPassedStatus(r.overall_status)).length;
+  const failedCount = reports.filter(r => !isPassedStatus(r.overall_status)).length;
 
   return (
     <div className="flex-1 overflow-y-auto p-8 bg-bg-page">
@@ -39,13 +44,13 @@ export default function ConsolidatedReportsPage() {
           <h3 className="text-text-secondary font-medium mb-2">Total Reports</h3>
           <span className="text-4xl font-bold text-text-primary">{reports.length}</span>
         </div>
-        <div className="bg-bg-surface p-6 rounded-xl border border-success-bg/30 shadow-sm flex flex-col justify-center items-center">
-          <h3 className="text-success font-medium mb-2 flex items-center gap-2"><CheckCircle size={18} /> Passed</h3>
-          <span className="text-4xl font-bold text-success">{reports.filter(r => r.overall_status === 'passed').length}</span>
+        <div className="bg-bg-surface p-6 rounded-xl border border-emerald-500/30 shadow-sm flex flex-col justify-center items-center">
+          <h3 className="text-emerald-400 font-medium mb-2 flex items-center gap-2"><CheckCircle size={18} /> Passed</h3>
+          <span className="text-4xl font-bold text-emerald-400">{passedCount}</span>
         </div>
         <div className="bg-bg-surface p-6 rounded-xl border border-fail/30 shadow-sm flex flex-col justify-center items-center">
           <h3 className="text-fail font-medium mb-2 flex items-center gap-2"><XCircle size={18} /> Failed</h3>
-          <span className="text-4xl font-bold text-fail">{reports.filter(r => r.overall_status === 'failed').length}</span>
+          <span className="text-4xl font-bold text-fail">{failedCount}</span>
         </div>
       </div>
 
@@ -71,8 +76,10 @@ export default function ConsolidatedReportsPage() {
                   >
                     <Download size={14} /> Download Report
                   </a>
-                  <span className={`px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider ${
-                    report.overall_status === 'passed' ? 'bg-success-bg text-success' : 'bg-fail-bg text-fail'
+                  <span className={`px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider border ${
+                    isPassedStatus(report.overall_status) 
+                      ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' 
+                      : 'bg-red-500/10 border-red-500/20 text-red-400'
                   }`}>
                     {report.overall_status}
                   </span>

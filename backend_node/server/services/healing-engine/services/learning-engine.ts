@@ -1,6 +1,7 @@
 import { HealingResult, HealingContext } from '../core/types';
 import { healLog, healWarn } from '../core/logger';
-import db from '../../../db/postgres';
+import db from '../../../db/sqlite';
+import { broadcastScratchpadToWebSocket } from '../../../ws/liveLog';
 
 const RECORD_CALLBACK_TIMEOUT_MS = 3000;
 
@@ -9,7 +10,7 @@ export class LearningEngine {
    * Records a healing attempt (success or failure) to improve future executions.
    */
   public async recordAttempt(context: HealingContext, result: HealingResult): Promise<void> {
-    // In a production system, this would write to a Database (e.g., PostgreSQL for telemetry)
+    // Writes telemetry to local SQLite database
     // and a Vector Database (e.g., Pinecone, pgvector) for embedding updates.
 
     const logEntry = {
@@ -26,10 +27,17 @@ export class LearningEngine {
       verificationMethod: result.verifiedMethod,
       executionTimeMs: result.executionTimeMs,
       confidence: result.selectedCandidate?.confidence || 0,
-      error: result.error
+      error: result.error,
+      scratchpad: context.scratchpad || null
     };
 
     healLog('Learning', context.metadata, 'Recorded Healing Attempt:', logEntry);
+
+    if (context.scratchpad && context.metadata.runId && context.metadata.runId !== 'local') {
+      try {
+        broadcastScratchpadToWebSocket(context.metadata.runId, context.scratchpad);
+      } catch {}
+    }
 
     // Send to backend API to update the database
     if (result.success && result.selectedCandidate && context.metadata.runId !== 'local') {

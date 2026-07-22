@@ -90,6 +90,7 @@ export async function executeActionWithHealing(
 
   try {
     const locator = activePage.locator(originalSelector).first();
+    await locator.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
     await locator.waitFor({ state: 'visible', timeout: 5000 });
 
     if (actionType === 'click') {
@@ -97,6 +98,7 @@ export async function executeActionWithHealing(
     } else if (actionType === 'type') {
       await locator.fill(value, { timeout: 5000 });
     } else if (actionType === 'verify') {
+      await locator.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
       const isVisible = await locator.isVisible().catch(() => false);
       if (isVisible) {
         healLog('Success', logCtx, `Original verification action succeeded on ${originalSelector}`);

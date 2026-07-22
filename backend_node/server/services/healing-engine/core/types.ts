@@ -64,6 +64,19 @@ export interface ExecutionMetadata {
   semanticIntent?: string;
 }
 
+export interface ScratchpadEntry {
+  stage: string;
+  timestamp: string;
+  note: string;
+  details?: Record<string, any>;
+}
+
+export interface ScratchpadState {
+  goal: string;
+  failedSelector: string;
+  notes: ScratchpadEntry[];
+}
+
 export interface HealingContext {
   metadata: ExecutionMetadata;
   failedSelector: string;
@@ -72,6 +85,7 @@ export interface HealingContext {
   intent?: BusinessIntent;
   fingerprint?: import('./fingerprint-engine').PageFingerprint;
   workflowIntent?: import('./workflow-context').WorkflowIntent;
+  scratchpad?: ScratchpadState;
 }
 
 export interface RankingScores {
@@ -112,5 +126,6 @@ export interface HealingResult {
   healedXPath?: string;
   confidence?: number;
   verificationMethod?: string;
+  scratchpad?: ScratchpadState;
 }
 

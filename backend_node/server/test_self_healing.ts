@@ -2,7 +2,7 @@ import http from 'http';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import db from './db/postgres.js';
+import db from './db/sqlite.js';
 import { compileFlowToPlaywright } from './services/flow-engine/compiler.js';
 import { spawn } from 'child_process';
 import net from 'net';
@@ -90,8 +90,8 @@ async function executeTest() {
     );
   `);
 
-  // 2. Clear old mock data and seed PostgreSQL database
-  console.log('[Verification Agent] Seeding PostgreSQL database sandbox variables...');
+  // 2. Clear old mock data and seed SQLite database
+  console.log('[Verification Agent] Seeding SQLite database sandbox variables...');
   await db.prepare("DELETE FROM runs WHERE id = ?").run(runId);
   await db.prepare("DELETE FROM test_flows WHERE id = ?").run(flowId);
   await db.prepare("DELETE FROM flow_steps WHERE flow_id = ?").run(flowId);
@@ -199,7 +199,7 @@ async function executeTest() {
 
         if (step?.target_selector && step.target_selector.includes('healed-btn-new')) {
           console.log('\n===============================================================');
-          console.log('[Agent Result] SUCCESS: Selector successfully healed and updated to semantic locator in PostgreSQL!');
+          console.log('[Agent Result] SUCCESS: Selector successfully healed and updated to semantic locator in SQLite!');
           console.log('===============================================================\n');
           process.exit(0);
         } else {

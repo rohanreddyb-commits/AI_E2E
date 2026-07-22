@@ -3,7 +3,7 @@ import path from 'path';
 import dotenv from 'dotenv';
 import { z } from 'zod';
 import { nanoid } from 'nanoid';
-import db from '../db/postgres.js';
+import db from '../db/sqlite.js';
 import { qwenJson } from '../llm/qwen.js';
 import { BugReport } from '../models/types.js';
 

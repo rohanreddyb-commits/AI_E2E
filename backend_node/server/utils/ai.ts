@@ -62,7 +62,7 @@ export async function generateCompletion(systemPrompt: string, userMessage: stri
           temperature: 0.1,
           response_format: requireJson ? { type: 'json_object' } : undefined
         }, {
-          timeout: 30000
+          timeout: 8000
         });
 
         console.log(`[AI] Gemini (${geminiModel}) responded in ${Date.now() - startedAt}ms`);
@@ -76,7 +76,7 @@ export async function generateCompletion(systemPrompt: string, userMessage: stri
         console.warn(`[AI] Gemini model ${geminiModel} call failed after ${elapsed}ms (${geminiErr.message})...`);
         // On rate-limit (429), wait before trying next model
         if (geminiErr.status === 429 || (geminiErr.message && geminiErr.message.includes('429'))) {
-          await new Promise(r => setTimeout(r, 2000));
+          await new Promise(r => setTimeout(r, 300));
         }
       }
     }

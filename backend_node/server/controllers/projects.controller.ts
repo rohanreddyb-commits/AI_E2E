@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { nanoid } from 'nanoid';
-import db from '../db/postgres.js';
+import db from '../db/sqlite.js';
 import { runDiscovery } from '../services/discovery.js';
 import { encrypt, decrypt } from '../utils/crypto.js';
 

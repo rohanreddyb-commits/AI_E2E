@@ -14,16 +14,28 @@ import { executionStrategyEngine } from '../core/execution-strategy-engine';
 import { healingMetrics, ResolutionSource } from '../core/healing-metrics';
 import { healLog, healWarn } from '../core/logger';
 import { heallocatorCache } from '../services/heallocator-cache';
-import db from '../../../db/postgres';
+import db from '../../../db/sqlite';
 import { generateCompletion } from '../../../utils/ai';
 
 type ActionExecutor = (locator: Locator, value?: string) => Promise<void>;
 
 const ACTION_EXECUTORS: Partial<Record<ActionType, ActionExecutor>> = {
-  CLICK: (locator) => locator.click({ timeout: 5000 }),
-  INPUT: (locator, value) => locator.fill(value || '', { timeout: 5000 }),
-  HOVER: (locator) => locator.hover({ timeout: 5000 }),
-  SELECT: async (locator, value) => { await locator.selectOption(value || '', { timeout: 5000 }); }
+  CLICK: async (locator) => {
+    await locator.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
+    await locator.click({ timeout: 5000 });
+  },
+  INPUT: async (locator, value) => {
+    await locator.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
+    await locator.fill(value || '', { timeout: 5000 });
+  },
+  HOVER: async (locator) => {
+    await locator.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
+    await locator.hover({ timeout: 5000 });
+  },
+  SELECT: async (locator, value) => {
+    await locator.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
+    await locator.selectOption(value || '', { timeout: 5000 });
+  }
 };
 
 // Candidates carrying a CandidateRanker score >= this bar are treated as
@@ -107,7 +119,7 @@ export class HealingPipeline {
     healingMetrics.beginAttempt();
 
     // Stage 0: Check heallocator.json cache for instant recovery
-    const cachedEntry = heallocatorCache.get(failedSelector);
+    const cachedEntry = heallocatorCache.get(failedSelector, { action });
     if (cachedEntry && cachedEntry.healedSelector) {
       healLog('Cache', metadata, `⚡ Heallocator cache hit for "${failedSelector}" -> "${cachedEntry.healedSelector}"`);
       const cachedLoc = page.locator(cachedEntry.healedSelector).first();
@@ -132,7 +144,8 @@ export class HealingPipeline {
           };
         }
       } catch (cacheErr: any) {
-        healWarn('Cache', metadata, `Cached selector "${cachedEntry.healedSelector}" failed execution: ${cacheErr.message}. Falling through to AI pipeline.`);
+        healWarn('Cache', metadata, `Cached selector "${cachedEntry.healedSelector}" failed execution: ${cacheErr.message}. Evicting from cache and falling through to AI pipeline.`);
+        heallocatorCache.evict(failedSelector);
       }
     }
 
@@ -143,11 +156,24 @@ export class HealingPipeline {
       // Proceed even if not fully idle
     }
 
+    const scratchpadNotes: import('../core/types').ScratchpadEntry[] = [
+      {
+        stage: 'INITIATE',
+        timestamp: new Date().toISOString(),
+        note: `Initiated self-healing for failed selector: ${failedSelector} (${action})`
+      }
+    ];
+
     const context: HealingContext = {
       metadata,
       failedSelector,
       errorMessage: 'Element not found or not interactable',
-      snapshot: { url: '', title: '', viewport: { width: 0, height: 0 }, elements: [] }
+      snapshot: { url: '', title: '', viewport: { width: 0, height: 0 }, elements: [] },
+      scratchpad: {
+        goal: metadata.businessStory || `Execute ${action} on ${failedSelector}`,
+        failedSelector,
+        notes: scratchpadNotes
+      }
     };
 
     try {
@@ -172,6 +198,12 @@ export class HealingPipeline {
         workflowMemoryMatch ? { targetType: workflowMemoryMatch.targetTypeHint, confidence: workflowMemoryMatch.confidence } : undefined
       );
       healLog('Intent', metadata, `Inferred Intent: ${JSON.stringify(context.intent)}`);
+      context.scratchpad.notes.push({
+        stage: 'INTENT_ANALYSIS',
+        timestamp: new Date().toISOString(),
+        note: `Inferred intent target: ${context.intent.targetType}`,
+        details: { action: context.intent.action, expectedOutcome: context.intent.expectedOutcome }
+      });
 
       if (workflowMemoryMatch) {
         context.workflowIntent = workflowMemoryMatch.workflowIntent;
@@ -332,10 +364,11 @@ Available interactive elements on the page (first 100 elements with parent hiera
 ${formattedElements}
 
 CRITICAL SELECTOR SELECTION RULES:
-1. PRODUCT LINKS (targetType contains 'PRODUCT' or 'SEARCH_RESULT'): You MUST use XPath based on href pattern: //a[contains(@href, '/dp/')] — this reliably targets Amazon product detail page links. Do NOT use aria-label, do NOT use Store headers or brand advertising banners ('headlineContainer', 'Shop the ... Store', 'Sponsored').
-2. For other intents, provide precise, robust XPath starting with //.
-3. Strictly ignore elements that are visually hidden, disabled, or inside ad iframes.
-4. Prefer attribute-based selectors (id, data-testid, name) over text or aria-label when available.
+1. PRODUCT LINKS (targetType contains 'PRODUCT' or 'SEARCH_RESULT'): You MUST target main search result title heading links (e.g. //div[contains(@data-component-type, 's-search-result')]//h2/a or //div[contains(@data-component-type, 's-search-result')]//h2//a[contains(@href, '/dp/')]). Do NOT target product image anchors without h2 or star rating buttons. NEVER use bare un-scoped //a[contains(@href, '/dp/')] as it matches hidden widget/carousel accessory items.
+2. ADD TO CART BUTTONS (targetType contains 'ADD_TO_CART'): Target //input[@id='add-to-cart-button'] or //input[@name='submit.add-to-cart'] or //button[@name='submit.add-to-cart'] or //input[contains(@id, 'add-to-cart')].
+3. For other intents, provide precise, robust XPath starting with //.
+4. Strictly ignore elements that are visually hidden, disabled, or inside ad iframes.
+5. Prefer attribute-based selectors (id, data-testid, name) over text or aria-label when available.
 
 Analyze the interactive elements and determine the top 3-5 best selectors to fulfill the intent.
 Respond with a JSON object:
@@ -483,23 +516,33 @@ Respond with a JSON object:
             }
             return verificationResult;
           } else {
-            healLog('Verify', metadata, `Verification FAILED for selector ${xpath}.`);
+            healLog('Verify', metadata, `🚫 Verification FAILED for candidate selector ${xpath} (${verificationResult.verifiedMethod || 'UNVERIFIED'}). Evicting cache and rolling back.`);
+            heallocatorCache.evict(context.failedSelector);
+            if (metadata.projectId) {
+              await this.historicalStore.recordHistoricalFailure(metadata.projectId, context.failedSelector, xpath);
+            }
           }
         }
       } catch (execError: any) {
-        healLog('Failure', metadata, `Execution error for selector ${xpath}: ${execError.message}`);
+        // Check if the action actually succeeded by triggering page navigation or state change
+        try {
+          const postExecVerification = await this.verificationEngine.verifyAction(page, candidate, context);
+          if (postExecVerification && postExecVerification.success) {
+            healLog('Success', metadata, `Action succeeded via ${postExecVerification.verifiedMethod} despite click notice: ${execError.message}`);
+            return postExecVerification;
+          }
+        } catch (_) {}
+
+        healLog('Failure', metadata, `Execution error for selector ${xpath}: ${execError.message}. Evicting cache entry.`);
+        heallocatorCache.evict(context.failedSelector);
+        if (metadata.projectId) {
+          await this.historicalStore.recordHistoricalFailure(metadata.projectId, context.failedSelector, xpath);
+        }
 
         const errMsg = execError.message.toLowerCase();
         if (errMsg.includes('not an <input>') || errMsg.includes('not visible') || errMsg.includes('role') || errMsg.includes('intercepted') || errMsg.includes('not checkable')) {
           healLog('Verify', metadata, `Hard Guard triggered: Structural mismatch detected. Fast failing candidate.`);
-          continue; // Skip fallback verify
-        }
-
-        // Fallback to basic URL mutation verify if element execution failed but maybe it triggered a navigation anyway?
-        const fallbackVerify = await this.verificationEngine.verifyAction(page, candidate, context).catch(() => ({ success: false } as HealingResult));
-        if (fallbackVerify.success) {
-          healLog('Success', metadata, `Execution failed but URL mutation verified success anyway!`);
-          return fallbackVerify;
+          continue;
         }
       }
     }
@@ -514,6 +557,7 @@ Respond with a JSON object:
     healingStartTime: number,
     source: ResolutionSource
   ): void {
+    result.scratchpad = context.scratchpad;
     this.circuitBreaker.recordAttempt(result.success, Date.now() - healingStartTime);
     if (result.success) {
       healingMetrics.recordSource(source);

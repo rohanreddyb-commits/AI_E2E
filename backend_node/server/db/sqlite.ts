@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
 
-// Load dotenv relative to this file's position (server/db/postgres.ts -> ../../.env)
+// Load dotenv relative to this file's position (server/db/sqlite.ts -> ../../.env)
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 const dbPath = path.resolve(__dirname, '../..', process.env.SQLITE_PATH ?? 'data/unisys.db');
@@ -300,8 +300,7 @@ async function initSchema() {
       CREATE INDEX IF NOT EXISTS idx_workflow_patterns_intent ON workflow_patterns(project_id, workflow_intent);
     `);
 
-    // Safety net for databases created by an older version of this schema
-    // (mirrors the ALTER TABLE ADD COLUMN patches this file used to run against Postgres).
+    // Safety net for database schema columns
     ensureColumn('healed_selectors_history', 'fingerprint_hash', 'TEXT');
     ensureColumn('healed_selectors_history', 'intent_target_type', 'TEXT');
     ensureColumn('healed_selectors_history', 'workflow_intent', 'TEXT');

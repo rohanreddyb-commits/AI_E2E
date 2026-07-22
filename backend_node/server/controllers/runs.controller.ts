@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { nanoid } from 'nanoid';
-import db from '../db/postgres.js';
+import db from '../db/sqlite.js';
 import { executionManager } from '../services/executor.js';
 import { generateCompletion } from '../utils/ai.js';
 import { healLimiter, validateRequest, RunSchema, HealRequestSchema } from '../middleware/security.js';
