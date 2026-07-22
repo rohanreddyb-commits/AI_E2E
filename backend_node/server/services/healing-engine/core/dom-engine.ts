@@ -7,9 +7,19 @@ export class DOMEngine {
    * This is executed inside the browser context to be fast and avoid heavy IPC overhead.
    */
   public async captureSnapshot(page: Page, targetIntent?: string): Promise<SemanticSnapshot> {
-    const url = page.url();
-    const title = await page.title();
-    const viewport = page.viewportSize() || { width: 1920, height: 1080 };
+    if (!page || page.isClosed()) {
+      return { url: '', title: '', viewport: { width: 1920, height: 1080 }, elements: [] };
+    }
+
+    let url = '';
+    let title = '';
+    try {
+      url = page.url();
+      title = await page.title();
+    } catch (_) {
+      // Safe fallback if page context or title is unavailable during navigation
+    }
+    const viewport = (page.viewportSize && page.viewportSize()) || { width: 1920, height: 1080 };
 
     // Inject and execute a script to gather the semantic snapshot directly in the browser
     const script = `
@@ -157,13 +167,21 @@ export class DOMEngine {
       return results.slice(0, 50);
     `;
 
-    const elements: ElementSnapshot[] = await page.evaluate(`(() => { ${script} })()`);
+    let elements: ElementSnapshot[] = [];
+    try {
+      if (page && !page.isClosed()) {
+        elements = await page.evaluate(`(() => { ${script} })()`);
+      }
+    } catch (evalErr: any) {
+      // Return empty elements if page evaluates while closing or navigating
+      elements = [];
+    }
 
     return {
       url,
       title,
       viewport,
-      elements
+      elements: elements || []
     };
   }
 }

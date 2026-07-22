@@ -1,7 +1,7 @@
 import express from 'express';
 import http from 'http';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'fs';
 import dotenv from 'dotenv';
 import cors from 'cors';
 
@@ -14,13 +14,10 @@ import reportsRouter from './controllers/reports.controller.js';
 import { healthRouter } from './routes/health.js';
 import { securityMiddleware } from './middleware/security.js';
 import { setupWsServer } from './ws/liveLog.js';
-import db from './db/postgres.js'; // Ensure database connection initializes and runs migrations
+import db from './db/sqlite.js'; // Ensure database connection initializes and runs migrations
 import { generateSpecCode } from './services/specWriter.js';
 
 dotenv.config();
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = Number(process.env.PORT ?? 8000);
@@ -41,8 +38,56 @@ app.use('/api', reportsRouter);
 app.use('/api', healthRouter);
 
 // Serve static reports/screenshots/videos from the reports directory
+// with proper CORS + Content-Type headers for video streaming/playback
 const reportsDir = path.resolve(__dirname, '../reports');
-app.use('/reports', express.static(reportsDir));
+app.use('/reports', (req: express.Request, res: express.Response, next: express.NextFunction) => {
+  // Explicitly allow the frontend origin so the browser can load media
+  const allowedOrigin = process.env.FRONTEND_URL || 'http://localhost:3000';
+  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Access-Control-Allow-Headers', 'Range, Content-Type');
+  res.setHeader('Access-Control-Expose-Headers', 'Content-Range, Content-Length, Accept-Ranges');
+  // Allow byte-range requests so the HTML5 <video> element can seek/stream
+  res.setHeader('Accept-Ranges', 'bytes');
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(200);
+  }
+  next();
+}, express.static(reportsDir, {
+  setHeaders(res, filePath) {
+    if (filePath.endsWith('.webm')) {
+      res.setHeader('Content-Type', 'video/webm');
+    } else if (filePath.endsWith('.mp4')) {
+      res.setHeader('Content-Type', 'video/mp4');
+    } else if (filePath.endsWith('.png') || filePath.endsWith('.jpg')) {
+      res.setHeader('Content-Type', filePath.endsWith('.png') ? 'image/png' : 'image/jpeg');
+    }
+  }
+}));
+
+// Endpoint for downloading recorded execution video files with attachment headers
+app.get('/api/reports/download-video', (req: express.Request, res: express.Response) => {
+  const rawPath = (req.query.path as string || '').replace(/^\/reports\//, '').replace(/^\/+/, '');
+  if (!rawPath) {
+    return res.status(400).json({ error: 'Missing video path parameter' });
+  }
+
+  const reportsDir = path.resolve(__dirname, '../reports');
+  const fullPath = path.resolve(reportsDir, rawPath);
+
+  // Security check: ensure path is inside reportsDir and file exists
+  if (!fullPath.startsWith(reportsDir) || !fs.existsSync(fullPath)) {
+    return res.status(404).json({ error: 'Video file not found' });
+  }
+
+  const filename = path.basename(fullPath);
+  res.setHeader('Content-Type', 'video/webm');
+  res.download(fullPath, filename, (err) => {
+    if (err && !res.headersSent) {
+      res.status(500).json({ error: 'Failed to stream video file' });
+    }
+  });
+});
 
 // Global Express error handler
 app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {

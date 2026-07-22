@@ -44,7 +44,7 @@ export class VerificationEngine {
       if (context.intent) {
         const category = this.classifyBusinessOutcome(context.intent);
         if (category !== 'GENERIC') {
-          const outcome = await this.verifyBusinessOutcome(page, category, preActionSnapshot);
+          const outcome = await this.verifyBusinessOutcome(page, category, preActionSnapshot, candidate);
           healingMetrics.recordOutcomeValidation(outcome.decisive, outcome.success);
           if (outcome.decisive) {
             return {
@@ -57,7 +57,7 @@ export class VerificationEngine {
         }
       }
 
-      // 1. Check URL Mutation
+      // 1. Check URL Mutation (Strict Navigation & State Transition Verification)
       const currentUrl = page.url();
       if (currentUrl !== preActionSnapshot.url) {
         try {
@@ -67,13 +67,30 @@ export class VerificationEngine {
           const isTrivialHashChange = urlObj.origin === oldUrlObj.origin && urlObj.pathname === oldUrlObj.pathname && urlObj.search === oldUrlObj.search;
           
           if (!isTrivialHashChange) {
+            const candidateTag = candidate.element?.tag || '';
+            const isNavAction = intentAction === 'NAVIGATE' || context.intent?.targetType === 'NAVIGATION_LINK';
+            const isButtonOrActionTrigger = /button|btn|submit|input|add-to-cart|add_to_cart/i.test(context.failedSelector) ||
+              (intentAction && ['CLICK', 'INPUT'].includes(intentAction) && !isNavAction);
+
+            // Reject false positive navigations: if original was a button/action, but candidate clicked link 'A' causing navigation without state change
+            if (isButtonOrActionTrigger && candidateTag === 'a' && !isNavAction) {
+              healWarn('Verify', context.metadata, `🚫 Rejected URL mutation: False-positive navigation detected (original action trigger mapped to link 'A' leading to ${currentUrl}).`);
+              return {
+                success: false,
+                selectedCandidate: candidate,
+                verifiedMethod: 'FALSE_POSITIVE_NAVIGATION_REJECTED',
+                executionTimeMs: Date.now() - startTime,
+                error: 'False positive navigation detected: action trigger mapped to navigation link.'
+              };
+            }
+
             if (intentAction === 'INPUT' && context.intent?.targetType === 'SEARCH_BAR') {
               const searchParams = urlObj.search.toLowerCase() + urlObj.pathname.toLowerCase();
               if (searchParams.includes('keyword') || searchParams.includes('search') || searchParams.includes('q=') || urlObj.search.length > 2) {
                 success = true;
                 verifiedMethod = 'URL_MUTATION_STRICT_SEARCH';
               }
-            } else {
+            } else if (isNavAction || intentAction === 'CLICK') {
               success = true;
               verifiedMethod = 'URL_MUTATION';
             }
@@ -92,7 +109,7 @@ export class VerificationEngine {
         }
       }
 
-      // 3. Check DOM Mutation
+      // 3. Check State-Aware DOM Mutation & Element State Transitions
       if (!success) {
         const postActionSnapshot = await this.domEngine.captureSnapshot(page);
         const preCount = preActionSnapshot.elements.length;
@@ -113,16 +130,20 @@ export class VerificationEngine {
         }
       }
 
-      // 4. Heuristic: action executed without throwing and role/type matched expectations.
-      // Cheap and usually decisive - try it before spending an LLM call.
-      if (!success && candidate.scores.roleMatch === 1) {
-        success = true;
-        verifiedMethod = 'ACTION_COMPLETED_NO_ERROR';
+      // 4. Heuristic: action executed without throwing and candidate score is high.
+      // Do NOT allow generic ACTION_COMPLETED_NO_ERROR for anchor links when original target was a button/action.
+      const candidateTag = candidate.element?.tag || '';
+      const isButtonTrigger = /button|btn|submit|input|add-to-cart/i.test(context.failedSelector);
+      if (!success && candidate.scores?.roleMatch === 1 && (candidate.scores?.totalScore || 0) >= 0.7) {
+        if (!(isButtonTrigger && candidateTag === 'a')) {
+          success = true;
+          verifiedMethod = 'ACTION_COMPLETED_NO_ERROR';
+        }
       }
 
-      // 5. LLM Verification - last resort, only when heuristics above were inconclusive.
+      // 5. LLM Verification - Google Gemini verification of outcome
       if (!success && context.intent) {
-        const systemPrompt = `You are an expert QA Automation Engineer. We need to verify if an action step passed.
+        const systemPrompt = `You are an expert QA Automation Engineer powered by Google Gemini. We need to verify if an action step passed.
 The user's business intent was to perform: ${intentAction} on ${context.intent.targetType}.
 Expected Outcome: ${context.intent.expectedOutcome}
 Current URL: ${currentUrl}
@@ -134,7 +155,7 @@ Return a JSON object with: { "success": true/false, "reason": "brief explanation
         const userMessage = `Context: ${context.metadata.businessStory || context.metadata.stepId}`;
 
         try {
-            healLog('Verify', context.metadata, 'Heuristics inconclusive, calling LLM to verify action outcome...');
+            healLog('Verify', context.metadata, 'Calling Gemini to verify action outcome...');
             healingMetrics.markLLMUsed();
             const responseText = await generateCompletion(systemPrompt, userMessage, true);
             const parsed = JSON.parse(responseText);
@@ -143,7 +164,7 @@ Return a JSON object with: { "success": true/false, "reason": "brief explanation
                 verifiedMethod = 'LLM_VERIFIED';
             }
         } catch (err: any) {
-             healWarn('Verify', context.metadata, `LLM verification failed: ${err.message}`);
+             healWarn('Verify', context.metadata, `Gemini verification failed: ${err.message}`);
         }
       }
 
@@ -328,7 +349,8 @@ Which element index best matches what we want to verify? Return a JSON object wi
   private async verifyBusinessOutcome(
     page: Page,
     category: BusinessOutcomeCategory,
-    preActionSnapshot: SemanticSnapshot
+    preActionSnapshot: SemanticSnapshot,
+    candidate?: HealingCandidate
   ): Promise<{ decisive: boolean; success: boolean; method: string }> {
     const inconclusive = { decisive: false, success: false, method: '' };
 
@@ -360,9 +382,37 @@ Which element index best matches what we want to verify? Return a JSON object wi
           const cartBefore = this.extractCartCount(preActionSnapshot);
           const post = await this.domEngine.captureSnapshot(page);
           const cartAfter = this.extractCartCount(post);
-          if (cartBefore === null || cartAfter === null) return inconclusive;
-          if (cartAfter > cartBefore) return { decisive: true, success: true, method: 'OUTCOME_CART_COUNT_INCREASED' };
-          return { decisive: true, success: false, method: 'OUTCOME_CART_COUNT_UNCHANGED' };
+
+          if (cartBefore !== null && cartAfter !== null && cartAfter > cartBefore) {
+            return { decisive: true, success: true, method: 'OUTCOME_CART_COUNT_INCREASED' };
+          }
+
+          // Check for cart success toast or modal/drawer in post-action DOM
+          const hasCartNotification = post.elements.some(el =>
+            /added to cart|added to basket|item added|cart updated/i.test(el.text || el.innerText || '')
+          );
+          if (hasCartNotification) {
+            return { decisive: true, success: true, method: 'OUTCOME_CART_NOTIFICATION_DETECTED' };
+          }
+
+          const hasCartDrawer = post.elements.some(el =>
+            (el.role === 'dialog' || el.role === 'alertdialog' || el.className.includes('drawer') || el.className.includes('cart')) &&
+            !preActionSnapshot.elements.some(p => p.xpath === el.xpath)
+          );
+          if (hasCartDrawer) {
+            return { decisive: true, success: true, method: 'OUTCOME_CART_DRAWER_OPENED' };
+          }
+
+          // Strict Rejection for False-Positive Navigations (e.g. clicking a#nav-cart instead of add-to-cart button)
+          const candidateTag = candidate?.element?.tag || '';
+          const candidateXPath = candidate?.element?.xpath || '';
+          const isLink = candidateTag === 'a' || candidateXPath.includes('/a[');
+
+          if (isLink || (cartBefore !== null && cartAfter !== null && cartAfter <= cartBefore)) {
+            return { decisive: true, success: false, method: 'OUTCOME_CART_COUNT_UNCHANGED' };
+          }
+
+          return inconclusive;
         }
 
         case 'SAVE': {
@@ -404,17 +454,27 @@ Which element index best matches what we want to verify? Return a JSON object wi
   /**
    * 🆕 Rapid pre-flight check to fail-fast if a candidate is invalid.
    */
-  public async preFlightCheck(page: Page, xpath: string): Promise<boolean> {
+  public async preFlightCheck(page: Page, selector: string): Promise<boolean> {
     try {
-      const locator = page.locator(`xpath=${xpath}`).first();
+      if (!page || page.isClosed()) return false;
+      const locator = this.getLocator(page, selector);
       // Fast timeout 1500ms
       await locator.waitFor({ state: 'attached', timeout: 1500 });
-      const isVisible = await locator.isVisible();
-      const isEnabled = await locator.isEnabled();
+      await locator.scrollIntoViewIfNeeded({ timeout: 1500 }).catch(() => {});
+      const isVisible = await locator.isVisible().catch(() => false);
+      const isEnabled = await locator.isEnabled().catch(() => false);
       return isVisible && isEnabled;
     } catch (e) {
       return false; // Fast fail
     }
+  }
+
+  public getLocator(page: any, selector: string) {
+    const trimmed = (selector || '').trim();
+    if (trimmed.startsWith('/') || trimmed.startsWith('id(') || trimmed.startsWith('//') || trimmed.startsWith('(')) {
+      return page.locator(`xpath=${trimmed}`).first();
+    }
+    return page.locator(trimmed).first();
   }
 }
 

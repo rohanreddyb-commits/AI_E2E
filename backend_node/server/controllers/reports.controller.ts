@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import fs from 'fs';
 import path from 'path';
-import db from '../db/postgres.js';
+import db from '../db/sqlite.js';
 
 const router = Router();
 
@@ -71,13 +71,44 @@ router.get('/runs/:runId/videos/:videoFile/download', (req, res) => {
   // Handle both bare runId and prefixed runId depending on frontend usage
   const runDir = runId.startsWith('run-') ? runId : `run-${runId}`;
   const filePath = path.join(reportsDir, runDir, videoFile);
-  
-  if (fs.existsSync(filePath)) {
-    res.download(filePath, videoFile);
+
+  if (!fs.existsSync(filePath)) {
+    return res.status(404).send('Video not found');
+  }
+
+  const stat = fs.statSync(filePath);
+  const fileSize = stat.size;
+  const range = req.headers.range;
+
+  // Set CORS headers for cross-origin video download
+  const allowedOrigin = process.env.FRONTEND_URL || 'http://localhost:3000';
+  res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Access-Control-Expose-Headers', 'Content-Range, Content-Length, Accept-Ranges');
+  res.setHeader('Content-Type', 'video/webm');
+  res.setHeader('Accept-Ranges', 'bytes');
+
+  if (range) {
+    // Handle byte-range requests for browser video seeking
+    const parts = range.replace(/bytes=/, '').split('-');
+    const start = parseInt(parts[0], 10);
+    const end = parts[1] ? parseInt(parts[1], 10) : fileSize - 1;
+    const chunkSize = end - start + 1;
+
+    res.setHeader('Content-Range', `bytes ${start}-${end}/${fileSize}`);
+    res.setHeader('Content-Length', chunkSize);
+    res.status(206);
+
+    const stream = fs.createReadStream(filePath, { start, end });
+    stream.pipe(res);
   } else {
-    res.status(404).send('Video not found');
+    // Trigger download with Content-Disposition
+    res.setHeader('Content-Length', fileSize);
+    res.setHeader('Content-Disposition', `attachment; filename="${videoFile}"`);
+    fs.createReadStream(filePath).pipe(res);
   }
 });
+
 
 // GET /api/runs/:id/download-report
 router.get('/runs/:id/download-report', async (req, res) => {

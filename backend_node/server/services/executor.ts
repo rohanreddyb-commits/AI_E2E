@@ -10,7 +10,7 @@ import {
   broadcastNetworkToWebSocket
 } from '../ws/liveLog.js';
 import { finalizeRun } from './reporter.js';
-import db from '../db/postgres.js';
+import db from '../db/sqlite.js';
 import { RetryManager } from './retry-manager.js';
 
 export const activeProcesses = new Map<string, ChildProcess>();
@@ -248,10 +248,11 @@ class ExecutionManager extends EventEmitter {
     };
 
     try {
+      const runTimeoutMs = Number(process.env.RUN_TIMEOUT_MS || '600000'); // 10 minutes default
       const timeoutPromise = new Promise((_, reject) => {
         setTimeout(() => {
-          reject(new Error(`Run ${runId} exceeded time limit of 3 minutes`));
-        }, 180000); // 3 minutes
+          reject(new Error(`Run ${runId} exceeded execution time limit of ${Math.round(runTimeoutMs / 60000)} minutes`));
+        }, runTimeoutMs);
       });
 
       const executionPromise = this.retryManager.executeWithRetry(
@@ -264,8 +265,7 @@ class ExecutionManager extends EventEmitter {
             return message.includes('timeout') ||
                    message.includes('connection') ||
                    message.includes('network') ||
-                   message.includes('ecoconnection') ||
-                   message.includes('test failed');
+                   message.includes('ecoconnection');
           },
           onRetry: (attempt, error) => {
             console.log(`[Executor] Retry ${attempt} for run ${runId} spec ${specFile}:`, error.message);
@@ -279,7 +279,11 @@ class ExecutionManager extends EventEmitter {
       this.executeNext(runId); // success, go to next
     } catch (error: any) {
       if (run.currentProc) {
-        run.currentProc.kill();
+        try {
+          run.currentProc.kill('SIGTERM');
+        } catch (_) {
+          run.currentProc.kill();
+        }
       }
       run.status = 'cancelled';
       broadcastLogToWebSocket(runId, `--- TEST FAILED, STOPPING RUN: ${error.message} ---\n`);

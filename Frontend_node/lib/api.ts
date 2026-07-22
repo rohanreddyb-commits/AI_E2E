@@ -74,7 +74,8 @@ export async function getProject(projectId: string) {
   const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}`);
   if (!response.ok) {
     if (response.status === 404) return null;
-    throw new Error('Failed to fetch project');
+    const errText = await response.text().catch(() => '');
+    throw new Error(`Failed to fetch project (${response.status}): ${errText || response.statusText}`);
   }
   return await response.json();
 }

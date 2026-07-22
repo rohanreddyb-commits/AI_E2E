@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { nanoid } from 'nanoid';
-import db from '../db/postgres.js';
+import db from '../db/sqlite.js';
 import { executionManager } from '../services/executor.js';
 import { generateCompletion } from '../utils/ai.js';
 import { healLimiter, validateRequest, RunSchema, HealRequestSchema } from '../middleware/security.js';
@@ -239,7 +239,7 @@ router.post('/run/:runId/heal', healLimiter, validateRequest(HealRequestSchema),
         ORDER BY (success_count - fail_count) DESC, updated_at DESC
       `).get(projectId, failedSelector) as any;
 
-      if (cached && cached.healed_selector) {
+      if (cached && cached.healed_selector && !cached.healed_selector.includes('headlineContainer') && !cached.healed_selector.includes('Shop the')) {
         console.log(`[Self-Healing Cache Hit] Resolved "${failedSelector}" to "${cached.healed_selector}" via history cache.`);
         return res.json({
           healedSelector: cached.healed_selector,

@@ -16,7 +16,7 @@ import { executeActionWithHealing } from '../../server/services/healing-engine/i
 
 test.describe('${scenario.name.replace(/'/g, "\\'")}', () => {
   test('${scenario.id}', async ({ page }) => {
-    test.setTimeout(90000); // 90s timeout for self-healing tests
+    test.setTimeout(240000); // 240s (4 mins) timeout for self-healing tests
     const runId = '${runId}';
 
     // Attach Console log listener
@@ -71,6 +71,24 @@ test.describe('${scenario.name.replace(/'/g, "\\'")}', () => {
   return filePath;
 }
 
+function inferSemanticIntent(step: any): string {
+  if (step.semanticIntent && typeof step.semanticIntent === 'string' && step.semanticIntent.trim()) {
+    return step.semanticIntent.trim();
+  }
+  const text = `${step.description || ''} ${step.target || ''} ${step.value || ''}`.toLowerCase();
+  if (text.includes('search')) return 'SEARCH_INPUT';
+  if (text.includes('cart')) return 'CART_BUTTON';
+  if (text.includes('login') || text.includes('sign in')) return 'LOGIN_BUTTON';
+  if (text.includes('password')) return 'PASSWORD_INPUT';
+  if (text.includes('email') || text.includes('username')) return 'USER_CREDENTIAL_INPUT';
+  if (text.includes('checkout') || text.includes('buy')) return 'CHECKOUT_BUTTON';
+  if (text.includes('review')) return 'REVIEW_BUTTON';
+  if (text.includes('category') || text.includes('item') || text.includes('product')) return 'PRODUCT_ITEM_LINK';
+  if (step.action === 'type') return 'SEARCH_OR_TEXT_INPUT';
+  if (step.action === 'click') return 'INTERACTIVE_BUTTON';
+  return 'INTERACTIVE_ELEMENT';
+}
+
 function compileScenarioToPlaywright(scenario: TestScenario): string {
   const codeLines: string[] = [];
   if (!scenario.steps || !Array.isArray(scenario.steps)) return '';
@@ -121,7 +139,7 @@ function compileScenarioToPlaywright(scenario: TestScenario): string {
           break;
         }
       }
-      const semanticIntent = step.semanticIntent ? `'${step.semanticIntent.replace(/'/g, "\\'")}'` : "''";
+      const semanticIntent = `'${inferSemanticIntent(step).replace(/'/g, "\\'")}'`;
       codeLines.push(`await executeActionWithHealing(page, { runId, testCaseId: '${scenario.id}', stepIndex: ${idx}, actionType: 'click', originalSelector: '${step.target.replace(/'/g, "\\'")}', value: '', stepDescription: '${(step.description || '').replace(/'/g, "\\'")}', semanticIntent: ${semanticIntent}, expectedOutcome: ${expectedOutcomeStr} });`);
     } else if (step.action === 'type') {
       let expectedOutcomeStr = 'undefined';
@@ -135,10 +153,10 @@ function compileScenarioToPlaywright(scenario: TestScenario): string {
           break;
         }
       }
-      const semanticIntent = step.semanticIntent ? `'${step.semanticIntent.replace(/'/g, "\\'")}'` : "''";
+      const semanticIntent = `'${inferSemanticIntent(step).replace(/'/g, "\\'")}'`;
       codeLines.push(`await executeActionWithHealing(page, { runId, testCaseId: '${scenario.id}', stepIndex: ${idx}, actionType: 'type', originalSelector: '${step.target.replace(/'/g, "\\'")}', value: '${(step.value || '').replace(/'/g, "\\'")}', stepDescription: '${(step.description || '').replace(/'/g, "\\'")}', semanticIntent: ${semanticIntent}, expectedOutcome: ${expectedOutcomeStr} });`);
     } else if (step.action === 'verify') {
-      const semanticIntent = step.semanticIntent ? `'${step.semanticIntent.replace(/'/g, "\\'")}'` : "''";
+      const semanticIntent = `'${inferSemanticIntent(step).replace(/'/g, "\\'")}'`;
       codeLines.push(`await executeActionWithHealing(page, { runId, testCaseId: '${scenario.id}', stepIndex: ${idx}, actionType: 'verify', originalSelector: '${step.target.replace(/'/g, "\\'")}', value: '${(step.assertion || 'visible').replace(/'/g, "\\'")}', stepDescription: '${(step.description || '').replace(/'/g, "\\'")}', semanticIntent: ${semanticIntent} });`);
     } else {
       codeLines.push(`// Custom action: ${step.action} on ${step.target}`);

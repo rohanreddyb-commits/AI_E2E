@@ -1,14 +1,10 @@
 import * as ort from 'onnxruntime-node';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import { ElementFeatures, RiskPrediction } from '../models/types.js';
 
 let session: ort.InferenceSession | null = null;
 let modelLoadAttempted = false;
 let modelAvailable = false;
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 /**
  * Loads the ONNX model session. If no trained model is present (e.g. a fresh checkout

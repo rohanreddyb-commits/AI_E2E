@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import useSWR from 'swr';
 import { useRouter } from 'next/navigation';
-import { Plus, Trash2, Globe, FolderGit2, FolderOpen, X } from 'lucide-react';
+import { Plus, Trash2, Globe, FolderGit2, FolderOpen, Search, X } from 'lucide-react';
 import styles from './dashboard.module.css';
 
 // Using the backend port we found (8000)
@@ -21,7 +21,27 @@ interface Project {
 
 export default function DashboardPage() {
   const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState('');
   const { data: projects, error, mutate } = useSWR<Project[]>(API_URL, fetcher);
+
+  const filteredProjects = (projects || []).filter(p => {
+    if (!searchQuery.trim()) return true;
+    const query = searchQuery.toLowerCase().trim();
+    if (query === 'discovery') return true;
+    return (
+      p.name.toLowerCase().includes(query) ||
+      (p.description || '').toLowerCase().includes(query) ||
+      (p.application_url || '').toLowerCase().includes(query)
+    );
+  });
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (filteredProjects.length > 0) {
+      router.push(`/projects/${filteredProjects[0].id}/discovery`);
+    }
+  };
+
   const handleDelete = async (id: string, name: string) => {
     if (!confirm(`Are you sure you want to delete the project "${name}"?`)) return;
     
@@ -59,6 +79,30 @@ export default function DashboardPage() {
           </button>
         </header>
 
+        {/* Search Bar Section */}
+        <form onSubmit={handleSearchSubmit} className="mb-6 flex gap-2">
+          <div className="relative flex-1">
+            <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <input 
+              id="search-input"
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search projects or type 'discovery'..."
+              className="w-full bg-[#18181b] border border-[#27272a] rounded-xl pl-9 pr-8 py-2.5 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition-colors"
+            />
+            {searchQuery && (
+              <button 
+                type="button" 
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white cursor-pointer"
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
+        </form>
+
         {/* Summary Section */}
         <section className={styles.summarySection}>
           <div className={styles.summaryCard}>
@@ -75,22 +119,22 @@ export default function DashboardPage() {
         {/* Projects Grid */}
         {!projects ? (
           <div className={styles.spinner}></div>
-        ) : projects.length === 0 ? (
+        ) : filteredProjects.length === 0 ? (
           <div className={styles.emptyState}>
             <FolderOpen size={48} className={styles.emptyStateIcon} />
-            <h3 className={styles.emptyStateTitle}>No projects yet</h3>
-            <p className={styles.emptyStateDesc}>Create your first project to start automating.</p>
+            <h3 className={styles.emptyStateTitle}>No matching projects found</h3>
+            <p className={styles.emptyStateDesc}>Try clearing your search query or create a new project.</p>
             <button className={styles.createButton} style={{ margin: '0 auto' }} onClick={() => router.push('/projects/new')}>
               <Plus size={18} /> Create Project
             </button>
           </div>
         ) : (
           <div className={styles.projectsGrid}>
-            {projects.map((project) => (
+            {filteredProjects.map((project) => (
               <div 
                 key={project.id} 
                 className={styles.projectCard}
-                onClick={() => router.push(`/projects/${project.id}`)}
+                onClick={() => router.push(`/projects/${project.id}/discovery`)}
                 style={{ cursor: 'pointer' }}
               >
                 <div className={styles.projectHeader}>

@@ -16,7 +16,8 @@ export type HealingStage =
   | 'Metrics'
   | 'Success'
   | 'Failure'
-  | 'Abort';
+  | 'Abort'
+  | 'NonBlocking';
 
 export interface HealLogContext {
   runId?: string;

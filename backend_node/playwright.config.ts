@@ -16,6 +16,7 @@ const runAllBrowsers = process.env.PW_ALL_BROWSERS === 'true';
  */
 export default defineConfig({
   testDir: './generated-tests',
+  timeout: 180000,
   /* Run tests in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */

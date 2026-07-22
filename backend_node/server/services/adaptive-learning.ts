@@ -1,4 +1,4 @@
-import db from '../db/postgres.js';
+import db from '../db/sqlite.js';
 
 interface HealingPattern {
   id: string;
@@ -108,9 +108,8 @@ export class AdaptiveLearningService {
       
       if (patterns.length === 0) return null;
       
-      // Return the best match
       const bestPattern = patterns[0];
-      return bestPattern.healed_selector || bestPattern.healedSelector;
+      return (bestPattern as any).healed_selector || bestPattern.healedSelector;
       
     } catch (error) {
       console.error('[AdaptiveLearning] Failed to predict healing:', error);

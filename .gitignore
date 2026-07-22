@@ -72,8 +72,19 @@ Python_ML_Training/archive-UI.zip
 # Exception: Keep the deployed model weights in backend/models
 !backend/models/best.pt
 
+# Generated Reports and Test Files
+reports/*
+!reports/.gitkeep
+generated-tests/*
+!generated-tests/.gitkeep
+backend_node/reports/*
+!backend_node/reports/.gitkeep
+backend_node/generated-tests/*
+!backend_node/generated-tests/.gitkeep
+
 # IDE / OS Files
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+

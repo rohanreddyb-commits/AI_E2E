@@ -25,6 +25,8 @@ export default function RunExecutionPage() {
 
   // Layout navigation
   const [activeTab, setActiveTab] = useState<'terminal' | 'console' | 'network' | 'attachments'>('terminal');
+  const [consoleFilter, setConsoleFilter] = useState<'all' | 'error' | 'warning'>('all');
+  const [networkFilter, setNetworkFilter] = useState<'all' | 'requests' | 'failed'>('all');
 
   const logsEndRef = useRef<HTMLDivElement>(null);
   const consoleEndRef = useRef<HTMLDivElement>(null);
@@ -152,21 +154,21 @@ export default function RunExecutionPage() {
     if (tc.videoUrl) {
       setActiveVideoUrl(tc.videoUrl);
     }
-    if (tc.consoleUrl) {
+    if (Array.isArray(tc.consoleLogs) && tc.consoleLogs.length > 0) {
+      setConsoleLogs(tc.consoleLogs);
+    } else if (tc.consoleUrl) {
       fetch(`${API_BASE_URL}${tc.consoleUrl}`)
         .then(res => res.text())
         .then(text => setConsoleLogs(text.split('\n').filter(Boolean)))
-        .catch(() => setConsoleLogs([]));
-    } else {
-      setConsoleLogs([]);
+        .catch(() => {});
     }
-    if (tc.networkUrl) {
+    if (Array.isArray(tc.networkLogs) && tc.networkLogs.length > 0) {
+      setNetworkLogs(tc.networkLogs);
+    } else if (tc.networkUrl) {
       fetch(`${API_BASE_URL}${tc.networkUrl}`)
         .then(res => res.text())
         .then(text => setNetworkLogs(text.split('\n').filter(Boolean)))
-        .catch(() => setNetworkLogs([]));
-    } else {
-      setNetworkLogs([]);
+        .catch(() => {});
     }
   };
 
@@ -244,9 +246,21 @@ export default function RunExecutionPage() {
               <Globe size={16} className="text-indigo-400" /> Simulated Live Browser
             </h3>
             {isFinished && (
-              <span className="text-[10px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-medium">
-                Reviewing Video Playback
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded font-medium">
+                  Reviewing Video Playback
+                </span>
+                {activeVideoUrl && (
+                  <a
+                    href={`${API_BASE_URL}/api/reports/download-video?path=${encodeURIComponent(activeVideoUrl)}`}
+                    download="execution-video.webm"
+                    className="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-semibold rounded-lg flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
+                    title="Download Execution Video"
+                  >
+                    <Download size={13} /> Download Video
+                  </a>
+                )}
+              </div>
             )}
           </div>
 
@@ -291,7 +305,7 @@ export default function RunExecutionPage() {
                 <>
                   {activeVideoUrl ? (
                     <video 
-                      src={`${API_BASE_URL}${activeVideoUrl}`}
+                      src={activeVideoUrl || undefined}
                       controls 
                       autoPlay 
                       key={activeVideoUrl}
@@ -391,27 +405,56 @@ export default function RunExecutionPage() {
 
             {activeTab === 'console' && (
               <div className="flex-1 bg-[#09090b] border border-[#27272a] rounded-xl flex flex-col overflow-hidden min-h-0">
-                <div className="bg-[#18181b] px-4 py-2 border-b border-[#27272a] flex items-center gap-1.5 text-gray-400 text-[10px] uppercase font-bold shrink-0">
-                  <ShieldAlert size={12} /> Browser Console Stream
+                <div className="bg-[#18181b] px-4 py-2 border-b border-[#27272a] flex items-center justify-between shrink-0">
+                  <div className="flex items-center gap-1.5 text-gray-400 text-[10px] uppercase font-bold">
+                    <ShieldAlert size={12} /> Browser Console Stream
+                  </div>
+                  <div className="flex items-center gap-1 text-[10px]">
+                    <button 
+                      onClick={() => setConsoleFilter('all')}
+                      className={`px-2 py-0.5 rounded font-semibold transition-colors cursor-pointer ${consoleFilter === 'all' ? 'bg-indigo-600 text-white' : 'bg-[#27272a] text-gray-400 hover:text-white'}`}
+                    >
+                      All ({consoleLogs.length})
+                    </button>
+                    <button 
+                      onClick={() => setConsoleFilter('error')}
+                      className={`px-2 py-0.5 rounded font-semibold transition-colors cursor-pointer ${consoleFilter === 'error' ? 'bg-red-600 text-white' : 'bg-[#27272a] text-gray-400 hover:text-white'}`}
+                    >
+                      Errors ({consoleLogs.filter(l => l.toLowerCase().includes('error')).length})
+                    </button>
+                    <button 
+                      onClick={() => setConsoleFilter('warning')}
+                      className={`px-2 py-0.5 rounded font-semibold transition-colors cursor-pointer ${consoleFilter === 'warning' ? 'bg-amber-600 text-white' : 'bg-[#27272a] text-gray-400 hover:text-white'}`}
+                    >
+                      Warnings ({consoleLogs.filter(l => l.toLowerCase().includes('warning') || l.toLowerCase().includes('warn')).length})
+                    </button>
+                  </div>
                 </div>
                 <div className="p-4 flex-grow overflow-y-auto font-mono text-xs space-y-2 scrollbar-thin select-text min-h-0">
                   {consoleLogs.length === 0 ? (
                     <div className="text-gray-500 italic text-center py-8">No console events captured yet.</div>
                   ) : (
-                    consoleLogs.map((log, idx) => {
-                      const isError = log.includes('[error]');
-                      const isWarn = log.includes('[warning]');
-                      return (
-                        <div 
-                          key={idx} 
-                          className={`leading-relaxed border-b border-[#27272a]/20 pb-1 ${
-                            isError ? 'text-red-400' : isWarn ? 'text-amber-400' : 'text-gray-300'
-                          }`}
-                        >
-                          {log}
-                        </div>
-                      );
-                    })
+                    consoleLogs
+                      .filter(log => {
+                        const l = log.toLowerCase();
+                        if (consoleFilter === 'error') return l.includes('error');
+                        if (consoleFilter === 'warning') return l.includes('warning') || l.includes('warn');
+                        return true;
+                      })
+                      .map((log, idx) => {
+                        const isError = log.toLowerCase().includes('error');
+                        const isWarn = log.toLowerCase().includes('warning') || log.toLowerCase().includes('warn');
+                        return (
+                          <div 
+                            key={idx} 
+                            className={`leading-relaxed border-b border-[#27272a]/20 pb-1 ${
+                              isError ? 'text-red-400' : isWarn ? 'text-amber-400' : 'text-gray-300'
+                            }`}
+                          >
+                            {log}
+                          </div>
+                        );
+                      })
                   )}
                   <div ref={consoleEndRef} />
                 </div>
@@ -420,28 +463,56 @@ export default function RunExecutionPage() {
 
             {activeTab === 'network' && (
               <div className="flex-1 bg-[#09090b] border border-[#27272a] rounded-xl flex flex-col overflow-hidden min-h-0">
-                <div className="bg-[#18181b] px-4 py-2 border-b border-[#27272a] flex items-center gap-1.5 text-gray-400 text-[10px] uppercase font-bold shrink-0">
-                  <Globe size={12} /> Browser Network Stream
+                <div className="bg-[#18181b] px-4 py-2 border-b border-[#27272a] flex items-center justify-between shrink-0">
+                  <div className="flex items-center gap-1.5 text-gray-400 text-[10px] uppercase font-bold">
+                    <Globe size={12} /> Browser Network Stream
+                  </div>
+                  <div className="flex items-center gap-1 text-[10px]">
+                    <button 
+                      onClick={() => setNetworkFilter('all')}
+                      className={`px-2 py-0.5 rounded font-semibold transition-colors cursor-pointer ${networkFilter === 'all' ? 'bg-indigo-600 text-white' : 'bg-[#27272a] text-gray-400 hover:text-white'}`}
+                    >
+                      All ({networkLogs.length})
+                    </button>
+                    <button 
+                      onClick={() => setNetworkFilter('requests')}
+                      className={`px-2 py-0.5 rounded font-semibold transition-colors cursor-pointer ${networkFilter === 'requests' ? 'bg-blue-600 text-white' : 'bg-[#27272a] text-gray-400 hover:text-white'}`}
+                    >
+                      Requests ({networkLogs.filter(l => l.startsWith('request')).length})
+                    </button>
+                    <button 
+                      onClick={() => setNetworkFilter('failed')}
+                      className={`px-2 py-0.5 rounded font-semibold transition-colors cursor-pointer ${networkFilter === 'failed' ? 'bg-red-600 text-white' : 'bg-[#27272a] text-gray-400 hover:text-white'}`}
+                    >
+                      Failed ({networkLogs.filter(l => /response [45]\d\d/.test(l)).length})
+                    </button>
+                  </div>
                 </div>
                 <div className="p-4 flex-grow overflow-y-auto font-mono text-[11px] space-y-1.5 scrollbar-thin select-text min-h-0">
                   {networkLogs.length === 0 ? (
                     <div className="text-gray-500 italic text-center py-8">No network traffic logged.</div>
                   ) : (
-                    networkLogs.map((log, idx) => {
-                      const isRequest = log.startsWith('request');
-                      const isFailedStatus = /response [45]\d\d/.test(log);
-                      return (
-                        <div 
-                          key={idx} 
-                          className={`leading-relaxed border-b border-[#27272a]/25 pb-1 truncate ${
-                            isRequest ? 'text-blue-300/80' : isFailedStatus ? 'text-red-400' : 'text-emerald-400/90'
-                          }`}
-                          title={log}
-                        >
-                          {log}
-                        </div>
-                      );
-                    })
+                    networkLogs
+                      .filter(log => {
+                        if (networkFilter === 'requests') return log.startsWith('request');
+                        if (networkFilter === 'failed') return /response [45]\d\d/.test(log);
+                        return true;
+                      })
+                      .map((log, idx) => {
+                        const isRequest = log.startsWith('request');
+                        const isFailedStatus = /response [45]\d\d/.test(log);
+                        return (
+                          <div 
+                            key={idx} 
+                            className={`leading-relaxed border-b border-[#27272a]/25 pb-1 truncate ${
+                              isRequest ? 'text-blue-300/80' : isFailedStatus ? 'text-red-400' : 'text-emerald-400/90'
+                            }`}
+                            title={log}
+                          >
+                            {log}
+                          </div>
+                        );
+                      })
                   )}
                   <div ref={networkEndRef} />
                 </div>
@@ -491,7 +562,7 @@ export default function RunExecutionPage() {
                                     <PlayCircle size={12} /> Play
                                   </button>
                                   <a 
-                                    href={`${API_BASE_URL}/api/runs/${runId}/videos/${tc.videoUrl?.split('/').pop()}/download`}
+                                    href={`${API_BASE_URL}/api/reports/download-video?path=${encodeURIComponent(tc.videoUrl)}`}
                                     download={`${tc.testCaseId}.webm`}
                                     className="px-3 py-1.5 bg-[#27272a] hover:bg-[#3f3f46] text-gray-300 rounded-lg text-[10px] font-semibold flex items-center gap-1 transition-colors"
                                   >

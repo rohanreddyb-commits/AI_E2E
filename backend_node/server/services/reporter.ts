@@ -3,7 +3,7 @@ import path from 'path';
 import dotenv from 'dotenv';
 import { z } from 'zod';
 import { nanoid } from 'nanoid';
-import db from '../db/postgres.js';
+import db from '../db/sqlite.js';
 import { qwenJson } from '../llm/qwen.js';
 import { BugReport } from '../models/types.js';
 
@@ -304,16 +304,40 @@ export async function finalizeRun(runId: string, exitCode: number): Promise<void
                     const videoAttachment = lastResult.attachments?.find(
                       (a: any) => a.name === 'video' || a.contentType?.startsWith('video/')
                     );
-                    if (videoAttachment && videoAttachment.path) {
+                    if (videoAttachment && videoAttachment.path && fs.existsSync(videoAttachment.path)) {
                       try {
                         const videoSrc = videoAttachment.path;
                         const videoDest = path.join(runReportsDir, `${scenarioId}.webm`);
-                        if (fs.existsSync(videoSrc)) {
-                          fs.copyFileSync(videoSrc, videoDest);
-                          videoUrl = `/reports/run-${runId}/${scenarioId}.webm`;
-                        }
+                        fs.copyFileSync(videoSrc, videoDest);
+                        videoUrl = `/reports/run-${runId}/${scenarioId}.webm`;
                       } catch (copyErr) {
                         console.error('[Reporter] Failed to copy video for scenario ' + scenarioId, copyErr);
+                      }
+                    }
+
+                    // Fallback: search test-results folder if videoUrl is still empty
+                    if (!videoUrl) {
+                      try {
+                        const testResultsDir = path.resolve(path.dirname(reportPath), '../../test-results');
+                        if (fs.existsSync(testResultsDir)) {
+                          const testSubdirs = fs.readdirSync(testResultsDir).filter(dir => dir.includes(`run-${runId}`));
+                          for (const subdir of testSubdirs) {
+                            const fullSubdir = path.join(testResultsDir, subdir);
+                            if (fs.statSync(fullSubdir).isDirectory()) {
+                              const webmFiles = fs.readdirSync(fullSubdir).filter(f => f.endsWith('.webm'));
+                              if (webmFiles.length > 0) {
+                                const videoSrc = path.join(fullSubdir, webmFiles[0]);
+                                const videoDest = path.join(runReportsDir, `${scenarioId}.webm`);
+                                fs.copyFileSync(videoSrc, videoDest);
+                                videoUrl = `/reports/run-${runId}/${scenarioId}.webm`;
+                                console.log(`[Reporter] Video recovered via fallback for scenario ${scenarioId}: ${videoUrl}`);
+                                break;
+                              }
+                            }
+                          }
+                        }
+                      } catch (fallbackErr: any) {
+                        console.error('[Reporter] Video fallback search failed:', fallbackErr.message);
                       }
                     }
 

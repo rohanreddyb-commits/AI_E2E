@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { nanoid } from 'nanoid';
-import db from '../db/postgres.js';
+import db from '../db/sqlite.js';
 import { runDiscovery } from '../services/discovery.js';
 import { encrypt, decrypt } from '../utils/crypto.js';
 
@@ -63,21 +63,32 @@ router.get('/', async (req, res) => {
   }
 });
 
+// Helper for safe JSON parsing
+function safeParseJson(value: any) {
+  if (typeof value !== 'string') return value;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return null;
+  }
+}
+
 // GET /api/projects/:id
 router.get('/:id', async (req, res) => {
   try {
     const project = await db.prepare('SELECT * FROM projects WHERE id = ?').get(req.params.id) as any;
     if (!project) return res.status(404).json({ error: 'Project not found' });
 
-    // Parse JSON fields safely (PostgreSQL JSONB returns objects, SQLite returns strings)
-    project.browsers = typeof project.browsers === 'string' ? JSON.parse(project.browsers) : project.browsers;
-    project.viewport = typeof project.viewport === 'string' ? JSON.parse(project.viewport) : project.viewport;
-    project.tags = typeof project.tags === 'string' ? JSON.parse(project.tags) : project.tags;
-    project.discovery_model_json = typeof project.discovery_model_json === 'string' ? JSON.parse(project.discovery_model_json) : project.discovery_model_json;
+    // Parse JSON fields safely
+    project.browsers = safeParseJson(project.browsers);
+    project.viewport = safeParseJson(project.viewport);
+    project.tags = safeParseJson(project.tags);
+    project.discovery_model_json = safeParseJson(project.discovery_model_json);
 
     res.json(project);
   } catch (err: any) {
-    res.status(500).json({ error: 'Failed to fetch project' });
+    console.error(`[API] Failed to fetch project ${req.params.id}:`, err);
+    res.status(500).json({ error: 'Failed to fetch project', details: err?.message });
   }
 });
 

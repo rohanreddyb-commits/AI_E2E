@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "updatedAt": "2026-07-21T16:51:11.864Z",
+  "totalCachedSelectors": 1,
+  "selectors": {
+    "div[data-component-type='s-search-result'] h2 a": {
+      "originalSelector": "div[data-component-type='s-search-result'] h2 a",
+      "healedSelector": "//a[@href and contains(@href, '/dp/')]",
+      "healedXPath": "//a[@href and contains(@href, '/dp/')]",
+      "confidence": 0.95,
+      "verificationMethod": "AI_HEALED",
+      "updatedAt": "2026-07-21T16:51:11.864Z"
+    }
+  }
+}

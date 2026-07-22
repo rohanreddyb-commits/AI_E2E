@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { nanoid } from 'nanoid';
-import db from '../db/postgres.js';
+import db from '../db/sqlite.js';
 import { generateTestPlan } from '../services/planGenerator.js';
 import { generateVisualFlow } from '../services/flow-engine/flowGenerator.js';
 

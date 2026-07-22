@@ -1,5 +1,6 @@
 import { healWarn } from '../core/logger';
 import { WorkflowIntent } from '../core/workflow-context';
+import db from '../../../db/sqlite';
 
 export interface WorkflowMemoryMatch {
   workflowIntent: WorkflowIntent;
@@ -33,7 +34,6 @@ export class WorkflowPatternStore {
     currentStepId: string
   ): Promise<WorkflowMemoryMatch | null> {
     try {
-      const { default: db } = await import('../../../db/postgres');
       const stepSequence = [...previousSteps.slice(-4), currentStepId].join(' -> ');
 
       const row = await db.prepare(`
