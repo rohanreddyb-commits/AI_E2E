@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "updatedAt": "2026-07-23T00:38:39.287Z",
+  "updatedAt": "2026-07-23T00:53:00.657Z",
   "totalCachedSelectors": 3,
   "selectors": {
     "div[data-component-type='s-search-result'] h2 a": {
@@ -11,14 +11,6 @@
       "verificationMethod": "AI_HEALED",
       "updatedAt": "2026-07-21T16:51:11.864Z"
     },
-    "#twotabsearchinput": {
-      "originalSelector": "#twotabsearchinput",
-      "healedSelector": "button#navBackToTop",
-      "healedXPath": "id(\"navBackToTop\")",
-      "confidence": 0.95,
-      "verificationMethod": "AI_HEALED",
-      "updatedAt": "2026-07-23T00:37:21.324Z"
-    },
     ".s-result-item .a-spacing-micro .a-size-base-plus a": {
       "originalSelector": ".s-result-item .a-spacing-micro .a-size-base-plus a",
       "healedSelector": "input#twotabsearchtextbox",
@@ -26,6 +18,14 @@
       "confidence": 0.95,
       "verificationMethod": "AI_HEALED",
       "updatedAt": "2026-07-23T00:38:39.287Z"
+    },
+    "#twotabsearchinput": {
+      "originalSelector": "#twotabsearchinput",
+      "healedSelector": "//input[@id='twotabsearchtextbox']",
+      "healedXPath": "//input[@id='twotabsearchtextbox']",
+      "confidence": 0.95,
+      "verificationMethod": "AI_HEALED",
+      "updatedAt": "2026-07-23T00:53:00.657Z"
     }
   }
 }

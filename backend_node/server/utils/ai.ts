@@ -7,6 +7,18 @@ dotenv.config();
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
+function getNvidiaClient() {
+  const apiKey = process.env.NVIDIA_API_KEY;
+  if (!apiKey) {
+    return null;
+  }
+  return new OpenAI({
+    apiKey,
+    baseURL: 'https://integrate.api.nvidia.com/v1',
+    maxRetries: 1,
+  });
+}
+
 function getGeminiClient() {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -46,11 +58,49 @@ export async function generateCompletion(systemPrompt: string, userMessage: stri
   ];
 
   const startedAt = Date.now();
-  const geminiClient = getGeminiClient();
 
+  // 1. Try NVIDIA NIM LLM if NVIDIA_API_KEY is provided
+  const nvidiaClient = getNvidiaClient();
+  if (nvidiaClient) {
+    const configuredNvidiaModel = process.env.NVIDIA_MODEL || 'meta/llama-3.3-70b-instruct';
+    const nvidiaCandidateModels = Array.from(new Set([
+      configuredNvidiaModel,
+      'meta/llama-3.3-70b-instruct',
+      'meta/llama-3.1-70b-instruct',
+      'mistralai/mixtral-8x7b-instruct-v0.1'
+    ]));
+
+    for (const nvModel of nvidiaCandidateModels) {
+      console.log(`[AI] Calling NVIDIA NIM (${nvModel})...`);
+      try {
+        const completion = await nvidiaClient.chat.completions.create({
+          model: nvModel,
+          messages,
+          temperature: 0.1
+        }, {
+          timeout: 15000
+        });
+
+        console.log(`[AI] NVIDIA NIM (${nvModel}) responded in ${Date.now() - startedAt}ms`);
+        let content = completion.choices[0]?.message?.content || '';
+        if (requireJson) {
+          content = content.replace(/```json\n?/gi, '').replace(/```\n?/gi, '').trim();
+        }
+        if (content) {
+          return content;
+        }
+      } catch (nvErr: any) {
+        const elapsed = Date.now() - startedAt;
+        console.warn(`[AI] NVIDIA NIM model ${nvModel} call failed after ${elapsed}ms (${nvErr.message})...`);
+      }
+    }
+    console.warn(`[AI] NVIDIA NIM attempts failed, falling back to Gemini...`);
+  }
+
+  // 2. Try Gemini if GEMINI_API_KEY is provided
+  const geminiClient = getGeminiClient();
   if (geminiClient) {
     const configuredModel = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-    // Fallback list of models in case the configured model returns 404 or isn't available
     const candidateModels = Array.from(new Set([configuredModel, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash']));
 
     for (const geminiModel of candidateModels) {
@@ -74,7 +124,6 @@ export async function generateCompletion(systemPrompt: string, userMessage: stri
       } catch (geminiErr: any) {
         const elapsed = Date.now() - startedAt;
         console.warn(`[AI] Gemini model ${geminiModel} call failed after ${elapsed}ms (${geminiErr.message})...`);
-        // On rate-limit (429), wait before trying next model
         if (geminiErr.status === 429 || (geminiErr.message && geminiErr.message.includes('429'))) {
           await new Promise(r => setTimeout(r, 300));
         }
@@ -83,6 +132,7 @@ export async function generateCompletion(systemPrompt: string, userMessage: stri
     console.warn(`[AI] All Gemini model attempts failed, falling back to Ollama...`);
   }
 
+  // 3. Fallback to Local Ollama
   const ollamaModel = process.env.OLLAMA_MODEL || 'qwen2.5:latest';
   const timeoutMs = Number(process.env.OLLAMA_TIMEOUT_MS || '30000');
   console.log(`[AI] Calling Ollama (${ollamaModel})... (timeout=${timeoutMs}ms)`);
@@ -108,4 +158,3 @@ export async function generateCompletion(systemPrompt: string, userMessage: stri
     throw err;
   }
 }
-
