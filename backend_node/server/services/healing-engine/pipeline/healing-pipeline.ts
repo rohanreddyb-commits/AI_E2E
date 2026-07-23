@@ -1,5 +1,5 @@
 import type { Page, Locator } from 'playwright';
-import { ExecutionMetadata, HealingContext, HealingResult, ActionType, HealingTimeoutException, StateDerailmentException } from '../core/types.js';
+import { ExecutionMetadata, HealingContext, HealingResult, ActionType, HealingTimeoutException, StateDerailmentException } from '../core/types';
 import { IntentEngine } from '../core/intent-engine';
 import { DOMEngine } from '../core/dom-engine';
 import { VerificationEngine } from '../services/verification-engine';

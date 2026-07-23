@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { nanoid } from 'nanoid';
 import db from '../db/sqlite.js';
 import { qwenJson } from '../llm/qwen.js';
-import { BugReport } from '../models/types.js';
+import { BugReport } from '../models/types';
 
 dotenv.config();
 

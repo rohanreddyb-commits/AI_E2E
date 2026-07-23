@@ -3,7 +3,7 @@ import { performManualLogin, buildJwtInitScript, getSnapshotTree } from '../util
 import { extractFeatures } from '../ml/featureExtractor.js';
 import { predictRisk } from '../ml/predictor.js';
 import { generateTestPlan } from './planGenerator.js';
-import { AuthConfig, TestPlan } from '../models/types.js';
+import { AuthConfig, TestPlan } from '../models/types';
 
 /**
  * Traverses the accessibility tree and flattens it into a list of elements with their depths.
