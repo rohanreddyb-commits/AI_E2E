@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
 import { qwenGenerate } from '../llm/qwen.js';
-import { TestScenario } from '../models/types.js';
+import { TestScenario } from '../models/types';
 
 // Ensure env variables are loaded
 dotenv.config();
