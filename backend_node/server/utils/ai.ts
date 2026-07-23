@@ -62,9 +62,10 @@ export async function generateCompletion(systemPrompt: string, userMessage: stri
   // 1. Try NVIDIA NIM LLM if NVIDIA_API_KEY is provided
   const nvidiaClient = getNvidiaClient();
   if (nvidiaClient) {
-    const configuredNvidiaModel = process.env.NVIDIA_MODEL || 'meta/llama-3.3-70b-instruct';
+    const configuredNvidiaModel = process.env.NVIDIA_MODEL || 'meta/llama-3.1-8b-instruct';
     const nvidiaCandidateModels = Array.from(new Set([
       configuredNvidiaModel,
+      'meta/llama-3.1-8b-instruct',
       'meta/llama-3.3-70b-instruct',
       'meta/llama-3.1-70b-instruct',
       'mistralai/mixtral-8x7b-instruct-v0.1'
@@ -78,7 +79,7 @@ export async function generateCompletion(systemPrompt: string, userMessage: stri
           messages,
           temperature: 0.1
         }, {
-          timeout: 15000
+          timeout: 6000
         });
 
         console.log(`[AI] NVIDIA NIM (${nvModel}) responded in ${Date.now() - startedAt}ms`);

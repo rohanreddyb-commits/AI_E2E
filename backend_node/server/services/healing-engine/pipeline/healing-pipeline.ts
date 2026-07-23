@@ -22,11 +22,27 @@ type ActionExecutor = (locator: Locator, value?: string) => Promise<void>;
 const ACTION_EXECUTORS: Partial<Record<ActionType, ActionExecutor>> = {
   CLICK: async (locator) => {
     await locator.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
-    await locator.click({ timeout: 5000 });
+    try {
+      await locator.click({ timeout: 4000 });
+    } catch (err: any) {
+      if (err.message && (err.message.includes('intercepts pointer events') || err.message.includes('Timeout'))) {
+        await locator.click({ force: true, timeout: 3000 });
+      } else {
+        throw err;
+      }
+    }
   },
   INPUT: async (locator, value) => {
     await locator.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
-    await locator.fill(value || '', { timeout: 5000 });
+    try {
+      await locator.fill(value || '', { timeout: 4000 });
+    } catch (err: any) {
+      if (err.message && (err.message.includes('intercepts pointer events') || err.message.includes('Timeout'))) {
+        await locator.fill(value || '', { force: true, timeout: 3000 });
+      } else {
+        throw err;
+      }
+    }
   },
   HOVER: async (locator) => {
     await locator.scrollIntoViewIfNeeded({ timeout: 3000 }).catch(() => {});
