@@ -19,6 +19,18 @@ function getNvidiaClient() {
   });
 }
 
+function getGroqClient() {
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) {
+    return null;
+  }
+  return new OpenAI({
+    apiKey,
+    baseURL: 'https://api.groq.com/openai/v1',
+    maxRetries: 1,
+  });
+}
+
 function getGeminiClient() {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
@@ -59,7 +71,45 @@ export async function generateCompletion(systemPrompt: string, userMessage: stri
 
   const startedAt = Date.now();
 
-  // 1. Try NVIDIA NIM LLM if NVIDIA_API_KEY is provided
+  // 1. Try Groq if GROQ_API_KEY is provided
+  const groqClient = getGroqClient();
+  if (groqClient) {
+    const configuredGroqModel = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+    const groqCandidateModels = Array.from(new Set([
+      configuredGroqModel,
+      'llama-3.3-70b-versatile',
+      'llama-3.1-8b-instant'
+    ]));
+
+    for (const groqModel of groqCandidateModels) {
+      console.log(`[AI] Calling Groq (${groqModel})...`);
+      try {
+        const completion = await groqClient.chat.completions.create({
+          model: groqModel,
+          messages,
+          temperature: 0.1,
+          response_format: requireJson ? { type: 'json_object' } : undefined
+        }, {
+          timeout: 15000
+        });
+
+        console.log(`[AI] Groq (${groqModel}) responded in ${Date.now() - startedAt}ms`);
+        let content = completion.choices[0]?.message?.content || '';
+        if (requireJson) {
+          content = content.replace(/```json\n?/gi, '').replace(/```\n?/gi, '').trim();
+        }
+        if (content) {
+          return content;
+        }
+      } catch (groqErr: any) {
+        const elapsed = Date.now() - startedAt;
+        console.warn(`[AI] Groq model ${groqModel} call failed after ${elapsed}ms (${groqErr.message})...`);
+      }
+    }
+    console.warn(`[AI] Groq attempts failed, falling back to NVIDIA...`);
+  }
+
+  // 2. Try NVIDIA NIM LLM if NVIDIA_API_KEY is provided
   const nvidiaClient = getNvidiaClient();
   if (nvidiaClient) {
     const configuredNvidiaModel = process.env.NVIDIA_MODEL || 'meta/llama-3.3-70b-instruct';
