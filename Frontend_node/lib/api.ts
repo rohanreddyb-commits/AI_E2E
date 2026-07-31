@@ -1,4 +1,4 @@
-import { RunConfig, TestScenario, BugReport, RunSummary } from './types';
+import { RunConfig, TestScenario, BugReport, RunSummary, PentestRunSnapshot, PentestFinding, PentestBackendOption, PentestProviderOption, PentestBackendKind, PentestProviderKind } from './types';
 
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8000';
 
@@ -293,4 +293,91 @@ export async function deleteProject(projectId: string): Promise<{ success: boole
 export async function uploadAuthState(file: File): Promise<{ storageStatePath: string }> {
   // Fallback stub for auth state upload
   return { storageStatePath: 'mock_auth_state.json' };
+}
+
+// --- Agentic Pentest Module ---
+
+export interface LaunchPentestRunRequest {
+  goal: string;
+  targets: string[];
+  backend: PentestBackendKind;
+  provider: PentestProviderKind;
+  model?: string;
+  maxDecisions?: number;
+  maxAttemptsPerTask?: number;
+  authorizationAcknowledged: true;
+  localAcknowledgeRisk?: boolean;
+}
+
+export async function launchPentestRun(
+  projectId: string,
+  data: LaunchPentestRunRequest
+): Promise<{ runId: string; status: string; revision: number }> {
+  const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/pentest-runs`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to launch pentest run');
+  }
+  return await response.json();
+}
+
+export async function getPentestRunsForProject(projectId: string): Promise<any[]> {
+  const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/pentest-runs`);
+  if (!response.ok) throw new Error('Failed to fetch pentest runs');
+  return await response.json();
+}
+
+export async function getPentestRun(runId: string): Promise<PentestRunSnapshot> {
+  const response = await fetch(`${API_BASE_URL}/api/pentest-runs/${runId}`);
+  if (!response.ok) throw new Error('Failed to fetch pentest run');
+  return await response.json();
+}
+
+export async function stopPentestRun(runId: string): Promise<{ stopped: boolean }> {
+  const response = await fetch(`${API_BASE_URL}/api/pentest-runs/${runId}/stop`, { method: 'POST' });
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to stop pentest run');
+  }
+  return await response.json();
+}
+
+export async function resumePentestRun(runId: string): Promise<{ runId: string; status: string }> {
+  const response = await fetch(`${API_BASE_URL}/api/pentest-runs/${runId}/resume`, { method: 'POST' });
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to resume pentest run');
+  }
+  return await response.json();
+}
+
+export async function getPentestFindings(runId: string): Promise<PentestFinding[]> {
+  const response = await fetch(`${API_BASE_URL}/api/pentest-runs/${runId}/findings`);
+  if (!response.ok) throw new Error('Failed to fetch findings');
+  return await response.json();
+}
+
+export async function generatePentestFindings(runId: string): Promise<PentestFinding[]> {
+  const response = await fetch(`${API_BASE_URL}/api/pentest-runs/${runId}/findings/generate`, { method: 'POST' });
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to generate findings');
+  }
+  return await response.json();
+}
+
+export async function getPentestBackends(): Promise<PentestBackendOption[]> {
+  const response = await fetch(`${API_BASE_URL}/api/pentest/backends`);
+  if (!response.ok) throw new Error('Failed to fetch pentest backends');
+  return await response.json();
+}
+
+export async function getPentestProviders(): Promise<PentestProviderOption[]> {
+  const response = await fetch(`${API_BASE_URL}/api/pentest/providers`);
+  if (!response.ok) throw new Error('Failed to fetch pentest providers');
+  return await response.json();
 }

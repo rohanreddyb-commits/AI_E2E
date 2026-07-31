@@ -18,6 +18,7 @@
 - [Environment Variables](#environment-variables)
 - [API Reference](#api-reference)
 - [Self-Healing Engine](#self-healing-engine)
+- [Agentic Pentest Module](#agentic-pentest-module)
 - [Running Tests](#running-tests)
 - [Contributing](#contributing)
 
@@ -355,6 +356,39 @@ Failed Selector Detected
 
 ---
 
+## Agentic Pentest Module
+
+An **authorized, autonomous penetration-testing** capability, native to this stack and
+modeled on a Supervisor/Executor loop where **deterministic TypeScript code — never the
+LLM — owns scope, evidence, and canonical state.** The model only ever proposes typed JSON;
+`compilePlan`/`compileExecution` validate every proposal before `MemoryKernel` commits it.
+
+Full docs: [`backend_node/server/services/pentest/README.md`](backend_node/server/services/pentest/README.md)
+(safety model, env vars, Docker sandbox setup, test commands, known limitations).
+
+```
+Supervisor (Planner LLM) ──propose──▶ compilePlan ──validated──▶ MemoryKernel (SQLite)
+Executor (Actor LLM)     ──propose──▶ compileExecution ──validated──▶ MemoryKernel
+                                             │
+                          live commands run in a disposable Docker (Kali) sandbox
+```
+
+**Core guarantees:**
+- Byte-for-byte scope enforcement against the run's authorized targets.
+- Canonical findings resolve to one exact, verbatim slice of a real command receipt — no
+  summary-derived or fabricated evidence.
+- Interrupted runs are recovered from durable trace journals and **never replayed**.
+- Resume refuses on any identity drift, including a change to the Supervisor/Executor
+  instruction strings themselves.
+- Ollama (offline, default) or Claude behind one provider interface; the sandbox container is
+  the security boundary for live commands.
+
+**New routes:** `/projects/:id/pentest` (dashboard + launch), `/pentest-runs/:runId` (live
+monitor), `/pentest-runs/:runId/report` (findings). **New API:** `/api/projects/:id/pentest-runs`,
+`/api/pentest-runs/:id/*`, `/api/pentest/{backends,providers}`.
+
+---
+
 ## Running Tests
 
 ```bash
@@ -363,6 +397,9 @@ cd backend_node && npm run test:e2e
 
 # Self-Healing Stability Tests
 cd backend_node && npm run test:healing
+
+# Agentic Pentest Module (phase-by-phase; see its README for what each covers)
+cd backend_node && npm run test:pentest:phase1   # ... through phase11
 ```
 
 ---

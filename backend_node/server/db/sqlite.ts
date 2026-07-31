@@ -11,6 +11,8 @@ fs.mkdirSync(path.dirname(dbPath), { recursive: true });
 
 const sqlite = new DatabaseSync(dbPath);
 sqlite.exec('PRAGMA foreign_keys = ON;');
+sqlite.exec('PRAGMA journal_mode = WAL;');
+sqlite.exec('PRAGMA synchronous = FULL;');
 
 class SqliteBridge {
   private initPromise: Promise<void> | null = null;
@@ -298,6 +300,91 @@ async function initSchema() {
       );
 
       CREATE INDEX IF NOT EXISTS idx_workflow_patterns_intent ON workflow_patterns(project_id, workflow_intent);
+
+      -- ==========================================================================
+      -- Pentest Module (see files/4_Pentest_Backend_Schema.md) — pentest_* tables
+      -- ==========================================================================
+
+      CREATE TABLE IF NOT EXISTS pentest_runs (
+        run_id TEXT PRIMARY KEY,
+        project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+        goal TEXT NOT NULL,
+        allowed_targets TEXT NOT NULL,
+        status TEXT NOT NULL CHECK (status IN ('running','completed','paused','failed')),
+        revision INTEGER NOT NULL DEFAULT 0,
+        max_attempts_per_task INTEGER NOT NULL DEFAULT 2,
+        backend TEXT NOT NULL CHECK (backend IN ('docker','ssh','local')),
+        provider TEXT NOT NULL CHECK (provider IN ('ollama','claude','codex')),
+        model TEXT,
+        max_decisions INTEGER NOT NULL DEFAULT 20,
+        created_at REAL NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS pentest_tasks (
+        run_id TEXT NOT NULL REFERENCES pentest_runs(run_id) ON DELETE CASCADE,
+        task_id TEXT NOT NULL,
+        kind TEXT NOT NULL CHECK (kind IN ('discover','enumerate','test','exploit','verify','recover')),
+        target TEXT NOT NULL,
+        objective TEXT NOT NULL,
+        done_when TEXT NOT NULL,
+        basis_ids TEXT NOT NULL,
+        depends_on TEXT NOT NULL,
+        status TEXT NOT NULL CHECK (status IN ('blocked','ready','active','done','failed')),
+        created_revision INTEGER NOT NULL,
+        PRIMARY KEY (run_id, task_id)
+      );
+
+      CREATE TABLE IF NOT EXISTS pentest_attempts (
+        attempt_id TEXT PRIMARY KEY,
+        run_id TEXT NOT NULL REFERENCES pentest_runs(run_id) ON DELETE CASCADE,
+        task_id TEXT NOT NULL,
+        status TEXT NOT NULL CHECK (status IN ('active','done','progress','blocked','failed','error')),
+        started_revision INTEGER NOT NULL,
+        finished_revision INTEGER,
+        trace_episode_id TEXT,
+        summary TEXT,
+        failure_kind TEXT,
+        failure_message TEXT,
+        FOREIGN KEY (run_id, task_id) REFERENCES pentest_tasks(run_id, task_id) ON DELETE CASCADE
+      );
+
+      CREATE TABLE IF NOT EXISTS pentest_observations (
+        observation_id TEXT PRIMARY KEY,
+        run_id TEXT NOT NULL REFERENCES pentest_runs(run_id) ON DELETE CASCADE,
+        task_id TEXT NOT NULL,
+        attempt_id TEXT NOT NULL REFERENCES pentest_attempts(attempt_id) ON DELETE CASCADE,
+        statement TEXT NOT NULL,
+        trace_episode_id TEXT NOT NULL,
+        evidence_sequences TEXT NOT NULL,
+        created_revision INTEGER NOT NULL
+      );
+
+      CREATE TABLE IF NOT EXISTS pentest_transitions (
+        run_id TEXT NOT NULL REFERENCES pentest_runs(run_id) ON DELETE CASCADE,
+        revision INTEGER NOT NULL,
+        kind TEXT NOT NULL CHECK (kind IN ('run_created','plan_committed','attempt_committed','attempt_failed','supervisor_failed','decision_limit_reached')),
+        task_id TEXT,
+        attempt_id TEXT,
+        detail TEXT NOT NULL,
+        created_at REAL NOT NULL,
+        PRIMARY KEY (run_id, revision)
+      );
+
+      CREATE TABLE IF NOT EXISTS pentest_findings (
+        finding_id TEXT PRIMARY KEY,
+        run_id TEXT NOT NULL REFERENCES pentest_runs(run_id) ON DELETE CASCADE,
+        severity TEXT NOT NULL CHECK (severity IN ('info','low','medium','high','critical')),
+        title TEXT NOT NULL,
+        description TEXT NOT NULL,
+        evidence_observation_ids TEXT NOT NULL,
+        recommendation TEXT,
+        created_at REAL NOT NULL
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_pentest_tasks_run_status ON pentest_tasks(run_id, status);
+      CREATE INDEX IF NOT EXISTS idx_pentest_observations_run_task ON pentest_observations(run_id, task_id);
+      CREATE INDEX IF NOT EXISTS idx_pentest_attempts_run_task ON pentest_attempts(run_id, task_id);
+      CREATE INDEX IF NOT EXISTS idx_pentest_findings_run ON pentest_findings(run_id);
     `);
 
     // Safety net for database schema columns

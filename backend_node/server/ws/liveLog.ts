@@ -1,5 +1,6 @@
 import { WebSocketServer, WebSocket } from 'ws';
 import http from 'http';
+import { scrubSecrets } from '../services/pentest/secretScrub.js';
 
 // Map of runId -> Set of WebSockets
 const clientsByRun = new Map<string, Set<WebSocket>>();
@@ -179,4 +180,61 @@ export function broadcastScratchpadToWebSocket(runId: string, scratchpad: any): 
       }
     }
   }
+}
+
+// ==========================================================================
+// Agentic Pentest Module telemetry (Pentest TRD §9). Reuses this same
+// runId-scoped `/ws/<runId>` connection set — no separate WS server or
+// subscription mechanism. Every payload is scrubbed before it ever reaches
+// the wire, since target-derived command output can end up in `message`/
+// `evidence` and must never carry a credential that happened to appear there.
+// ==========================================================================
+
+function broadcastPentestEvent(runId: string, event: Record<string, unknown>): void {
+  const payload = JSON.stringify(scrubSecrets({ ...event, runId }));
+  const runClients = clientsByRun.get(runId);
+  if (runClients) {
+    for (const client of runClients) {
+      if (client.readyState === WebSocket.OPEN) {
+        try {
+          client.send(payload);
+        } catch (err) {
+          console.error(`[WS] Error sending pentest event to client:`, err);
+        }
+      }
+    }
+  }
+}
+
+export function broadcastPentestTaskSelected(
+  runId: string,
+  evt: { taskId: string; kind: string; target: string; objective: string }
+): void {
+  broadcastPentestEvent(runId, { type: 'PENTEST_TASK_SELECTED', ...evt });
+}
+
+export function broadcastPentestCommand(
+  runId: string,
+  evt: { taskId: string; command: string; backend: string }
+): void {
+  broadcastPentestEvent(runId, { type: 'PENTEST_COMMAND', ...evt });
+}
+
+export function broadcastPentestLog(runId: string, evt: { level: 'info' | 'warn' | 'error'; message: string }): void {
+  broadcastPentestEvent(runId, { type: 'PENTEST_LOG', ...evt });
+}
+
+export function broadcastPentestObservation(
+  runId: string,
+  evt: { taskId: string; evidence: string; kind: string }
+): void {
+  broadcastPentestEvent(runId, { type: 'PENTEST_OBSERVATION', ...evt });
+}
+
+export function broadcastPentestFinish(runId: string, evt: { status: string; basisIds: string[] }): void {
+  broadcastPentestEvent(runId, { type: 'PENTEST_FINISH', ...evt });
+}
+
+export function broadcastPentestFailed(runId: string, evt: { reason: string }): void {
+  broadcastPentestEvent(runId, { type: 'PENTEST_FAILED', ...evt });
 }

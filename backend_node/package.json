@@ -7,7 +7,19 @@
     "start": "tsx server/index.ts",
     "dev": "tsx watch server/index.ts",
     "test:e2e": "tsx server/test_e2e_smoke.ts",
-    "test:healing": "tsx server/test_self_healing.ts"
+    "test:healing": "tsx server/test_self_healing.ts",
+    "test:pentest:phase1": "tsx server/services/pentest/tests/test_phase1_schema.ts",
+    "test:pentest:phase2": "tsx server/services/pentest/tests/test_phase2_memory.ts",
+    "test:pentest:phase3": "tsx server/services/pentest/tests/test_phase3_compilers.ts",
+    "test:pentest:phase4": "tsx server/services/pentest/tests/test_phase4_loop.ts",
+    "test:pentest:phase5": "tsx server/services/pentest/tests/test_phase5_backends.ts",
+    "test:pentest:phase6": "tsx server/services/pentest/tests/test_phase6_providers.ts",
+    "test:pentest:phase6:real-ollama": "tsx server/services/pentest/tests/test_phase6_real_ollama.ts",
+    "test:pentest:phase7": "tsx server/services/pentest/tests/test_phase7_runmanager.ts && tsx server/services/pentest/tests/test_phase7_api.ts",
+    "test:pentest:phase8": "tsx server/services/pentest/tests/test_phase8_websocket.ts",
+    "test:pentest:phase9": "tsx server/services/pentest/tests/test_phase9_findings.ts",
+    "test:pentest:phase11": "tsx server/services/pentest/tests/test_phase11_hardening.ts",
+    "test:pentest:phase11:soak": "tsx server/services/pentest/tests/test_phase11_soak.ts"
   },
   "keywords": [],
   "author": "",
@@ -15,8 +27,10 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.61.1",
+    "@types/dockerode": "^4.0.1",
     "@types/express": "^5.0.6",
     "@types/node": "^26.0.1",
+    "@types/ssh2": "^1.15.5",
     "@types/ws": "^8.18.1",
     "tsx": "^4.22.4",
     "typescript": "^6.0.3"
@@ -26,6 +40,7 @@
     "@playwright/mcp": "^0.0.77",
     "@types/cors": "^2.8.19",
     "cors": "^2.8.6",
+    "dockerode": "^5.0.1",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "express-rate-limit": "^8.5.2",
@@ -34,6 +49,7 @@
     "onnxruntime-node": "^1.27.0",
     "openai": "^6.45.0",
     "openid-client": "^6.8.4",
+    "ssh2": "^1.17.0",
     "ws": "^8.21.0",
     "zod": "^4.4.3"
   }

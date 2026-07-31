@@ -11,6 +11,7 @@ import testPlansRouter from './controllers/testPlans.controller.js';
 import workflowsRouter from './controllers/workflows.controller.js';
 import runsRouter from './controllers/runs.controller.js';
 import reportsRouter from './controllers/reports.controller.js';
+import pentestRouter from './controllers/pentest.controller.js';
 import { healthRouter } from './routes/health.js';
 import { securityMiddleware } from './middleware/security.js';
 import { setupWsServer } from './ws/liveLog.js';
@@ -36,6 +37,7 @@ app.use('/api', workflowsRouter);
 app.use('/api', runsRouter);
 app.use('/api', reportsRouter);
 app.use('/api', healthRouter);
+app.use('/api', pentestRouter); // /projects/:id/pentest-runs, /pentest-runs/:id/*, /pentest/*
 
 // Serve static reports/screenshots/videos from the reports directory
 // with proper CORS + Content-Type headers for video streaming/playback
