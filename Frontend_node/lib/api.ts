@@ -261,6 +261,89 @@ export async function startRun(projectId: string): Promise<any> {
   return await response.json();
 }
 
+// --- Requirement document ingestion (PDF/DOCX) ---
+
+export async function uploadRequirementDocument(projectId: string, file: File): Promise<{ id: string; status: string; extracted_chars: number }> {
+  const formData = new FormData();
+  formData.append('file', file);
+  const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/requirements/upload`, {
+    method: 'POST',
+    body: formData
+  });
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.error || 'Failed to upload document');
+  }
+  return await response.json();
+}
+
+export async function getDocumentUploads(projectId: string): Promise<any[]> {
+  const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/documents`);
+  if (!response.ok) throw new Error('Failed to fetch document uploads');
+  return await response.json();
+}
+
+// --- Requirement Traceability Matrix (RTM) ---
+
+export interface RtmResult {
+  project_id: string;
+  total_requirements: number;
+  covered_requirements: number;
+  partially_covered_requirements: number;
+  uncovered_requirements: number;
+  failed_requirements: number;
+  total_test_cases: number;
+  traceable_test_cases: number;
+  requirement_coverage_pct: number;
+  test_coverage_pct: number;
+  execution_coverage_pct: number;
+  requirements: Array<{
+    id: string; req_key: string; req_type: string; title: string; module: string | null;
+    priority: string | null; linked_test_case_count: number; executed_test_case_count: number;
+    passed_test_case_count: number; failed_test_case_count: number;
+    coverage_status: 'covered' | 'partially_covered' | 'uncovered' | 'failed';
+  }>;
+}
+
+export async function getRtm(projectId: string): Promise<RtmResult> {
+  const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/rtm`);
+  if (!response.ok) throw new Error('Failed to fetch RTM');
+  return await response.json();
+}
+
+export async function snapshotRtm(projectId: string): Promise<RtmResult & { id: string }> {
+  const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/rtm/snapshot`, { method: 'POST' });
+  if (!response.ok) throw new Error('Failed to snapshot RTM');
+  return await response.json();
+}
+
+export async function getRtmHistory(projectId: string): Promise<any[]> {
+  const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/rtm/history`);
+  if (!response.ok) throw new Error('Failed to fetch RTM history');
+  return await response.json();
+}
+
+export async function getStaleWorkflows(projectId: string): Promise<any[]> {
+  const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/governance/stale-workflows`);
+  if (!response.ok) throw new Error('Failed to fetch stale workflows');
+  return await response.json();
+}
+
+export async function regenerateWorkflow(workflowId: string): Promise<{ success: boolean; code: string }> {
+  const response = await fetch(`${API_BASE_URL}/api/workflows/${workflowId}/regenerate`, { method: 'POST' });
+  if (!response.ok) throw new Error('Failed to regenerate workflow');
+  return await response.json();
+}
+
+// --- Artifacts ---
+
+export async function getRunArtifacts(runId: string, filters?: { type?: string; phase?: string }): Promise<any[]> {
+  const params = new URLSearchParams(filters as Record<string, string>).toString();
+  const response = await fetch(`${API_BASE_URL}/api/runs/${runId}/artifacts${params ? `?${params}` : ''}`);
+  if (!response.ok) throw new Error('Failed to fetch artifacts');
+  return await response.json();
+}
+
 export async function getReports(projectId: string): Promise<any[]> {
   const response = await fetch(`${API_BASE_URL}/api/projects/${projectId}/reports`);
   if (!response.ok) throw new Error('Failed to fetch reports');

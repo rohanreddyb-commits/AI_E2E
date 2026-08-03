@@ -6,7 +6,7 @@ import { useProjectStore } from '@/lib/store';
 import { getProject } from '@/lib/api';
 import {
   Bot, LayoutDashboard, Search, FileText,
-  BrainCircuit, ListTodo, PlayCircle, BarChart3, Settings, ShieldAlert, Crosshair
+  BrainCircuit, ListTodo, PlayCircle, BarChart3, Settings, ShieldAlert, Crosshair, Network
 } from 'lucide-react';
 
 export default function ProjectLayout({ children }: { children: React.ReactNode }) {
@@ -38,6 +38,7 @@ export default function ProjectLayout({ children }: { children: React.ReactNode 
     { name: 'Execution Run', path: `/projects/${id}/run`, icon: PlayCircle },
     { name: 'Pentest', path: `/projects/${id}/pentest`, icon: Crosshair },
     { name: 'Reports', path: `/projects/${id}/reports/consolidated`, icon: BarChart3 },
+    { name: 'Traceability (RTM)', path: `/projects/${id}/reports/rtm`, icon: Network },
     { name: 'Regression', path: `/projects/${id}/regression`, icon: ShieldAlert },
     { name: 'Settings', path: `/projects/${id}/settings`, icon: Settings },
   ];

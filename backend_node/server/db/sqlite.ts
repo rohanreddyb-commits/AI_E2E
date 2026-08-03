@@ -385,6 +385,119 @@ async function initSchema() {
       CREATE INDEX IF NOT EXISTS idx_pentest_observations_run_task ON pentest_observations(run_id, task_id);
       CREATE INDEX IF NOT EXISTS idx_pentest_attempts_run_task ON pentest_attempts(run_id, task_id);
       CREATE INDEX IF NOT EXISTS idx_pentest_findings_run ON pentest_findings(run_id);
+
+      -- ==========================================================================
+      -- Enterprise extensions: document ingestion, RTM, artifacts, report export,
+      -- generated-code governance (see README Part 6 / architecture notes)
+      -- ==========================================================================
+
+      -- Discrete, addressable requirement units extracted from a requirement_analysis
+      -- run. This is the "source of truth" unit that generated test cases link back to.
+      CREATE TABLE IF NOT EXISTS requirements_catalog (
+        id TEXT PRIMARY KEY,
+        project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+        requirement_analysis_id TEXT REFERENCES requirement_analysis(id) ON DELETE CASCADE,
+        req_key TEXT NOT NULL,
+        req_type TEXT NOT NULL CHECK (req_type IN (
+          'module','feature','actor','functional','non_functional','business_rule',
+          'validation_rule','acceptance_criteria','edge_case','test_scenario','error_scenario'
+        )),
+        title TEXT NOT NULL,
+        description TEXT,
+        module TEXT,
+        priority TEXT,
+        version INTEGER NOT NULL DEFAULT 1,
+        status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','superseded','removed')),
+        superseded_by TEXT REFERENCES requirements_catalog(id),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_requirements_catalog_key ON requirements_catalog(project_id, req_key, version);
+      CREATE INDEX IF NOT EXISTS idx_requirements_catalog_project_status ON requirements_catalog(project_id, status);
+
+      -- Traceability join: which requirement(s) a generated test case covers.
+      CREATE TABLE IF NOT EXISTS test_case_requirements (
+        id TEXT PRIMARY KEY,
+        test_case_id TEXT NOT NULL REFERENCES test_cases(id) ON DELETE CASCADE,
+        requirement_id TEXT NOT NULL REFERENCES requirements_catalog(id) ON DELETE CASCADE,
+        coverage_type TEXT NOT NULL DEFAULT 'primary' CHECK (coverage_type IN ('primary','partial')),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+
+      CREATE UNIQUE INDEX IF NOT EXISTS idx_test_case_requirements_pair ON test_case_requirements(test_case_id, requirement_id);
+      CREATE INDEX IF NOT EXISTS idx_test_case_requirements_req ON test_case_requirements(requirement_id);
+
+      -- RTM coverage snapshots (history), so RTM state can be compared over time.
+      CREATE TABLE IF NOT EXISTS rtm_snapshots (
+        id TEXT PRIMARY KEY,
+        project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+        requirement_coverage_pct NUMERIC NOT NULL,
+        test_coverage_pct NUMERIC NOT NULL,
+        execution_coverage_pct NUMERIC NOT NULL,
+        total_requirements INTEGER NOT NULL,
+        covered_requirements INTEGER NOT NULL,
+        partially_covered_requirements INTEGER NOT NULL,
+        uncovered_requirements INTEGER NOT NULL,
+        failed_requirements INTEGER NOT NULL,
+        details_json TEXT,
+        generated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_rtm_snapshots_project ON rtm_snapshots(project_id, generated_at);
+
+      -- Fine-grained artifact registry: one row per screenshot/video/trace captured
+      -- during execution, addressable independently of the whole-report/whole-video
+      -- downloads that already exist.
+      CREATE TABLE IF NOT EXISTS artifacts (
+        id TEXT PRIMARY KEY,
+        project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+        run_id TEXT REFERENCES runs(id) ON DELETE CASCADE,
+        run_test_case_id TEXT REFERENCES run_test_cases(id) ON DELETE CASCADE,
+        test_case_id TEXT REFERENCES test_cases(id) ON DELETE CASCADE,
+        artifact_type TEXT NOT NULL CHECK (artifact_type IN ('screenshot','video','trace')),
+        capture_phase TEXT NOT NULL CHECK (capture_phase IN (
+          'step','assertion','failure','heal_event','final_state'
+        )),
+        step_index INTEGER,
+        step_description TEXT,
+        file_path TEXT NOT NULL,
+        file_size INTEGER,
+        mime_type TEXT,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_artifacts_run ON artifacts(run_id);
+      CREATE INDEX IF NOT EXISTS idx_artifacts_run_test_case ON artifacts(run_test_case_id);
+
+      -- Audit trail of every generated PDF/Excel report export.
+      CREATE TABLE IF NOT EXISTS report_exports (
+        id TEXT PRIMARY KEY,
+        run_id TEXT NOT NULL REFERENCES runs(id) ON DELETE CASCADE,
+        format TEXT NOT NULL CHECK (format IN ('pdf','xlsx')),
+        file_path TEXT NOT NULL,
+        generated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_report_exports_run ON report_exports(run_id);
+
+      -- Audit trail of every uploaded requirement document (PDF/DOCX/text) and its
+      -- extraction outcome, independent of the parsed content stored inline.
+      CREATE TABLE IF NOT EXISTS document_uploads (
+        id TEXT PRIMARY KEY,
+        project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+        requirement_id TEXT REFERENCES project_requirements(id) ON DELETE CASCADE,
+        original_filename TEXT NOT NULL,
+        stored_path TEXT NOT NULL,
+        mime_type TEXT,
+        file_size INTEGER,
+        extraction_status TEXT NOT NULL CHECK (extraction_status IN ('pending','success','failed')),
+        extraction_error TEXT,
+        extracted_chars INTEGER,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+
+      CREATE INDEX IF NOT EXISTS idx_document_uploads_project ON document_uploads(project_id);
     `);
 
     // Safety net for database schema columns
@@ -405,6 +518,21 @@ async function initSchema() {
     ensureColumn('projects', 'notes', 'TEXT');
     ensureColumn('projects', 'discovery_model_json', 'TEXT');
     ensureColumn('projects', 'updated_at', 'TIMESTAMP DEFAULT CURRENT_TIMESTAMP');
+
+    // Generated-code governance: track what a compiled spec was generated from and
+    // whether its source (workflow blocks / linked requirements) has since changed.
+    ensureColumn('workflows', 'source_hash', 'TEXT');
+    ensureColumn('workflows', 'regeneration_needed', 'INTEGER DEFAULT 0');
+    ensureColumn('workflows', 'compiled_at', 'TIMESTAMP');
+
+    // Requirement upload/versioning support (Feature 1 + governance).
+    ensureColumn('project_requirements', 'original_filename', 'TEXT');
+    ensureColumn('project_requirements', 'mime_type', 'TEXT');
+    ensureColumn('project_requirements', 'version', 'INTEGER DEFAULT 1');
+    ensureColumn('project_requirements', 'superseded_by', 'TEXT');
+
+    // Test case priority linkage back to requirements_catalog is via the
+    // test_case_requirements join table (many-to-many), not a column here.
 
     // Backfill application_url from the legacy `url` column where it exists, so pre-existing
     // rows keep working with code that now reads application_url.

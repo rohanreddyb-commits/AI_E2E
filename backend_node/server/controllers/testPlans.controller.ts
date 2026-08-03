@@ -3,6 +3,18 @@ import { nanoid } from 'nanoid';
 import db from '../db/sqlite.js';
 import { generateTestPlan } from '../services/planGenerator.js';
 import { generateVisualFlow } from '../services/flow-engine/flowGenerator.js';
+import { getActiveRequirementsByKey } from '../services/requirementCatalog.js';
+
+async function linkTestCaseRequirements(testCaseId: string, requirementKeys: string[] | undefined, byKey: Map<string, any>) {
+  for (const key of requirementKeys || []) {
+    const requirement = byKey.get(key);
+    if (!requirement) continue; // never trust an LLM-cited key that doesn't resolve to a real row
+    await db.prepare(`
+      INSERT OR IGNORE INTO test_case_requirements (id, test_case_id, requirement_id, coverage_type)
+      VALUES (?, ?, ?, 'primary')
+    `).run(nanoid(), testCaseId, requirement.id);
+  }
+}
 
 const router = Router();
 
@@ -30,7 +42,11 @@ router.post('/projects/:id/test-plans/generate', async (req, res) => {
       error_scenarios: safeParse(analysis.error_scenarios)
     } : null;
 
-    const planData = await generateTestPlan(project.application_url, discoveryModel, parsedAnalysis, userPrompt || '');
+    const requirementsByKey = await getActiveRequirementsByKey(req.params.id);
+    const planData = await generateTestPlan(
+      project.application_url, discoveryModel, parsedAnalysis, userPrompt || '',
+      Array.from(requirementsByKey.keys())
+    );
 
     // Save test plan
     const planId = nanoid();
@@ -49,9 +65,12 @@ router.post('/projects/:id/test-plans/generate', async (req, res) => {
       for (const tc of planData.test_cases || []) {
         const tcId = nanoid();
         stmt.run(tcId, planId, tc.title, tc.description, tc.priority || 'medium');
-        insertedCases.push({ id: tcId, title: tc.title, description: tc.description });
+        insertedCases.push({ id: tcId, title: tc.title, description: tc.description, covered_requirement_keys: tc.covered_requirement_keys });
       }
     })();
+
+    // Traceability: link each generated test case to the requirements it claims to cover.
+    await Promise.all(insertedCases.map(tc => linkTestCaseRequirements(tc.id, tc.covered_requirement_keys, requirementsByKey)));
 
     // Generate workflows in parallel
     await Promise.all(insertedCases.map(async (tc) => {
@@ -121,11 +140,13 @@ router.post('/projects/:id/test-plans/incremental', async (req, res) => {
       diffContext = `Note: The application has changed recently. We saw ${discoveryModel._diff.newElements} new elements, ${discoveryModel._diff.changedElements} changed elements. Please focus specifically on these diffs and generate an INCREMENTAL suite to test the newly introduced areas.`;
     }
 
+    const requirementsByKey = await getActiveRequirementsByKey(req.params.id);
     const planData = await generateTestPlan(
-      project.application_url, 
-      discoveryModel, 
-      parsedAnalysis, 
-      `INCREMENTAL RUN. ${diffContext}`
+      project.application_url,
+      discoveryModel,
+      parsedAnalysis,
+      `INCREMENTAL RUN. ${diffContext}`,
+      Array.from(requirementsByKey.keys())
     );
 
     // Save test plan
@@ -145,9 +166,12 @@ router.post('/projects/:id/test-plans/incremental', async (req, res) => {
       for (const tc of planData.test_cases || []) {
         const tcId = nanoid();
         stmt.run(tcId, planId, tc.title, tc.description, tc.priority || 'high');
-        insertedCases.push({ id: tcId, title: tc.title, description: tc.description });
+        insertedCases.push({ id: tcId, title: tc.title, description: tc.description, covered_requirement_keys: tc.covered_requirement_keys });
       }
     })();
+
+    // Traceability: link each generated test case to the requirements it claims to cover.
+    await Promise.all(insertedCases.map(tc => linkTestCaseRequirements(tc.id, tc.covered_requirement_keys, requirementsByKey)));
 
     // Generate workflows in parallel
     await Promise.all(insertedCases.map(async (tc) => {

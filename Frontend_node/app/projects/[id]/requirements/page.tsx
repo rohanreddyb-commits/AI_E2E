@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { getRequirements, uploadRequirements, analyzeRequirements } from '@/lib/api';
-import { FileText, Upload, BrainCircuit, Activity } from 'lucide-react';
+import { getRequirements, uploadRequirements, analyzeRequirements, uploadRequirementDocument } from '@/lib/api';
+import { FileText, Upload, BrainCircuit, Activity, File as FileIcon, CheckCircle2, XCircle } from 'lucide-react';
+
+const ACCEPTED_EXTENSIONS = ['.pdf', '.docx', '.txt', '.md'];
 
 export default function RequirementsPage() {
   const { id } = useParams();
@@ -13,6 +15,9 @@ export default function RequirementsPage() {
   const [analyzing, setAnalyzing] = useState(false);
   const [textContent, setTextContent] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [uploadingFiles, setUploadingFiles] = useState<Record<string, 'uploading' | 'done' | 'failed'>>({});
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (typeof id !== 'string') return;
@@ -35,6 +40,33 @@ export default function RequirementsPage() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleFiles = async (files: FileList | File[]) => {
+    if (typeof id !== 'string') return;
+    for (const file of Array.from(files)) {
+      const ext = file.name.slice(file.name.lastIndexOf('.')).toLowerCase();
+      if (!ACCEPTED_EXTENSIONS.includes(ext)) {
+        setError(`Unsupported file type: ${file.name}. Supported: ${ACCEPTED_EXTENSIONS.join(', ')}`);
+        continue;
+      }
+      setUploadingFiles(prev => ({ ...prev, [file.name]: 'uploading' }));
+      try {
+        await uploadRequirementDocument(id, file);
+        setUploadingFiles(prev => ({ ...prev, [file.name]: 'done' }));
+        const updated = await getRequirements(id);
+        setReqs(updated);
+      } catch (err: any) {
+        setUploadingFiles(prev => ({ ...prev, [file.name]: 'failed' }));
+        setError(err.message || `Failed to upload ${file.name}`);
+      }
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDragging(false);
+    if (e.dataTransfer.files.length > 0) handleFiles(e.dataTransfer.files);
   };
 
   const handleAnalyze = async () => {
@@ -84,11 +116,8 @@ export default function RequirementsPage() {
               value={textContent}
               onChange={e => setTextContent(e.target.value)}
             />
-            <div className="flex justify-between items-center">
-              <div className="text-sm text-text-tertiary">
-                Or upload files (PDF, DOCX, MD) - <i>Coming Soon</i>
-              </div>
-              <button 
+            <div className="flex justify-end">
+              <button
                 onClick={handleSave}
                 disabled={!textContent.trim() || loading}
                 className="bg-accent text-white px-4 py-2 rounded-lg flex items-center gap-2 font-medium disabled:opacity-50 hover:bg-indigo-500 transition-colors cursor-pointer"
@@ -96,6 +125,41 @@ export default function RequirementsPage() {
                 <Upload size={16} /> Save Document
               </button>
             </div>
+          </div>
+
+          <div
+            className={`bg-bg-surface border-2 border-dashed rounded-xl p-8 text-center transition-colors cursor-pointer ${
+              isDragging ? 'border-accent bg-accent-light' : 'border-border-default hover:border-accent/50'
+            }`}
+            onDragOver={e => { e.preventDefault(); setIsDragging(true); }}
+            onDragLeave={() => setIsDragging(false)}
+            onDrop={handleDrop}
+            onClick={() => fileInputRef.current?.click()}
+          >
+            <input
+              ref={fileInputRef}
+              type="file"
+              multiple
+              accept={ACCEPTED_EXTENSIONS.join(',')}
+              className="hidden"
+              onChange={e => e.target.files && handleFiles(e.target.files)}
+            />
+            <Upload className="mx-auto text-text-tertiary mb-3" size={28} />
+            <p className="text-sm font-medium text-text-primary">Drag & drop requirement documents here</p>
+            <p className="text-xs text-text-tertiary mt-1">Supports PDF, DOCX, TXT, MD — or click to browse</p>
+
+            {Object.keys(uploadingFiles).length > 0 && (
+              <div className="mt-4 space-y-1.5 text-left max-w-sm mx-auto">
+                {Object.entries(uploadingFiles).map(([name, status]) => (
+                  <div key={name} className="flex items-center gap-2 text-xs bg-bg-subtle border border-border-default rounded-lg px-3 py-1.5">
+                    {status === 'uploading' && <Activity size={12} className="animate-spin text-accent shrink-0" />}
+                    {status === 'done' && <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />}
+                    {status === 'failed' && <XCircle size={12} className="text-fail shrink-0" />}
+                    <span className="truncate text-text-secondary">{name}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
@@ -109,7 +173,12 @@ export default function RequirementsPage() {
                 {reqs.map(r => (
                   <div key={r.id} className="p-3 bg-bg-subtle border border-border-default rounded-lg flex flex-col gap-1">
                     <div className="flex items-center gap-2 text-sm font-medium text-text-primary">
-                      <FileText size={14} className="text-accent" /> Document (Text)
+                      {r.source_type === 'pdf' || r.source_type === 'docx' ? (
+                        <FileIcon size={14} className="text-accent" />
+                      ) : (
+                        <FileText size={14} className="text-accent" />
+                      )}
+                      {r.original_filename || `Document (${r.source_type || 'text'})`}
                     </div>
                     <p className="text-xs text-text-secondary truncate">{r.raw_content}</p>
                     <div className="text-xs text-text-tertiary mt-2">

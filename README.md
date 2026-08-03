@@ -145,6 +145,8 @@ directly instead, so it can guarantee fully offline operation.
 | Pentest sandbox | Docker (`dockerode`) running a curated Kali Linux image |
 | Remote pentest backend | SSH (`ssh2`), for authorized attack boxes / VPN labs |
 | Schema validation | Zod, throughout both frontend and backend |
+| Document ingestion | `multer` (multipart upload), `pdf-parse` / `mammoth` (PDF/DOCX text extraction) |
+| Report export | `exceljs` (Excel workbooks), Playwright's own `page.pdf()` against the existing HTML report template (PDF) |
 
 > **Note on the database**: an unused `server/db/postgres.ts` adapter also exists in the
 > repository from an earlier iteration, but nothing in the running application imports it —
@@ -184,6 +186,11 @@ managers / QA leads (coverage and release-readiness visibility).
 | **Live Execution & Telemetry** | Runs the compiled spec in an isolated child process; streams stdout, console logs, network logs, and screencast frames to the browser over WebSocket in real time. |
 | **AI Executive Reporting** | Consolidates a run's results into an executive summary, pass/fail/skip counts, and an AI-generated Root Cause Analysis (RCA) for failures. |
 | **Project & Auth Management** | Multi-project workspaces; per-project authentication configs (Basic/Bearer/API key/OAuth2), encrypted at rest. |
+| **Document Ingestion (PDF/DOCX)** | Drag-and-drop upload of requirement documents (PDF, DOCX, TXT, MD); text is extracted server-side (`pdf-parse` / `mammoth`) and fed into the same AI Requirement Analyzer as pasted text, with a full ingestion audit trail (`document_uploads`). |
+| **Requirement Traceability Matrix (RTM)** | Every requirement extracted by the analyzer becomes an addressable, ID-tagged unit (`requirements_catalog`); generated test cases are tagged with the requirement(s) they cover, giving live requirement/test/execution coverage % and Covered / Partially Covered / Uncovered / Failed views, with history snapshots and PDF/Excel export. |
+| **Report Export (PDF/Excel)** | The execution report (executive summary, stats, self-healing analytics, AI analysis, artifacts, RTM) exports to PDF (via a headless Playwright render of the existing report template) or Excel (`exceljs`, one sheet per section), in addition to the original HTML download. |
+| **Artifact Management** | Every screenshot and video captured during a run is registered as an individually addressable `artifacts` row (type, capture phase — step/assertion/failure/heal_event/final_state — and step index), retrievable per run or per test case, independent of the whole-report download. |
+| **Generated-Code Governance** | Compiled Playwright specs are treated as *derived artifacts*, never the source of truth. Editing a workflow after its spec was compiled flags it `regeneration_needed`; marking a requirement as changed walks the requirement → test case → workflow chain and flags every impacted, already-approved workflow, without touching generated code directly — regeneration always recompiles from the current workflow definition. |
 
 ### 4.3 Application Flow
 
@@ -307,9 +314,20 @@ erDiagram
 | `healed_selectors_history` | Audit trail of every self-healing event ever performed (feeds the Learning Engine). |
 | `page_fingerprints` | DOM structural signatures for fast offline selector resolution. |
 | `workflow_patterns` | Learned high-level interaction sequences (e.g. "User Checkout"). |
+| `requirements_catalog` | Addressable, versioned requirement units (`req_key`, e.g. `REQ-0014`) flattened out of a `requirement_analysis` result — the RTM's source-of-truth unit. Supersession via `status`/`superseded_by` instead of in-place mutation. |
+| `test_case_requirements` | Join table: which requirement(s) a generated test case claims to cover (`primary`/`partial`). Populated from LLM-cited `req_key`s, but only ever after resolving them against real `requirements_catalog` rows — an unresolvable key is dropped, never trusted. |
+| `rtm_snapshots` | Point-in-time RTM coverage snapshots (history/trend), taken on demand via `POST /rtm/snapshot`. |
+| `artifacts` | One row per screenshot/video/trace captured during execution: `artifact_type`, `capture_phase` (step/assertion/failure/heal_event/final_state), `step_index`, `file_path`. |
+| `report_exports` | Audit trail of every generated PDF/Excel report export. |
+| `document_uploads` | Ingestion audit trail for every uploaded requirement document: filename, size, mime type, extraction status/error, extracted character count. |
 
 Indexes worth knowing about: `idx_healed_selectors_orig` (instant lookup of a previously
 healed selector) and `idx_workflow_patterns_intent` (fast intent-based pattern matching).
+
+**Governance columns**: `workflows.source_hash` / `.regeneration_needed` / `.compiled_at` track whether
+a compiled spec still matches the workflow definition it was generated from; `project_requirements.version`
+/ `.superseded_by` and `requirements_catalog.version` / `.superseded_by` / `.status` support requirement
+versioning without ever deleting the prior version's history.
 
 ### 4.6 API Reference
 
@@ -330,6 +348,22 @@ All endpoints are prefixed with `/api`.
 | `POST` | `/api/runs/:id/{pause,resume,cancel}` | Control an active run |
 | `GET` | `/api/projects/:id/reports` | List reports for a project |
 | `GET` | `/api/reports/download-video` | Download an execution video |
+| `GET` | `/api/runs/:id/download-report` | Download the self-contained HTML execution report |
+| `GET` | `/api/runs/:id/export?format=pdf\|xlsx` | Export the execution report as PDF or Excel (executive summary, stats, self-healing analytics, AI analysis, artifacts, RTM sheets) |
+| `GET` | `/api/runs/:id/artifacts` | Fine-grained artifact registry for a run (filter by `type`/`phase`) |
+| `GET` | `/api/test-cases/:id/artifacts` | Artifacts for a test case, across all its runs |
+| `GET` | `/api/projects/:id/artifacts/summary` | Artifact counts by type/phase, for dashboards |
+| `POST` | `/api/projects/:id/requirements/upload` | Upload a requirement document (PDF/DOCX/TXT/MD, multipart) — extracts text server-side |
+| `GET` | `/api/projects/:id/documents` | Document ingestion audit trail (extraction status, char counts, errors) |
+| `GET` | `/api/projects/:id/rtm` | Live-computed Requirement Traceability Matrix (coverage %, per-requirement status) |
+| `POST` | `/api/projects/:id/rtm/snapshot` | Persist a coverage snapshot for history/trend |
+| `GET` | `/api/projects/:id/rtm/history` | List RTM snapshots over time |
+| `GET` | `/api/projects/:id/rtm/export?format=pdf\|xlsx` | Export the RTM as PDF or Excel |
+| `GET` | `/api/projects/:id/requirements-catalog` | List the project's addressable requirement units |
+| `GET` | `/api/requirements-catalog/:reqId/impact` | Dry-run impact analysis: test cases/workflows tracing back to a requirement |
+| `POST` | `/api/requirements-catalog/:reqId/mark-changed` | Version a requirement and flag every impacted, already-approved workflow as needing regeneration |
+| `GET` | `/api/projects/:id/governance/stale-workflows` | List workflows currently flagged `regeneration_needed` |
+| `POST` | `/api/workflows/:id/regenerate` | Recompile a Playwright spec from the *current* workflow definition (never from the old generated code) |
 | `GET` | `/api/health` | Server health check |
 
 ### 4.7 UI/UX Design System
@@ -703,6 +737,7 @@ docker run --rm pentest-sandbox nmap --version   # sanity check
 | `GROQ_API_KEY` / `NVIDIA_API_KEY` / `GEMINI_API_KEY` | — | Optional cloud LLM fallbacks |
 | `REPORTS_DIR` | `./reports` | Test run reports/screenshots/videos |
 | `PW_HEADLESS` | `false` | Toggle headless browser mode |
+| `DOCUMENTS_DIR` | `data/documents` | Storage for uploaded requirement documents (PDF/DOCX/TXT/MD) |
 
 ### Backend — Module B (Agentic Pentest)
 
@@ -764,6 +799,13 @@ the Docker-backed tests) containers.
 **Module A:**
 - The self-healing engine's LLM fallback still depends on local Ollama availability for the
   hardest cases — if Ollama is down, only algorithmic/ML healing tiers are available.
+- **Requirement versioning is explicit, not automatic**: re-running analysis on an updated document
+  adds new `requirements_catalog` rows but does not automatically diff against the previous version.
+  Marking a specific requirement as changed (`POST /api/requirements-catalog/:reqId/mark-changed`) is
+  what triggers the version bump and impact analysis — future work is auto-detecting requirement
+  diffs on re-upload.
+- **PDF export requires Playwright's Chromium browser to be installed** (`npx playwright install`) —
+  it renders the same HTML report template headlessly rather than adding a separate PDF dependency.
 
 **Module B** (see [`backend_node/server/services/pentest/README.md`](backend_node/server/services/pentest/README.md) for full detail):
 - **Convergence weakness on long runs**: `compilePlan` checks structural validity (scope,

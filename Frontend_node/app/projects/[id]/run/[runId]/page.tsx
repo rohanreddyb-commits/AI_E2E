@@ -3,7 +3,7 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { Play, Pause, Square, Activity, Terminal, CheckCircle, AlertCircle, ArrowLeft, Globe, RefreshCw, TerminalSquare, ShieldAlert, MonitorPlay, Download, PlayCircle, Copy } from 'lucide-react';
+import { Play, Pause, Square, Activity, Terminal, CheckCircle, AlertCircle, ArrowLeft, Globe, RefreshCw, TerminalSquare, ShieldAlert, MonitorPlay, Download, PlayCircle, Copy, Image as ImageIcon } from 'lucide-react';
 import { API_BASE_URL } from '@/lib/api';
 
 export default function RunExecutionPage() {
@@ -260,6 +260,13 @@ export default function RunExecutionPage() {
                     <Download size={13} /> Download Video
                   </a>
                 )}
+                <a
+                  href={`/projects/${id}/run/${runId}/artifacts`}
+                  className="px-2.5 py-1 bg-zinc-700 hover:bg-zinc-600 text-white text-[11px] font-semibold rounded-lg flex items-center gap-1.5 transition-colors shadow-sm cursor-pointer"
+                  title="View all captured artifacts"
+                >
+                  <ImageIcon size={13} /> Artifacts
+                </a>
               </div>
             )}
           </div>

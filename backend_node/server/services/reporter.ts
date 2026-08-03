@@ -257,6 +257,9 @@ export async function finalizeRun(runId: string, exitCode: number): Promise<void
   let testPlanPassed = true;
   let testCasesList: any[] = [];
 
+  const runRow = await db.prepare('SELECT project_id FROM runs WHERE id = ?').get(runId) as any;
+  const projectId: string | null = runRow?.project_id ?? null;
+
   if (fs.existsSync(runReportsDir)) {
     try {
       const files = fs.readdirSync(runReportsDir);
@@ -400,6 +403,35 @@ export async function finalizeRun(runId: string, exitCode: number): Promise<void
                       `).run(reportId, runTestCaseId, screenshotsJson, videoUrl, logsUrl, reportPath, networkLogsUrl);
                     }
                     console.log(`[Reporter] Populated test_case_reports for testcase "${scenarioId}"`);
+
+                    // Register fine-grained artifact rows (Feature 3: artifact management),
+                    // independent of the whole-report download that already existed.
+                    try {
+                      if (projectId) {
+                        await db.prepare('DELETE FROM artifacts WHERE run_test_case_id = ?').run(runTestCaseId);
+                        const insertArtifact = db.prepare(`
+                          INSERT INTO artifacts
+                            (id, project_id, run_id, run_test_case_id, test_case_id, artifact_type, capture_phase, step_index, step_description, file_path, mime_type)
+                          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        `);
+                        screenshots.forEach((screenshotPath, idx) => {
+                          const isLast = idx === screenshots.length - 1;
+                          const phase = status === 'failed' && isLast ? 'failure' : isLast ? 'final_state' : 'step';
+                          insertArtifact.run(
+                            nanoid(), projectId, runId, runTestCaseId, scenarioId, 'screenshot', phase,
+                            idx, `${scenarioId} step ${idx + 1}`, screenshotPath, 'image/png'
+                          );
+                        });
+                        if (videoUrl) {
+                          insertArtifact.run(
+                            nanoid(), projectId, runId, runTestCaseId, scenarioId, 'video', 'final_state',
+                            null, `${scenarioId} execution recording`, videoUrl, 'video/webm'
+                          );
+                        }
+                      }
+                    } catch (artErr: any) {
+                      console.error('[Reporter] Failed to register artifacts:', artErr.message);
+                    }
                   }
                 } catch (repErr: any) {
                   console.error('[Reporter] Failed to populate test_case_reports:', repErr.message);

@@ -2,12 +2,13 @@ import { z } from 'zod';
 import { generateCompletion } from '../utils/ai.js';
 
 export async function generateTestPlan(
-  applicationUrl: string, 
-  discoveryModel: any, 
-  parsedAnalysis: any, 
-  userPrompt: string
+  applicationUrl: string,
+  discoveryModel: any,
+  parsedAnalysis: any,
+  userPrompt: string,
+  requirementKeys?: string[]
 ): Promise<any> {
-  const systemPrompt = `You are an expert QA Architect. 
+  const systemPrompt = `You are an expert QA Architect.
 Your job is to generate a comprehensive QA Test Plan (in strictly valid JSON) based on the application discovery and requirement analysis.
 
 JSON Schema for your output:
@@ -17,11 +18,14 @@ JSON Schema for your output:
     {
       "title": "Short descriptive title of the test case",
       "description": "Detailed description of what the test case covers and expected outcomes",
-      "priority": "high|medium|low"
+      "priority": "high|medium|low",
+      "covered_requirement_keys": ["REQ-0001", "REQ-0007"]
     }
   ]
 }
 
+"covered_requirement_keys" MUST only use req_key values from the "Requirement Keys" list provided below — never invent new ones.
+If a test case does not map to any listed requirement key, return an empty array for it.
 Only output valid JSON matching this schema, without markdown formatting.`;
 
   const discoverySummary = discoveryModel ? {
@@ -45,6 +49,9 @@ ${JSON.stringify(discoverySummary, null, 2)}
 
 Requirement Analysis Summary:
 ${JSON.stringify(analysisSummary, null, 2)}
+
+Requirement Keys (choose from these only for covered_requirement_keys):
+${JSON.stringify(requirementKeys || [], null, 2)}
 
 User Request:
 "${userPrompt}"

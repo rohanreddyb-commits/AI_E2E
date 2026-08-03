@@ -1,9 +1,35 @@
 import { Router } from 'express';
+import multer from 'multer';
+import path from 'path';
+import fs from 'fs';
 import { nanoid } from 'nanoid';
 import db from '../db/sqlite.js';
 import { analyzeRequirements } from '../services/requirementAnalyzer.js';
+import { buildRequirementsCatalog } from '../services/requirementCatalog.js';
+import { extractDocumentText, resolveMimeType, isSupportedDocument } from '../services/documentExtractor.js';
 
 const router = Router();
+
+const documentsDir = path.resolve(__dirname, '../..', process.env.DOCUMENTS_DIR ?? 'data/documents');
+fs.mkdirSync(documentsDir, { recursive: true });
+
+const upload = multer({
+  storage: multer.diskStorage({
+    destination: (_req, _file, cb) => cb(null, documentsDir),
+    filename: (_req, file, cb) => {
+      const ext = path.extname(file.originalname).toLowerCase();
+      cb(null, `${nanoid()}${ext}`);
+    }
+  }),
+  limits: { fileSize: 25 * 1024 * 1024 }, // 25MB
+  fileFilter: (_req, file, cb) => {
+    const mimeType = resolveMimeType(file.originalname, file.mimetype);
+    if (!isSupportedDocument(mimeType)) {
+      return cb(new Error(`Unsupported file type: ${file.originalname}`));
+    }
+    cb(null, true);
+  }
+});
 
 // POST /api/projects/:id/requirements
 router.post('/projects/:id/requirements', async (req, res) => {
@@ -21,6 +47,63 @@ router.post('/projects/:id/requirements', async (req, res) => {
   } catch (err: any) {
     console.error('[API] Failed to save requirements:', err);
     res.status(500).json({ error: 'Failed to save requirements' });
+  }
+});
+
+// POST /api/projects/:id/requirements/upload  (multipart/form-data, field name "file")
+router.post('/projects/:id/requirements/upload', (req, res, next) => {
+  upload.single('file')(req, res, (err: any) => {
+    if (err) return res.status(400).json({ error: err.message || 'Upload failed' });
+    next();
+  });
+}, async (req, res) => {
+  const file = (req as any).file as Express.Multer.File | undefined;
+  if (!file) return res.status(400).json({ error: 'file is required' });
+
+  const projectId = req.params.id;
+  const mimeType = resolveMimeType(file.originalname, file.mimetype);
+  const uploadId = nanoid();
+  const requirementId = nanoid();
+
+  try {
+    const { text, charCount } = await extractDocumentText(file.path, mimeType);
+
+    await db.transaction(async () => {
+      await db.prepare(`
+        INSERT INTO project_requirements
+          (id, project_id, source_type, raw_content, file_path, parsed_content, original_filename, mime_type, status)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'uploaded')
+      `).run(requirementId, projectId, mimeType.includes('pdf') ? 'pdf' : mimeType.includes('word') ? 'docx' : 'text',
+        text, file.path, text, file.originalname, mimeType);
+
+      await db.prepare(`
+        INSERT INTO document_uploads
+          (id, project_id, requirement_id, original_filename, stored_path, mime_type, file_size, extraction_status, extracted_chars)
+        VALUES (?, ?, ?, ?, ?, ?, ?, 'success', ?)
+      `).run(uploadId, projectId, requirementId, file.originalname, file.path, mimeType, file.size, charCount);
+    })();
+
+    res.json({ id: requirementId, status: 'uploaded', extracted_chars: charCount });
+  } catch (err: any) {
+    console.error('[API] Document extraction failed:', err);
+    await db.prepare(`
+      INSERT INTO document_uploads
+        (id, project_id, requirement_id, original_filename, stored_path, mime_type, file_size, extraction_status, extraction_error)
+      VALUES (?, ?, NULL, ?, ?, ?, ?, 'failed', ?)
+    `).run(uploadId, projectId, file.originalname, file.path, mimeType, file.size, err.message || 'Extraction failed').catch(() => {});
+    res.status(422).json({ error: `Failed to extract text from document: ${err.message || 'unknown error'}` });
+  }
+});
+
+// GET /api/projects/:id/documents  (ingestion audit trail)
+router.get('/projects/:id/documents', async (req, res) => {
+  try {
+    const docs = await db.prepare(
+      'SELECT * FROM document_uploads WHERE project_id = ? ORDER BY created_at DESC'
+    ).all(req.params.id);
+    res.json(docs);
+  } catch (err: any) {
+    res.status(500).json({ error: 'Failed to fetch document uploads' });
   }
 });
 
@@ -69,7 +152,10 @@ router.post('/projects/:id/requirements/analyze', async (req, res) => {
       JSON.stringify(analysis.error_scenarios || [])
     );
 
-    res.json({ id, status: 'analyzed' });
+    // Build the RTM's addressable requirement units from this analysis.
+    const { created } = await buildRequirementsCatalog(req.params.id, id, analysis);
+
+    res.json({ id, status: 'analyzed', requirements_cataloged: created });
   } catch (err: any) {
     console.error('[API] Analysis failed:', err);
     res.status(500).json({ error: 'Analysis failed' });

@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import crypto from 'crypto';
 import { nanoid } from 'nanoid';
 import db from '../db/sqlite.js';
 import { generateVisualFlow } from '../services/flow-engine/flowGenerator.js';
@@ -6,6 +7,32 @@ import { generateSpecCode } from '../services/specWriter.js';
 import { generateCompletion } from '../utils/ai.js';
 
 const router = Router();
+
+function hashBlocks(blocks: unknown): string {
+  return crypto.createHash('sha256').update(JSON.stringify(blocks)).digest('hex');
+}
+
+async function compileWorkflow(wfId: string, blocks: any[], testCase: any) {
+  const mappedScenario = {
+    id: testCase.id,
+    name: testCase.title,
+    steps: blocks.map((b: any) => ({
+      action: b.block_type,
+      target: b.target_selector || '',
+      value: b.value,
+      assertion: b.assertion,
+      description: b.description || ''
+    }))
+  };
+  const code = await generateSpecCode(mappedScenario as any);
+  await db.prepare(`
+    UPDATE workflows
+    SET status = 'approved', compiled_spec_path = ?, source_hash = ?, regeneration_needed = 0,
+        compiled_at = CURRENT_TIMESTAMP, version = version + 1
+    WHERE id = ?
+  `).run(code, hashBlocks(blocks), wfId);
+  return code;
+}
 
 // GET /api/workflows/:id
 router.get('/workflows/:id', async (req, res) => {
@@ -59,14 +86,19 @@ router.post('/test-cases/:id/workflow/generate', async (req, res) => {
 });
 
 // PATCH /api/workflows/:id
+// Governance: editing the visual workflow (the source of truth) after a spec was
+// already compiled makes that compiled spec stale — flag it instead of silently
+// leaving an out-of-sync generated artifact around.
 router.patch('/workflows/:id', async (req, res) => {
   const { blocks } = req.body;
   try {
+    const existing = await db.prepare('SELECT status FROM workflows WHERE id = ?').get(req.params.id) as any;
+    const regenerationNeeded = existing?.status === 'approved' ? 1 : 0;
     await db.prepare(`
-      UPDATE workflows SET blocks = ?, version = version + 1
+      UPDATE workflows SET blocks = ?, version = version + 1, regeneration_needed = ?
       WHERE id = ?
-    `).run(JSON.stringify(blocks), req.params.id);
-    res.json({ success: true });
+    `).run(JSON.stringify(blocks), regenerationNeeded, req.params.id);
+    res.json({ success: true, regeneration_needed: !!regenerationNeeded });
   } catch (err) {
     res.status(500).json({ error: 'Failed to update workflow' });
   }
@@ -77,34 +109,37 @@ router.post('/workflows/:id/approve', async (req, res) => {
   try {
     const wf = await db.prepare('SELECT * FROM workflows WHERE id = ?').get(req.params.id) as any;
     if (!wf) return res.status(404).json({ error: 'Workflow not found' });
-    
+
     const testCase = await db.prepare('SELECT * FROM test_cases WHERE id = ?').get(wf.test_case_id) as any;
     const blocks = typeof wf.blocks === 'string' ? JSON.parse(wf.blocks) : (wf.blocks || []);
 
-    // Map blocks to the format expected by specWriter
-    const mappedScenario = {
-      id: testCase.id,
-      name: testCase.title,
-      steps: blocks.map((b: any) => ({
-        action: b.block_type,
-        target: b.target_selector || '',
-        value: b.value,
-        assertion: b.assertion,
-        description: b.description || ''
-      }))
-    };
-
-    const code = await generateSpecCode(mappedScenario as any);
-
-    await db.prepare(`
-      UPDATE workflows SET status = 'approved', compiled_spec_path = ?
-      WHERE id = ?
-    `).run(code, wf.id);
+    const code = await compileWorkflow(wf.id, blocks, testCase);
 
     res.json({ success: true, code });
   } catch (err) {
     console.error('[API] Failed to approve workflow:', err);
     res.status(500).json({ error: 'Failed to approve workflow' });
+  }
+});
+
+// POST /api/workflows/:id/regenerate
+// Governance: recompiles the Playwright spec from the CURRENT workflow definition
+// (the source of truth), never from the previously generated code. This is how a
+// stale/impacted generated spec gets brought back in sync without hand-editing it.
+router.post('/workflows/:id/regenerate', async (req, res) => {
+  try {
+    const wf = await db.prepare('SELECT * FROM workflows WHERE id = ?').get(req.params.id) as any;
+    if (!wf) return res.status(404).json({ error: 'Workflow not found' });
+
+    const testCase = await db.prepare('SELECT * FROM test_cases WHERE id = ?').get(wf.test_case_id) as any;
+    const blocks = typeof wf.blocks === 'string' ? JSON.parse(wf.blocks) : (wf.blocks || []);
+
+    const code = await compileWorkflow(wf.id, blocks, testCase);
+
+    res.json({ success: true, code, regenerated: true });
+  } catch (err) {
+    console.error('[API] Failed to regenerate workflow:', err);
+    res.status(500).json({ error: 'Failed to regenerate workflow' });
   }
 });
 

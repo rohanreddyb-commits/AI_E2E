@@ -69,12 +69,26 @@ export default function ConsolidatedReportsPage() {
                   <p className="text-sm text-text-secondary">Generated: {new Date(report.generated_at).toLocaleString()}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <a 
+                  <a
                     href={`${API_BASE_URL}/api/runs/${report.run_id}/download-report`}
                     download={`report-${report.run_id}.html`}
                     className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
-                    <Download size={14} /> Download Report
+                    <Download size={14} /> HTML
+                  </a>
+                  <a
+                    href={`${API_BASE_URL}/api/runs/${report.run_id}/export?format=pdf`}
+                    download={`report-${report.run_id}.pdf`}
+                    className="px-3.5 py-1.5 bg-zinc-700 hover:bg-zinc-600 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <Download size={14} /> PDF
+                  </a>
+                  <a
+                    href={`${API_BASE_URL}/api/runs/${report.run_id}/export?format=xlsx`}
+                    download={`report-${report.run_id}.xlsx`}
+                    className="px-3.5 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                  >
+                    <Download size={14} /> Excel
                   </a>
                   <span className={`px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider border ${
                     isPassedStatus(report.overall_status) 
